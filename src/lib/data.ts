@@ -47,6 +47,23 @@ export function getProviderBySlug(slug: string): ProviderRecord | undefined {
   return allProviders.find((p) => p.slug === slug);
 }
 
+/**
+ * 判断服务商详情页是否应当设为 noindex（与 Sitemap 排除规则保持一致）：
+ * - 停运风险或人工复核队列默认不收录
+ * - 尚未补充任何套餐、实测数据的非重点占位档案暂不收录，避免产生批量薄页面（Thin Content）
+ */
+export function isProviderNoindex(provider: ProviderRecord): boolean {
+  if (provider.status === 'suspended_reported' || provider.status === 'review_required') {
+    return true;
+  }
+  return (
+    provider.status === 'pending_verification' &&
+    provider.relationship !== 'featured' &&
+    !provider.plans &&
+    !provider.testReports
+  );
+}
+
 export function formatNullable(val: string | number | null | undefined, fallback = '待核实'): string {
   if (val === null || val === undefined || val === '') return fallback;
   return String(val);

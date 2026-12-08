@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B1020" />
+      <stop offset="55%" stop-color="#111936" />
+      <stop offset="100%" stop-color="#0D1D2B" />
+    </linearGradient>
+    <linearGradient id="accent" x1="120" y1="120" x2="1080" y2="510" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#5271FF" />
+      <stop offset="50%" stop-color="#8B5CF6" />
+      <stop offset="100%" stop-color="#20D9B5" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)" />
+  <circle cx="960" cy="140" r="240" fill="#5271FF" fill-opacity="0.14" />
+  <circle cx="240" cy="520" r="220" fill="#20D9B5" fill-opacity="0.10" />
+  <rect x="64" y="64" width="1072" height="502" rx="28" fill="#121A31" fill-opacity="0.72" stroke="#334155" stroke-width="2" />
+  <path d="M810 220 L930 160 L1040 230 M930 160 L995 340 M810 220 L995 340" stroke="url(#accent)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="810" cy="220" r="10" fill="#5271FF" />
+  <circle cx="930" cy="160" r="12" fill="#20D9B5" />
+  <circle cx="1040" cy="230" r="9" fill="#8B5CF6" />
+  <circle cx="995" cy="340" r="10" fill="#FFFFFF" />
+  <rect x="120" y="130" width="230" height="38" rx="19" fill="#1E293B" stroke="#5271FF" stroke-opacity="0.5" />
+  <text x="144" y="155" fill="#20D9B5" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600">jichangtui.mom · Network Atlas</text>
+  <text x="120" y="255" fill="#F8FAFC" font-family="system-ui, -apple-system, PingFang SC, sans-serif" font-size="56" font-weight="800">机场推 · 跨境网络探索图谱</text>
+  <text x="120" y="325" fill="#CBD5E1" font-family="system-ui, -apple-system, PingFang SC, sans-serif" font-size="28" font-weight="500">2026 机场推荐 · 双轨天梯榜 · 客户端矩阵 · 专线原理</text>
+  <text x="120" y="420" fill="#94A3B8" font-family="system-ui, -apple-system, PingFang SC, sans-serif" font-size="22">坚持编辑精选与客观实测对照 · 未知参数透明标为「待核实」</text>
+  <rect x="120" y="465" width="460" height="4" rx="2" fill="url(#accent)" />
+</svg>

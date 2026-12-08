@@ -76,14 +76,57 @@ if (!naiyunHtml.includes('noindex') || !naiyunHtml.includes('停运')) {
 }
 
 const guangniantiHtml = fs.readFileSync(path.join(DIST, 'providers/guangnianti/index.html'), 'utf-8');
-if (!guangniantiHtml.includes('不默认其无条件支持所有 Clash 客户端')) {
-  console.error('[FAIL] guangnianti page missing Clash compatibility caveat');
+if (
+  !guangniantiHtml.includes('不默认其无条件支持所有 Clash 客户端') ||
+  !guangniantiHtml.includes('光年梯介绍：自研客户端特性') ||
+  !guangniantiHtml.includes('"@type":"Article"')
+) {
+  console.error('[FAIL] guangnianti page missing Clash caveat or embedded article');
   errors++;
 }
 
 const jilianyunHtml = fs.readFileSync(path.join(DIST, 'providers/jilianyun/index.html'), 'utf-8');
-if (!jilianyunHtml.includes('极连云加速VPN') || !jilianyunHtml.includes('不暗示其提供独立代理 IP')) {
-  console.error('[FAIL] jilianyun page missing entity clarification');
+if (
+  !jilianyunHtml.includes('极连云加速VPN') ||
+  !jilianyunHtml.includes('不暗示其提供独立代理 IP') ||
+  !jilianyunHtml.includes('极连云机场介绍：品牌实体') ||
+  !jilianyunHtml.includes('"@type":"Article"')
+) {
+  console.error('[FAIL] jilianyun page missing entity clarification or embedded article');
+  errors++;
+}
+
+// SEO / GEO / Sitemap 质量断言
+const sitemapXml = fs.readFileSync(path.join(DIST, 'sitemap-0.xml'), 'utf-8');
+if (sitemapXml.includes('network-atlas.example')) {
+  console.error('[FAIL] sitemap-0.xml contains stale domain network-atlas.example');
+  errors++;
+}
+if (!sitemapXml.includes('https://jichangtui.mom/') || !sitemapXml.includes('<lastmod>')) {
+  console.error('[FAIL] sitemap-0.xml missing production domain or <lastmod>');
+  errors++;
+}
+if (sitemapXml.includes('/providers/naiyun/')) {
+  console.error('[FAIL] sitemap-0.xml must not include noindex page /providers/naiyun/');
+  errors++;
+}
+
+for (const asset of ['llms.txt', 'llms-full.txt', 'og-cover.png']) {
+  if (!fs.existsSync(path.join(DIST, asset))) {
+    console.error(`[FAIL] Missing GEO/SEO asset: ${asset}`);
+    errors++;
+  }
+}
+
+const guideHtml = fs.readFileSync(path.join(DIST, 'learn/clash-verge-rev-guide/index.html'), 'utf-8');
+if (guideHtml.includes('**Rule') || guideHtml.includes('`1440`')) {
+  console.error('[FAIL] Raw markdown syntax found in rendered article HTML');
+  errors++;
+}
+
+const jilianyunVpnLearnHtml = fs.readFileSync(path.join(DIST, 'learn/jilianyun-vpn-vs-traditional/index.html'), 'utf-8');
+if (!jilianyunVpnLearnHtml.includes('"@type":"FAQPage"')) {
+  console.error('[FAIL] Missing FAQPage schema on /learn/jilianyun-vpn-vs-traditional/');
   errors++;
 }
 

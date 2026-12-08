@@ -1,8 +1,10 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ProviderBadge from '@/components/ProviderBadge';
-import { allProviders, getReasonLabel, getStatusBadge } from '@/lib/data';
-import { buildBreadcrumbSchema, getSiteUrl } from '@/lib/seo';
+import { articles } from '@/data/articles';
+import { allProviders, getReasonLabel, getStatusBadge, isProviderNoindex } from '@/lib/data';
+import { renderInlineMarkdown } from '@/lib/markdown';
+import { buildArticleSchema, buildBreadcrumbSchema, buildFaqSchema, getSiteUrl } from '@/lib/seo';
 import type { ProviderRecord } from '@/types/atlas';
 
 export function getStaticPaths() {
@@ -19,21 +21,47 @@ interface Props {
 const { provider } = Astro.props;
 const siteUrl = getSiteUrl(Astro.site);
 const badge = getStatusBadge(provider.status);
+const canonicalPath = `/providers/${provider.slug}/`;
+const matchedArticle = articles.find((a) => a.canonical === canonicalPath);
+const relatedArticles = matchedArticle
+  ? articles.filter((a) => matchedArticle.relatedSlugs.includes(a.slug))
+  : [];
 
-const schemas = [
+const schemas: Record<string, unknown>[] = [
   buildBreadcrumbSchema(siteUrl, [
     { name: '首页', path: '/' },
     { name: '品牌档案', path: '/providers/' },
-    { name: provider.name, path: `/providers/${provider.slug}/` },
+    { name: provider.name, path: canonicalPath },
   ]),
 ];
+
+if (matchedArticle) {
+  schemas.push(
+    buildArticleSchema({
+      siteUrl,
+      title: matchedArticle.title,
+      description: matchedArticle.description,
+      path: canonicalPath,
+      dateModified: matchedArticle.updatedAt,
+      author: matchedArticle.author,
+    })
+  );
+  const faqSchema = matchedArticle.faqs ? buildFaqSchema(matchedArticle.faqs) : null;
+  if (faqSchema) schemas.push(faqSchema);
+}
 ---
 
 <BaseLayout
-  title={`${provider.name} 实体档案与核验记录 · Network Atlas`}
-  description={provider.summary}
-  canonicalPath={`/providers/${provider.slug}/`}
-  noindex={provider.status === 'suspended_reported'}
+  title={
+    matchedArticle
+      ? `${provider.name} 实体档案与深度解读 — 机场推 · Network Atlas`
+      : `${provider.name} 实体档案与核验记录 — 机场推 · Network Atlas`
+  }
+  description={matchedArticle ? matchedArticle.description : provider.summary}
+  canonicalPath={canonicalPath}
+  noindex={isProviderNoindex(provider)}
+  ogType={matchedArticle ? 'article' : 'website'}
+  showReadingProgress={Boolean(matchedArticle)}
   schemas={schemas}
 >
   <article class="atlas-container py-10 space-y-8">
@@ -221,5 +249,102 @@ const schemas = [
         </div>
       </div>
     </section>
+
+    {matchedArticle && (
+      <section class="pt-6 border-t border-[var(--border-subtle)] grid grid-cols-1 gap-8 lg:grid-cols-12">
+        <div class="lg:col-span-8 space-y-6">
+          <div class="space-y-3">
+            <div class="flex flex-wrap items-center gap-2.5 text-xs">
+              <span class="rounded-full bg-[var(--surface-nebula)] border border-[var(--border-strong)] px-3 py-0.5 font-mono-tech text-[var(--accent-cyan)]">
+                {matchedArticle.categoryLabel}
+              </span>
+              <span class="text-[var(--text-muted)]">
+                更新：<time datetime={matchedArticle.updatedAt}>{matchedArticle.updatedAt}</time>
+              </span>
+              <span class="text-[var(--text-muted)]">作者：{matchedArticle.author}</span>
+            </div>
+            <h2 class="text-2xl font-bold text-[var(--text-primary)]">{matchedArticle.title}</h2>
+            <aside
+              aria-label="核心结论摘要"
+              class="atlas-card atlas-tldr p-5 border-[var(--border-strong)] bg-gradient-to-br from-[var(--surface-nebula)] to-[var(--bg-secondary)]"
+            >
+              <div class="font-mono-tech text-xs font-semibold text-[var(--accent-cyan)] mb-1.5">
+                核心结论 · TL;DR
+              </div>
+              <p class="text-sm leading-relaxed text-[var(--text-primary)]" set:html={renderInlineMarkdown(matchedArticle.directAnswer)} />
+            </aside>
+          </div>
+
+          <div class="space-y-6">
+            {matchedArticle.sections.map((sec) => (
+              <section id={sec.id} class="space-y-3 scroll-mt-24">
+                <h3 class="text-lg sm:text-xl font-bold text-[var(--text-primary)]">{sec.heading}</h3>
+                {sec.paragraphs.map((p) => (
+                  <p class="text-sm sm:text-base leading-relaxed text-[var(--text-secondary)]" set:html={renderInlineMarkdown(p)} />
+                ))}
+                {sec.bullets && (
+                  <ul class="space-y-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-nebula)]/60 p-4 text-sm text-[var(--text-secondary)]">
+                    {sec.bullets.map((b) => (
+                      <li class="flex items-start gap-2">
+                        <span class="text-[var(--accent-cyan)] mt-1">•</span>
+                        <span set:html={renderInlineMarkdown(b)} />
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </section>
+            ))}
+          </div>
+
+          {matchedArticle.faqs && matchedArticle.faqs.length > 0 && (
+            <section class="space-y-3 pt-4 border-t border-[var(--border-subtle)]">
+              <h3 class="text-lg font-bold text-[var(--text-primary)]">常见问题</h3>
+              <div class="space-y-3">
+                {matchedArticle.faqs.map((f) => (
+                  <div class="atlas-card p-4 space-y-1.5">
+                    <h4 class="text-sm font-bold text-[var(--text-primary)]">{f.q}</h4>
+                    <p class="text-xs leading-relaxed text-[var(--text-secondary)]" set:html={renderInlineMarkdown(f.a)} />
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+        </div>
+
+        <aside class="lg:col-span-4 space-y-5">
+          <div class="atlas-card p-5 space-y-4 lg:sticky lg:top-20">
+            <div class="font-mono-tech text-xs text-[var(--accent-cyan)]">深度解读目录</div>
+            <nav aria-label="深度解读目录" class="space-y-1.5 text-xs">
+              {matchedArticle.sections.map((sec) => (
+                <a
+                  href={`#${sec.id}`}
+                  class="block rounded-lg px-2.5 py-1.5 text-[var(--text-secondary)] hover:bg-[var(--bg-primary)] hover:text-[var(--text-primary)]"
+                >
+                  {sec.heading}
+                </a>
+              ))}
+            </nav>
+
+            <div class="pt-3 border-t border-[var(--border-subtle)] space-y-1.5 text-xs">
+              <div class="font-semibold text-[var(--text-primary)]">适用条件</div>
+              {matchedArticle.applicableConditions.map((c) => (
+                <p class="text-[var(--text-secondary)]" set:html={`• ${renderInlineMarkdown(c)}`} />
+              ))}
+            </div>
+
+            {relatedArticles.length > 0 && (
+              <div class="pt-3 border-t border-[var(--border-subtle)] space-y-2">
+                <div class="font-mono-tech text-xs text-[var(--text-muted)]">延伸阅读</div>
+                {relatedArticles.map((r) => (
+                  <a href={r.canonical} class="block text-xs text-[var(--text-primary)] hover:text-[var(--accent-cyan)]">
+                    → {r.title}
+                  </a>
+                ))}
+              </div>
+            )}
+          </div>
+        </aside>
+      </section>
+    )}
   </article>
 </BaseLayout>

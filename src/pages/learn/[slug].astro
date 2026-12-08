@@ -2,7 +2,7 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ArticleView from '@/components/ArticleView.astro';
 import { articles } from '@/data/articles';
-import { buildArticleSchema, buildBreadcrumbSchema, getSiteUrl } from '@/lib/seo';
+import { buildArticleSchema, buildBreadcrumbSchema, buildFaqSchema, getSiteUrl } from '@/lib/seo';
 import type { ArticleMeta } from '@/types/atlas';
 
 export function getStaticPaths() {
@@ -20,7 +20,7 @@ interface Props {
 
 const { article } = Astro.props;
 const siteUrl = getSiteUrl(Astro.site);
-const schemas = [
+const schemas: Record<string, unknown>[] = [
   buildBreadcrumbSchema(siteUrl, [
     { name: '首页', path: '/' },
     { name: '技术研究院', path: '/learn/' },
@@ -35,12 +35,15 @@ const schemas = [
     author: article.author,
   }),
 ];
+const faqSchema = article.faqs ? buildFaqSchema(article.faqs) : null;
+if (faqSchema) schemas.push(faqSchema);
 ---
 
 <BaseLayout
-  title={`${article.title} · Network Atlas`}
+  title={`${article.title} — 机场推 · Network Atlas`}
   description={article.description}
   canonicalPath={article.canonical}
+  ogType="article"
   schemas={schemas}
   showReadingProgress={true}
 >

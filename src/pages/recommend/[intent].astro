@@ -11,6 +11,7 @@ interface IntentConfig {
   directAnswer: string;
   points: string[];
   caveats: string[];
+  faqs?: { q: string; a: string }[];
   relatedLinks: { label: string; href: string }[];
 }
 
@@ -195,14 +196,19 @@ const schemas: Record<string, unknown>[] = [
     author: matchedArticle ? matchedArticle.author : 'Network Atlas 技术编辑部',
   }),
 ];
-const faqSchema = matchedArticle?.faqs ? buildFaqSchema(matchedArticle.faqs) : null;
+const faqSource = matchedArticle?.faqs || item.faqs || [
+  { q: `${item.title.split('：')[0]}最先核对什么？`, a: item.directAnswer },
+  { q: '为什么需要注意服务边界与风险？', a: item.caveats.join('；') },
+];
+const faqSchema = buildFaqSchema(faqSource);
 if (faqSchema) schemas.push(faqSchema);
 ---
 
 <BaseLayout
-  title={`${pageTitle} · Network Atlas`}
+  title={`${pageTitle} — 机场推 · Network Atlas`}
   description={pageDesc}
   canonicalPath={canonicalPath}
+  ogType="article"
   schemas={schemas}
   showReadingProgress={Boolean(matchedArticle)}
 >
@@ -242,6 +248,18 @@ if (faqSchema) schemas.push(faqSchema);
           <li>• {c}</li>
         ))}
       </ul>
+    </section>
+
+    <section class="space-y-3">
+      <h2 class="text-lg font-bold text-[var(--text-primary)]">常见问题</h2>
+      <div class="space-y-3">
+        {faqSource.map((f) => (
+          <div class="atlas-card p-4 space-y-1.5">
+            <h3 class="text-sm font-bold text-[var(--text-primary)]">{f.q}</h3>
+            <p class="text-xs leading-relaxed text-[var(--text-secondary)]">{f.a}</p>
+          </div>
+        ))}
+      </div>
     </section>
 
     <section class="flex flex-wrap gap-3">

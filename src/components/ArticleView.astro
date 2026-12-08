@@ -1,6 +1,7 @@
 ---
 import type { ArticleMeta } from '@/types/atlas';
 import { articles } from '@/data/articles';
+import { renderInlineMarkdown } from '@/lib/markdown';
 
 interface Props {
   article: ArticleMeta;
@@ -26,7 +27,7 @@ const related = articles.filter((a) => article.relatedSlugs.includes(a.slug));
           <span class="rounded-full bg-[var(--surface-nebula)] border border-[var(--border-strong)] px-3 py-0.5 font-mono-tech text-[var(--accent-cyan)]">
             {article.categoryLabel}
           </span>
-          <span class="text-[var(--text-muted)]">更新：{article.updatedAt}</span>
+          <span class="text-[var(--text-muted)]">更新：<time datetime={article.updatedAt}>{article.updatedAt}</time></span>
           <span class="text-[var(--text-muted)]">作者：{article.author}</span>
         </div>
 
@@ -37,13 +38,16 @@ const related = articles.filter((a) => article.relatedSlugs.includes(a.slug));
           {article.description}
         </p>
 
-        <!-- GEO 直接答案框 -->
-        <div class="atlas-card p-5 border-[var(--border-strong)] bg-gradient-to-br from-[var(--surface-nebula)] to-[var(--bg-secondary)]">
+        <!-- 核心结论摘要（TL;DR） -->
+        <aside
+          aria-label="核心结论摘要"
+          class="atlas-card atlas-tldr p-5 border-[var(--border-strong)] bg-gradient-to-br from-[var(--surface-nebula)] to-[var(--bg-secondary)]"
+        >
           <div class="font-mono-tech text-xs font-semibold text-[var(--accent-cyan)] mb-1.5">
-            直接结论（GEO Summary）
+            核心结论 · TL;DR
           </div>
-          <p class="text-sm leading-relaxed text-[var(--text-primary)]">{article.directAnswer}</p>
-        </div>
+          <p class="text-sm leading-relaxed text-[var(--text-primary)]" set:html={renderInlineMarkdown(article.directAnswer)} />
+        </aside>
       </header>
 
       <!-- 正文章节 -->
@@ -52,14 +56,14 @@ const related = articles.filter((a) => article.relatedSlugs.includes(a.slug));
           <section id={sec.id} class="space-y-3 scroll-mt-24">
             <h2 class="text-xl sm:text-2xl font-bold text-[var(--text-primary)]">{sec.heading}</h2>
             {sec.paragraphs.map((p) => (
-              <p class="text-sm sm:text-base leading-relaxed text-[var(--text-secondary)]">{p}</p>
+              <p class="text-sm sm:text-base leading-relaxed text-[var(--text-secondary)]" set:html={renderInlineMarkdown(p)} />
             ))}
             {sec.bullets && (
               <ul class="space-y-2 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-nebula)]/60 p-4 text-sm text-[var(--text-secondary)]">
                 {sec.bullets.map((b) => (
                   <li class="flex items-start gap-2">
                     <span class="text-[var(--accent-cyan)] mt-1">•</span>
-                    <span>{b}</span>
+                    <span set:html={renderInlineMarkdown(b)} />
                   </li>
                 ))}
               </ul>
@@ -74,7 +78,7 @@ const related = articles.filter((a) => article.relatedSlugs.includes(a.slug));
           <h3 class="text-sm font-bold text-[var(--text-primary)]">适用条件</h3>
           <ul class="space-y-1.5 text-xs text-[var(--text-secondary)]">
             {article.applicableConditions.map((c) => (
-              <li>• {c}</li>
+              <li set:html={`• ${renderInlineMarkdown(c)}`} />
             ))}
           </ul>
         </div>
@@ -82,7 +86,7 @@ const related = articles.filter((a) => article.relatedSlugs.includes(a.slug));
           <h3 class="text-sm font-bold text-[var(--tone-warning-text)]">局限性与边界</h3>
           <ul class="space-y-1.5 text-xs text-[var(--text-secondary)]">
             {article.limitations.map((l) => (
-              <li>• {l}</li>
+              <li set:html={`• ${renderInlineMarkdown(l)}`} />
             ))}
           </ul>
         </div>
@@ -96,7 +100,7 @@ const related = articles.filter((a) => article.relatedSlugs.includes(a.slug));
             {article.faqs.map((f) => (
               <div class="atlas-card p-4 space-y-1.5">
                 <h3 class="text-sm font-bold text-[var(--text-primary)]">{f.q}</h3>
-                <p class="text-xs leading-relaxed text-[var(--text-secondary)]">{f.a}</p>
+                <p class="text-xs leading-relaxed text-[var(--text-secondary)]" set:html={renderInlineMarkdown(f.a)} />
               </div>
             ))}
           </div>

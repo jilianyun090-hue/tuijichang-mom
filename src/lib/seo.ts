@@ -28,7 +28,9 @@ export function buildOrganizationSchema(siteUrl: string) {
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: SITE_NAME,
+    alternateName: SITE_SHORT,
     url: siteUrl,
+    logo: `${siteUrl}/favicon.svg`,
     description: SITE_DESCRIPTION,
   };
 }
@@ -55,14 +57,19 @@ export function buildArticleSchema(params: {
   description: string;
   path: string;
   dateModified: string;
+  datePublished?: string;
   author: string;
 }) {
+  const url = `${params.siteUrl}${params.path}`;
   return {
     '@context': 'https://schema.org',
     '@type': 'Article',
     headline: params.title,
     description: params.description,
-    mainEntityOfPage: `${params.siteUrl}${params.path}`,
+    url,
+    mainEntityOfPage: url,
+    image: `${params.siteUrl}/og-cover.png`,
+    datePublished: params.datePublished || params.dateModified,
     dateModified: params.dateModified,
     inLanguage: 'zh-CN',
     author: {
@@ -72,6 +79,14 @@ export function buildArticleSchema(params: {
     publisher: {
       '@type': 'Organization',
       name: SITE_NAME,
+      logo: {
+        '@type': 'ImageObject',
+        url: `${params.siteUrl}/favicon.svg`,
+      },
+    },
+    speakable: {
+      '@type': 'SpeakableSpecification',
+      cssSelector: ['h1', '.atlas-tldr'],
     },
   };
 }

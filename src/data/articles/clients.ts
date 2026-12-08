@@ -25,6 +25,10 @@ export const clientArticles: ArticleMeta[] = [
       { label: 'MetaCubeX / Mihomo 内核规范', type: 'official', date: '2026-12-08' },
     ],
     relatedSlugs: ['mihomo-vs-clash-meta', 'subscription-leak-response', 'guangnianti-clients'],
+    faqs: [
+      { q: '日常使用应该选 Rule 模式还是 Global 模式？', a: '95% 以上场景推荐保持在 Rule（规则模式），仅将海外站点转发至代理，国内软件直连不绕路；Global 全局模式仅用于排查漏网规则域名。' },
+      { q: '终端命令行 git 或 npm 不走代理怎么办？', a: '可在 Clash Verge Rev 设置中开启 TUN 模式接管底层虚拟网卡流量，或在终端设置 HTTP/HTTPS 代理环境变量指向本地 7897 端口。' },
+    ],
     sections: [
       {
         id: 'download-safety',
@@ -39,7 +43,7 @@ export const clientArticles: ArticleMeta[] = [
         heading: '二、订阅链接导入与更新策略',
         paragraphs: [
           '打开 Clash Verge Rev 后，进入左侧「订阅（Profiles）」面板。将服务商后台复制的 Clash 通用订阅 URL 粘贴至顶部输入框，点击「导入（Import）」。导入成功后，强烈建议右键该配置或点击配置详情，将自动更新间隔设置为 `1440` 分钟（24 小时）或 `720` 分钟（12 小时），以确保机场节点发生 IP 轮换或端口维护时，本地客户端能够自动同步最新列表。',
-          '需要注意的是，部分服务商在导入订阅时若遇到超时或拉取失败，通常是因为本地网络屏蔽了默认订阅域名，而非客户端故障。此时可先确认服务商是否提供了备用订阅地址，切勿把自己的订阅链接粘贴到不知名的在线“订阅转换网站”——这相当于把你的账号凭证交给了第三方服务器。',
+          '需要注意的是，部分服务商在导入订阅时若遇到超时或拉取失败，通常是因为本地网络屏蔽了默认订阅域名，而非客户端故障。此时可先确认服务商是否提供了备用订阅地址，切勿把自己的订阅链接粘贴到不知名的在线“订阅转换网站”——详见 [订阅泄露应急指南](/learn/subscription-leak-response/)。',
         ],
       },
       {
@@ -82,6 +86,10 @@ export const clientArticles: ArticleMeta[] = [
       { label: 'MetaCubeX / Mihomo 开源仓库演进记录', type: 'official', date: '2026-12-08' },
     ],
     relatedSlugs: ['clash-verge-rev-guide', 'guangnianti-clients', 'airport-guide-2026'],
+    faqs: [
+      { q: 'Mihomo 和 Clash.Meta 需要重新买机场套餐吗？', a: '不需要，只需卸载已停更的旧版 Clash 客户端，安装基于 Mihomo 内核的 Clash Verge Rev，再导入原机场的订阅链接即可。' },
+      { q: '如果服务商只提供传统格式订阅，Mihomo 内核兼容吗？', a: '完全向后兼容。Mihomo 既支持所有传统 Shadowsocks/Trojan/VMess 配置，也支持 VLESS Reality、Hysteria2 等新协议。' },
+    ],
     sections: [
       {
         id: 'history',
@@ -103,7 +111,7 @@ export const clientArticles: ArticleMeta[] = [
         id: 'migration',
         heading: '三、安全迁移与清理建议',
         paragraphs: [
-          '为了避免协议不兼容以及旧版软件潜在的已知安全漏洞（例如早期版本曾暴露过本地 RESTful API 权限配置风险），我们建议：1）立即导出或备份个人自定义分流规则后，彻底卸载已停更的旧版 Clash 客户端；2）前往官方 GitHub 仓库安装 **Clash Verge Rev**（桌面端）或 **sing-box / Hiddify**；3）若你在某些服务商（如光年梯等存在第三方限制线索的平台）仍遇到订阅解析报错，应优先排查订阅地址是否提供了标准的 Mihomo 配置输出，而非盲目回退老版本软件。',
+          '为了避免协议不兼容以及旧版软件潜在的已知安全漏洞（例如早期版本曾暴露过本地 RESTful API 权限配置风险），我们建议：1）立即导出或备份个人自定义分流规则后，彻底卸载已停更的旧版 Clash 客户端；2）前往官方 GitHub 仓库或通过 [客户端矩阵](/clients/) 安装 **Clash Verge Rev**（桌面端）或 **sing-box / Hiddify**；3）若你在某些服务商（如 [光年梯](/providers/guangnianti/) 等存在第三方限制线索的平台）仍遇到订阅解析报错，应优先排查订阅地址是否提供了标准的 Mihomo 配置输出，而非盲目回退老版本软件。',
         ],
       },
     ],

@@ -23,12 +23,16 @@ export const techArticles: ArticleMeta[] = [
       { label: 'IETF RFC 1928 (SOCKS5) / RFC 9110 (HTTP)', type: 'official', date: '2026-12-08' },
     ],
     relatedSlugs: ['iplc-vs-iepl', 'proxy-ip-types', 'jilianyun-vpn-vs-traditional'],
+    faqs: [
+      { q: '手机和电脑上把机场订阅称为 VPN 准确吗？', a: '日常口语习惯这样叫，但技术上机场提供的是代理节点与分流规则订阅，需配合 Clash Verge Rev 或 Shadowrocket 等代理客户端运行，与传统 IPSec/WireGuard 全局 VPN 不同。' },
+      { q: '为什么开了本地代理端口，有些软件还是连不上？', a: '因为传统 HTTP/SOCKS5 监听端口（如 7897）只处理主动读取系统代理的软件；遇到不遵守系统代理的应用或命令行工具时，需要在客户端开启 TUN 虚拟网卡模式。' },
+    ],
     sections: [
       {
         id: 'why-confused',
         heading: '一、为什么中文网络圈常把这四个概念混为一谈？',
         paragraphs: [
-          '在日常搜索中，无论是寻找开源代理客户端，还是寻找极连云、光年梯这类节点订阅服务，用户都习惯统称为“VPN”或“梯子”。从营销和沟通成本上看，这样叫固然简单，但一旦遇到“为什么开了工具国内网页变慢了”“为什么浏览器能上 Google 但终端 Git 报错”“为什么商家说不支持某协议”等问题时，概念混淆就会直接导致排障无从下手。',
+          '在日常搜索中，无论是寻找开源代理客户端，还是寻找 [极连云](/providers/jilianyun/)、[光年梯](/providers/guangnianti/) 这类节点订阅服务，用户都习惯统称为“VPN”或“梯子”。从营销和沟通成本上看，这样叫固然简单，但一旦遇到“为什么开了工具国内网页变慢了”“为什么浏览器能上 Google 但终端 Git 报错”“为什么商家说不支持某协议”等问题时，概念混淆就会直接导致排障无从下手。',
           '把它们放回计算机网络的 OSI/TCP-IP 分层模型中，各自的分工其实非常清晰：VPN 工作在更底层的虚拟网卡隧道；HTTP/SOCKS5 是具体的本地或远程代理通信协议；而“机场”则是把多台海外服务器节点与分流规则打包成订阅 URL 的服务模式。',
         ],
       },
@@ -53,7 +57,7 @@ export const techArticles: ArticleMeta[] = [
         heading: '四、机场订阅：节点集群 + 规则分流引擎的现代组合',
         paragraphs: [
           '“机场”这一称呼源自早期主流代理软件 Shadowsocks 的图标（一架纸飞机）。今天成熟的机场服务不再只是给你一个单节点 IP，而是提供一条包含几十上百个不同地区节点（港、日、新、美、欧等）以及分流策略的 **Subscription URL（订阅链接）**。',
-          '通过将订阅链接导入 Clash Verge Rev、Shadowrocket 或 sing-box，你可以在本地实现“毫秒级智能分流”：国内流量直连不耗费套餐流量、追踪域名直接拦截、GitHub/Google 走亚太低延迟节点、ChatGPT/Claude 自动固定到美西或新加坡干净出口。这种架构兼顾了速度、成本与灵活性，也是当前中文用户最主流的跨境接入方式。',
+          '通过将订阅链接导入 [Clash Verge Rev](/learn/clash-verge-rev-guide/)、[Shadowrocket](/clients/shadowrocket/) 或 [sing-box](/clients/sing-box-hiddify/)，你可以在本地实现“毫秒级智能分流”：国内流量直连不耗费套餐流量、追踪域名直接拦截、GitHub/Google 走亚太低延迟节点、ChatGPT/Claude 自动固定到美西或新加坡干净出口。这种架构兼顾了速度、成本与灵活性，也是当前中文用户最主流的跨境接入方式。',
         ],
       },
     ],
@@ -80,6 +84,10 @@ export const techArticles: ArticleMeta[] = [
       { label: '跨境传输路由公开技术资料', type: 'official', date: '2026-12-08' },
     ],
     relatedSlugs: ['vpn-vs-proxy-vs-airport', 'peak-hour-troubleshooting', 'airport-guide-2026'],
+    faqs: [
+      { q: 'IPLC 和 IEPL 在实际使用中哪个更好？', a: '两者都走运营商内网点对点跨境通道，普通用户体感差异极小；决定实际稳定性的往往是服务商的国内入口带宽冗余与超售控制比例。' },
+      { q: '看到 10 元以下套餐也写着“全 IEPL 专线”可信吗？', a: '需保持警惕。真正的物理与以太网专线带宽采购成本远高于公网中转，过低单价往往意味着严重超售或仅部分节点走中转。' },
+    ],
     sections: [
       {
         id: 'direct-vs-transit',
@@ -129,6 +137,10 @@ export const techArticles: ArticleMeta[] = [
       { label: 'IPinfo ASN 与托管商分类规范', type: 'official', date: '2026-12-08' },
     ],
     relatedSlugs: ['jilianyun-ip-and-nodes', 'vpn-vs-proxy-vs-airport', 'airport-guide-2026'],
+    faqs: [
+      { q: '原生 IP 一定能稳定看 Netflix 或用 ChatGPT 吗？', a: '不一定。虽然原生 IP 与低风控住宅 IP 的通过率更高，但目标平台的风控列表会持续更新，且多用户共享同一节点出口时仍可能触发人机验证。' },
+      { q: '如何自行检测当前节点的出口 IP 类型？', a: '可使用本站 [IP 与网络检测工具导航](/resources/tools/) 收录的 IPinfo、Scamalytics 与 BrowserLeaks 检查 ASN 归属、风险分值及 WebRTC 泄露情况。' },
+    ],
     sections: [
       {
         id: 'hosting-vs-isp',
@@ -179,6 +191,10 @@ export const techArticles: ArticleMeta[] = [
       { label: 'Network Atlas 排障标准流程', type: 'official', date: '2026-12-08' },
     ],
     relatedSlugs: ['iplc-vs-iepl', 'clash-verge-rev-guide', 'subscription-leak-response'],
+    faqs: [
+      { q: '为什么客户端里 Ping 只有 50ms，打开网页却很慢？', a: '客户端列表显示的多为空载 TCP/ICMP 延迟，未体现晚高峰丢包率、负载抖动（Bufferbloat）或本地 DNS 解析延迟。' },
+      { q: '遇到晚高峰卡顿时应该切节点还是切换协议/模式？', a: '建议先禁用多余浏览器代理扩展确认无端口冲突，随后切换不同区域或不同国内运营商入口节点，并在客户端保留规则分流模式（Rule）。' },
+    ],
     sections: [
       {
         id: 'metrics-explained',
@@ -195,7 +211,7 @@ export const techArticles: ArticleMeta[] = [
           '第一步：**排除本地客户端与浏览器扩展冲突**。检查 Chrome/Edge 中是否同时开启了 SwitchyOmega 等代理插件或残留了其他 VPN 软件的虚拟网卡。多个代理同时接管端口会导致请求死循环或严重延迟，排障时应先禁用浏览器代理扩展，仅保留 Clash Verge Rev 或 Shadowrocket 单独运行。',
           '第二步：**检查本地路由器与 Wi-Fi 信道**。晚间家庭成员集中刷视频时，老旧路由器 NAT 转发性能不足或 2.4GHz Wi-Fi 同频干扰也会造成严重丢包。可尝试用网线直连或切换至 5GHz Wi-Fi 后再测。',
           '第三步：**切换区域与入口节点做横向比对**。如果香港节点晚高峰全线卡顿，先不要急着判定机场不行，尝试切换至日本、新加坡或带有不同国内入口标记（如移动/联通/电信专属入口）的节点。不同省份运营商在不同时段的国际负载差异极大。',
-          '第四步：**使用负载测速验证真实吞吐**。打开本站资源库收录的 Cloudflare Speed Test（`speed.cloudflare.com`），重点观察测试页面中的 **Loaded Latency（负载延迟）** 与 **Packet Loss（丢包率）**，以及是否开启了正确的 Rule 分流与 DNS 设置（如 Fake-IP 模式通常能减少 DNS 递归等待时间，提升网页首屏响应速度）。',
+          '第四步：**使用负载测速验证真实吞吐**。打开本站 [网络检测工具导航](/resources/tools/) 收录的 Cloudflare Speed Test（`speed.cloudflare.com`），重点观察测试页面中的 **Loaded Latency（负载延迟）** 与 **Packet Loss（丢包率）**，以及是否开启了正确的 Rule 分流与 DNS 设置（如 Fake-IP 模式通常能减少 DNS 递归等待时间，提升网页首屏响应速度）。若确认单一服务商长期在晚间 20:00–23:00 连续丢包，可参考 [2026 机场选购指南](/recommend/airport-2026/) 配置一家按量不限时服务作为冗余备用。',
         ],
       },
     ],
@@ -222,6 +238,10 @@ export const techArticles: ArticleMeta[] = [
       { label: '主流代理面板鉴权 Token 机制说明', type: 'official', date: '2026-12-08' },
     ],
     relatedSlugs: ['clash-verge-rev-guide', 'airport-guide-2026', 'peak-hour-troubleshooting'],
+    faqs: [
+      { q: '把订阅链接发到网上“在线订阅转换”安全吗？', a: '不安全。订阅链接内含鉴权 Token，一旦粘贴给不可信的第三方转换站点，等同于把账号使用权交给他人，建议直接使用 Clash Verge Rev 或 sing-box 本地解析。' },
+      { q: '重置订阅链接后，之前充值的套餐流量和有效期会清零吗？', a: '不会。重置订阅仅替换 URL 中的鉴权 Token 使旧链接失效，账户内的剩余流量与到期时间保持不变。' },
+    ],
     sections: [
       {
         id: 'why-token-matters',

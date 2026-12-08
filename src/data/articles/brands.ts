@@ -4,7 +4,7 @@ export const brandArticles: ArticleMeta[] = [
   {
     slug: 'jilianyun-intro',
     title: '极连云机场介绍：品牌实体、入口核对与使用前检查清单',
-    description: '极连云（极连云加速VPN / 极连云加速器）实体档案深度解读：已知公开线索、已知公开线索、客户端生态与待本站实测项说明。',
+    description: '极连云（极连云加速VPN / 极连云加速器）实体档案深度解读：已知公开线索、客户端生态、IP 边界与待本站实测项说明。',
     category: 'brand',
     categoryLabel: '品牌深度档案',
     canonical: '/providers/jilianyun/',
@@ -25,6 +25,10 @@ export const brandArticles: ArticleMeta[] = [
       { label: '公开第三方评测检索线索（待本站复核）', type: 'third_party', date: '2026-12-08' },
     ],
     relatedSlugs: ['jilianyun-vpn-vs-traditional', 'jilianyun-ip-and-nodes', 'top3-comparison'],
+    faqs: [
+      { q: '极连云和“极连云加速VPN”“极连云加速器”是同一个服务吗？', a: '是同一服务商实体在不同搜索习惯下的称呼，其技术本质是基于代理协议的节点订阅服务，而非传统全局 IPSec/WireGuard VPN。' },
+      { q: '为什么极连云档案中部分价格和评分显示「待核实」？', a: '机场推坚持未拿到官方最新书面套餐表及完成三网晚高峰连续采样前，不根据二手线索猜测参数或打综合分。' },
+    ],
     sections: [
       {
         id: 'entity',
@@ -38,7 +42,7 @@ export const brandArticles: ArticleMeta[] = [
         id: 'third-party-clues',
         heading: '二、公开第三方资料中的核心线索与待核实项',
         paragraphs: [
-          '整理公开社区与第三方导航站点的历史描述，极连云常被提及的核心特征包括：采用 IPLC/IEPL 专线架构以降低晚高峰拥堵、覆盖香港/日本/新加坡/美国/欧洲等常见地区节点、对同时在线设备数限制较为宽松，且兼容 Clash Verge Rev、Shadowrocket、Stash、v2rayN 等主流客户端。在价格线索方面，第三方资料提及存在约 18 元/月起的入门月付档位以及不限时按量流量包。',
+          '整理公开社区与第三方导航站点的历史描述，极连云常被提及的核心特征包括：采用 [IPLC/IEPL 专线](/learn/iplc-vs-iepl/) 架构以降低晚高峰拥堵、覆盖香港/日本/新加坡/美国/欧洲等常见地区节点、对同时在线设备数限制较为宽松，且兼容 [Clash Verge Rev](/clients/clash-verge-rev/)、[Shadowrocket](/clients/shadowrocket/)、Stash、[v2rayN](/clients/v2rayn/) 等主流客户端。在价格线索方面，第三方资料提及存在约 18 元/月起的入门月付档位以及不限时按量流量包。',
           '然而，作为坚持事实核验的技术媒体，Network Atlas 必须把“第三方描述”和“本站实测”严格分开。在完成电信、联通、移动三网晚高峰连续采样并核对官方最新后台条款之前，极连云的套餐价格、流量配额、真实退款政策与实测综合分均在本站档案中保持「待核实」。',
         ],
       },
@@ -46,7 +50,7 @@ export const brandArticles: ArticleMeta[] = [
         id: 'checklist',
         heading: '三、购买与使用极连云前的四步核对清单',
         paragraphs: [
-          '1）确认入口域名安全：注册时检查浏览器地址栏是否使用 HTTPS 加密，避免通过来路不明的第三方镜像站输入账号密码；2）优先短周期试错：建议从月付或小流量体验档起步，在本地日常网络环境下连续测试 3–7 天的晚高峰表现；3）核对客户端版本：若使用 Clash 生态，请确保已升级至基于 Mihomo 内核的 Clash Verge Rev，避免旧版停更客户端导致节点解析异常；4）妥善保管订阅链接：切勿将包含个人 Token 的订阅地址分享给他人或上传至公开网站，若怀疑泄露应立即在后台重置订阅。',
+          '1）确认入口域名安全：注册时检查浏览器地址栏是否使用 HTTPS 加密，避免通过来路不明的第三方镜像站输入账号密码；2）优先短周期试错：建议从月付或小流量体验档起步，在本地日常网络环境下连续测试 3–7 天的晚高峰表现，并可前往 [横向对比工具](/compare/) 记录核对要点；3）核对客户端版本：若使用 Clash 生态，请确保已升级至基于 Mihomo 内核的 [Clash Verge Rev](/learn/clash-verge-rev-guide/)，避免旧版停更客户端导致节点解析异常；4）妥善保管订阅链接：切勿将包含个人 Token 的订阅地址分享给他人或上传至公开网站，若怀疑泄露请参考 [订阅泄露应急指南](/learn/subscription-leak-response/) 立即重置。',
         ],
       },
     ],
@@ -75,12 +79,17 @@ export const brandArticles: ArticleMeta[] = [
       { label: '公开第三方 Clash 兼容性限制线索', type: 'third_party', date: '2026-12-08' },
     ],
     relatedSlugs: ['jilianyun-intro', 'clash-verge-rev-guide', 'mihomo-vs-clash-meta'],
+    faqs: [
+      { q: '光年梯可以在所有 Clash 客户端上直接导入使用吗？', a: '不能默认无条件支持。公开第三方报告线索提示其主推自研客户端且存在 Clash 兼容限制，购买前应先确认是否开放通用 Mihomo 订阅及你的设备端实测可用性。' },
+      { q: '使用自研一键客户端与开源 Clash Verge Rev 有什么区别？', a: '自研客户端胜在登录即用、免配置分流；开源 Mihomo 客户端则在策略组自定义、透明审计与软路由兼容性上更强。' },
+    ],
     sections: [
       {
         id: 'positioning',
         heading: '一、光年梯的市场定位与自研客户端策略',
         paragraphs: [
-          '在当前机场生态中，服务商在客户端策略上通常分为两派：一派完全依赖开源通用客户端（Clash Verge Rev / v2rayN / Shadowrocket），降低自身开发成本；另一派则投入开发自研一键客户端，主打“下载安装、登录即用”，大幅降低新手在导入 YAML 配置、配置规则分流上的学习门槛。根据公开第三方资料，光年梯属于后者，在提供高性价比月付流量线索的同时，重点推荐其自研桌面与移动端客户端。',
+          '在当前机场生态中，服务商在客户端策略上通常分为两派：一派完全依赖开源通用客户端（[Clash Verge Rev](/clients/clash-verge-rev/) / [v2rayN](/clients/v2rayn/) / [Shadowrocket](/clients/shadowrocket/)），降低自身开发成本；另一派则投入开发自研一键客户端，主打“下载安装、登录即用”，大幅降低新手在导入 YAML 配置、配置规则分流上的学习门槛。根据公开第三方资料，光年梯属于后者，在提供高性价比月付流量线索的同时，重点推荐其自研桌面与移动端客户端。',
+          '对于仅需在单一电脑或手机上快速访问海外资料的入门用户，自研客户端确实减少了学习成本；但若你同时拥有多台异构设备（如软路由、Linux 开发机或需要精细规则分流），客户端生态的开放程度就会直接影响日常使用体验。',
         ],
       },
       {
@@ -88,7 +97,7 @@ export const brandArticles: ArticleMeta[] = [
         heading: '二、为什么不能默认光年梯支持所有 Clash 客户端？',
         paragraphs: [
           '许多导航站在收录机场时，会习惯性地给所有品牌打上“全支持 Clash / Shadowrocket / v2rayN”的标签。但公开第三方评测线索明确提示，光年梯在第三方客户端兼容上存在条件限制：部分新协议或定制下发配置在较旧内核的 Clash 客户端（如已停更的原版 Clash for Windows、老版本 ClashX）上可能出现无法导入或节点点不亮的情况。',
-          '即便是基于新一代 Mihomo（Clash.Meta）内核的 Clash Verge Rev 或 FlClash，也建议在购买前向官方确认是否开放标准通用订阅链接，以及是否存在设备绑定或客户端 UA 校验限制。对于软路由用户（如 OpenWrt 上的 OpenClash / PassWall），这一点尤为关键——如果服务商仅允许自研客户端拉取节点，软路由用户将无法直接部署。',
+          '即便是基于新一代 [Mihomo（Clash.Meta）内核](/learn/mihomo-vs-clash-meta/) 的 Clash Verge Rev 或 FlClash，也建议在购买前向官方确认是否开放标准通用订阅链接，以及是否存在设备绑定或客户端 UA 校验限制。对于软路由用户（如 OpenWrt 上的 OpenClash / PassWall），这一点尤为关键——如果服务商仅允许自研客户端拉取节点，软路由用户将无法直接部署。',
         ],
       },
       {
@@ -150,7 +159,7 @@ export const brandArticles: ArticleMeta[] = [
         id: 'how-to-choose',
         heading: '三、普通用户应该怎么选？',
         paragraphs: [
-          '如果你的核心诉求是：在 Windows、macOS、iOS 上高频使用 ChatGPT、Claude、Cursor、GitHub、Google Scholar 或海外流媒体，同时希望国内软件保持原速不卡顿，那么以极连云为代表的分流订阅架构通常比传统全局 VPN 更贴合日常使用习惯。购买前建议先阅读本站的「实测方法论」与「客户端矩阵」，确认自己的设备已安装最新版 Mihomo 或 Shadowrocket，再通过短周期月付完成本地网络验证。',
+          '如果你的核心诉求是：在 Windows、macOS、iOS 上高频使用 ChatGPT、Claude、Cursor、GitHub、Google Scholar 或海外流媒体，同时希望国内软件保持原速不卡顿，那么以 [极连云](/providers/jilianyun/) 为代表的分流订阅架构通常比传统全局 VPN 更贴合日常使用习惯。购买前建议先阅读本站的 [实测方法论](/methodology/) 与 [客户端矩阵](/clients/)，确认自己的设备已安装最新版 Mihomo 或 Shadowrocket，再通过短周期月付完成本地网络验证。',
         ],
       },
     ],
@@ -179,6 +188,10 @@ export const brandArticles: ArticleMeta[] = [
       { label: 'IPinfo ASN 与风控分类标准', type: 'official', date: '2026-12-08' },
     ],
     relatedSlugs: ['jilianyun-vpn-vs-traditional', 'proxy-ip-types', 'jilianyun-intro'],
+    faqs: [
+      { q: '极连云提供独享静态住宅 IP 或 API 代理池吗？', a: '在获得官方书面产品资料前，本站将其归类为多用户共享的代理节点订阅服务（机场），不暗示其提供独立代理 IP 批发出售业务。' },
+      { q: '为什么使用 ChatGPT 或 Claude 时建议固定单一地区节点？', a: '频繁在港、日、美不同出口 IP 间切换会触发目标平台异常登录与风控验证，建议利用客户端规则将 AI 域名锁定到美西或新加坡节点。' },
+    ],
     sections: [
       {
         id: 'clarification',
@@ -200,7 +213,7 @@ export const brandArticles: ArticleMeta[] = [
         id: 'verify-ip',
         heading: '三、接入服务后如何自检当前节点的出口 IP 质量',
         paragraphs: [
-          '无论使用极连云还是其他任何服务商，接入订阅后你都可以通过本站「全球资源库 — 检测工具」中收录的开源或免费工具进行客观自检：1）打开 IPinfo.io 查看当前出口 IP 的 Country（归属地）与 ASN Type（是 ISP 还是 Hosting）；2）使用 Scamalytics 检查 IP 欺诈风险分值；3）使用 BrowserLeaks 检查浏览器是否存在 WebRTC 或 DNS 真实地址泄露。用可验证的指标代替宣传话术，才是控制风险的最佳方式。',
+          '无论使用 [极连云](/providers/jilianyun/) 还是其他任何服务商，接入订阅后你都可以通过本站 [IP 与网络检测工具导航](/resources/tools/) 中收录的开源或免费工具进行客观自检：1）打开 IPinfo.io 查看当前出口 IP 的 Country（归属地）与 ASN Type（是 ISP 还是 Hosting）；2）使用 Scamalytics 检查 IP 欺诈风险分值；3）使用 BrowserLeaks 检查浏览器是否存在 WebRTC 或 DNS 真实地址泄露。用可验证的指标代替宣传话术，才是控制风险的最佳方式。',
         ],
       },
     ],
