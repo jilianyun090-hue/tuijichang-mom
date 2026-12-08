@@ -94,11 +94,11 @@ export default function NetworkAtlasHero() {
           <div className="lg:col-span-6 space-y-6">
             <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface-nebula)]/90 px-3.5 py-1 text-xs font-medium text-[var(--accent-cyan)] shadow-sm">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>Network Atlas · 深度导航与技术媒体</span>
+              <span>机场推 (jichangtui.mom) · 独立机场评测与技术导航</span>
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[var(--text-primary)] leading-[1.15]">
-              机场推荐与跨境网络探索图谱
+              机场推：2026 机场推荐与实测指南
             </h1>
 
             <p className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed max-w-2xl">

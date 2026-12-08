@@ -130,6 +130,14 @@ if (!jilianyunVpnLearnHtml.includes('"@type":"FAQPage"')) {
   errors++;
 }
 
+for (const checkFile of ['index.html', 'llms.txt', 'rss.xml']) {
+  const txt = fs.readFileSync(path.join(DIST, checkFile), 'utf-8');
+  if (/Network Atlas|网络探索图谱/i.test(txt)) {
+    console.error(`[FAIL] Legacy brand name found in ${checkFile}`);
+    errors++;
+  }
+}
+
 // 秘密扫描（检查 src 下是否存在疑似密钥或硬编码真实 token）
 function scanSecrets(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {

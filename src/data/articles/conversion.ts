@@ -10,7 +10,7 @@ export const conversionArticles: ArticleMeta[] = [
     canonical: '/recommend/airport-2026/',
     directAnswer: '挑选稳定机场应遵循“先月付后长期、先查客户端内核兼容、看晚高峰连接成功率而非单一测速峰值”三大原则；对主观推荐与客观实测数据应分开评估，并保留至少一家按量计费服务作为防失联冗余。',
     updatedAt: '2026-12-08',
-    author: 'Network Atlas 技术编辑部',
+    author: '机场推技术编辑部',
     status: 'published',
     applicableConditions: [
       '需要在 Windows / macOS / iOS / Android 上稳定访问海外工作、AI 与学术资源的用户',
@@ -21,7 +21,7 @@ export const conversionArticles: ArticleMeta[] = [
       '流媒体（Netflix/Disney+）与 AI 工具可用性取决于出口 IP 策略，并非永久解锁保证',
     ],
     evidence: [
-      { label: 'Network Atlas 实测方法论 v1.0', type: 'official', date: '2026-12-08' },
+      { label: '机场推实测方法论 v1.0', type: 'official', date: '2026-12-08' },
       { label: 'Bing SERP 行业结构调研', type: 'third_party', date: '2026-12-08' },
     ],
     relatedSlugs: ['jilianyun-intro', 'guangnianti-clients', 'vpn-vs-proxy-vs-airport'],
@@ -43,7 +43,7 @@ export const conversionArticles: ArticleMeta[] = [
         id: 'criteria',
         heading: '二、评估稳定性的六大核心维度（取代盲看测速截图）',
         paragraphs: [
-          '在市面上绝大多数评测博客中，你经常能看到一张“凌晨两点跑满千兆宽带”的 Speedtest 截图。但这种截图对日常办公与流媒体几乎没有参考价值——因为决定你打开 ChatGPT 或观看 4K 视频是否卡顿的，是晚高峰的连续吞吐与零丢包能力。在 Network Atlas 的评价体系中，我们采用六项加权维度来衡量服务商质量：',
+          '在市面上绝大多数评测博客中，你经常能看到一张“凌晨两点跑满千兆宽带”的 Speedtest 截图。但这种截图对日常办公与流媒体几乎没有参考价值——因为决定你打开 ChatGPT 或观看 4K 视频是否卡顿的，是晚高峰的连续吞吐与零丢包能力。在 机场推（jichangtui.mom）的评价体系中，我们采用六项加权维度来衡量服务商质量：',
           '第一是连接成功率（权重 30%）：在不同时段、不同网络环境（家庭宽带、校园网、蜂窝移动网络）下，客户端首次发起 TLS/QUIC 握手并成功返回数据的比例。第二是晚高峰稳定性（权重 25%）：20:00–23:00 国际出口拥堵窗口的连续响应表现，重点观察是否出现周期性断流或速率断崖式下跌。第三是延迟与丢包率（权重 15%）：不仅看空载 Ping 值，更要看并发下载时的负载延迟（Loaded Latency）与抖动幅度。',
           '第四是价格透明度（权重 15%）：是否清晰标注每月流量配额、高倍率节点（如 2x/3x）扣费规则，以及年付折算时是否如实列出一次性实付总金额。第五是客户端兼容性（权重 10%）：是否标准兼容 Mihomo（[Clash Verge Rev](/learn/clash-verge-rev-guide/)）、[Shadowrocket](/clients/shadowrocket/)、[v2rayN](/clients/v2rayn/) 与 [sing-box](/clients/sing-box-hiddify/)，是否存在自研客户端绑定限制。第六是客服与政策透明度（权重 5%）：包括在线设备数限制、退款条款以及域名变更公告机制。',
         ],
@@ -91,7 +91,7 @@ export const conversionArticles: ArticleMeta[] = [
     canonical: '/reviews/top3-comparison/',
     directAnswer: '极连云、光年梯与大佬云在本站「编辑精选排序」中分列前三位。选型时应重点核对各自客户端生态差异（如光年梯存在第三方 Clash 限制线索）、月付入门门槛与本地晚高峰实测表现；在「客观数据榜」中，三家与全库品牌按统一标准评估。',
     updatedAt: '2026-12-08',
-    author: 'Network Atlas 技术编辑部',
+    author: '机场推技术编辑部',
     status: 'published',
     applicableConditions: [
       '在极连云、光年梯、大佬云三家重点评测品牌之间做横向对比的用户',
@@ -115,7 +115,7 @@ export const conversionArticles: ArticleMeta[] = [
         id: 'transparency-first',
         heading: '一、先看透明披露：重点评测排序与客观实测的区别',
         paragraphs: [
-          '在评测与导航领域，最容易误导用户的做法就是把主观推荐包装成“纯客观第一名”。机场推（Network Atlas）选择把规则完全摊开在桌面上：[极连云](/providers/jilianyun/)（#1）、[光年梯](/providers/guangnianti/)（#2）、[大佬云](/providers/dalaoyun/)（#3）属于本期重点追踪评测样本，可在 [双轨排行榜](/rankings/) 一键切换对照，所有外部参考链接均使用 `rel="nofollow noopener noreferrer"`。',
+          '在评测与导航领域，最容易误导用户的做法就是把主观推荐包装成“纯客观第一名”。机场推（jichangtui.mom）选择把规则完全摊开在桌面上：[极连云](/providers/jilianyun/)（#1）、[光年梯](/providers/guangnianti/)（#2）、[大佬云](/providers/dalaoyun/)（#3）属于本期重点追踪评测样本，可在 [双轨排行榜](/rankings/) 一键切换对照，所有外部参考链接均使用 `rel="nofollow noopener noreferrer"`。',
           '同时，在尚未完成业主授权核验（如官方最新套餐表、真实官网主域、多运营商晚高峰样本）之前，本站坚持不虚构任何精确的“延迟 ms”或“下载 Mbps”数值，所有未证实参数在数据库和对比工具中一律保留 `null`（显示为「待核实」）。下面我们基于已收集到的公开第三方线索，帮你拆解三家品牌的核对重点。',
         ],
       },

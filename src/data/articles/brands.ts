@@ -8,9 +8,9 @@ export const brandArticles: ArticleMeta[] = [
     category: 'brand',
     categoryLabel: '品牌深度档案',
     canonical: '/providers/jilianyun/',
-    directAnswer: '极连云在 Network Atlas 重点评测档案中位列第 1 位。公开第三方线索显示其主打 IPLC/IEPL 专线与多端通用订阅，但本站尚未完成独立多运营商晚高峰测速，所有未核实参数当前保持「待核实」。',
+    directAnswer: '极连云在机场推（jichangtui.mom）重点评测档案中位列第 1 位。公开第三方线索显示其主打 IPLC/IEPL 专线与多端通用订阅，但本站尚未完成独立多运营商晚高峰测速，所有未核实参数当前保持「待核实」。',
     updatedAt: '2026-12-08',
-    author: 'Network Atlas 品牌核验组',
+    author: '机场推品牌核验组',
     status: 'published',
     applicableConditions: [
       '关注极连云品牌背景、需要区分“极连云加速VPN / 加速器 / 机场”等搜索称呼的用户',
@@ -43,7 +43,7 @@ export const brandArticles: ArticleMeta[] = [
         heading: '二、公开第三方资料中的核心线索与待核实项',
         paragraphs: [
           '整理公开社区与第三方导航站点的历史描述，极连云常被提及的核心特征包括：采用 [IPLC/IEPL 专线](/learn/iplc-vs-iepl/) 架构以降低晚高峰拥堵、覆盖香港/日本/新加坡/美国/欧洲等常见地区节点、对同时在线设备数限制较为宽松，且兼容 [Clash Verge Rev](/clients/clash-verge-rev/)、[Shadowrocket](/clients/shadowrocket/)、Stash、[v2rayN](/clients/v2rayn/) 等主流客户端。在价格线索方面，第三方资料提及存在约 18 元/月起的入门月付档位以及不限时按量流量包。',
-          '然而，作为坚持事实核验的技术媒体，Network Atlas 必须把“第三方描述”和“本站实测”严格分开。在完成电信、联通、移动三网晚高峰连续采样并核对官方最新后台条款之前，极连云的套餐价格、流量配额、真实退款政策与实测综合分均在本站档案中保持「待核实」。',
+          '然而，作为坚持事实核验的技术媒体，机场推必须把“第三方描述”和“本站实测”严格分开。在完成电信、联通、移动三网晚高峰连续采样并核对官方最新后台条款之前，极连云的套餐价格、流量配额、真实退款政策与实测综合分均在本站档案中保持「待核实」。',
         ],
       },
       {
@@ -64,7 +64,7 @@ export const brandArticles: ArticleMeta[] = [
     canonical: '/providers/guangnianti/',
     directAnswer: '光年梯位列重点评测档案第 2 位。第三方资料提示其主推官方自研客户端，部分新协议在较旧内核 Clash 上可能存在解析限制，因此本站将其第三方 Clash 兼容性标为「存在限制线索 / 待复核」，不作默认支持承诺。',
     updatedAt: '2026-12-08',
-    author: 'Network Atlas 客户端兼容组',
+    author: '机场推客户端兼容组',
     status: 'published',
     applicableConditions: [
       '习惯使用 Clash Verge Rev、Mihomo、OpenClash 或 Shadowrocket 的进阶用户',
@@ -118,7 +118,7 @@ export const brandArticles: ArticleMeta[] = [
     canonical: '/learn/jilianyun-vpn-vs-traditional/',
     directAnswer: '“极连云加速VPN”“极连云加速器”与“极连云机场”指向同一服务商实体（极连云）。它在技术上属于基于代理协议与分流订阅的服务（俗称机场），而非传统商业 IPSec/WireGuard 全局 VPN；其优势在于可配合 Clash/Shadowrocket 实现国内直连、海外分流。',
     updatedAt: '2026-12-08',
-    author: 'Network Atlas 品牌核验组',
+    author: '机场推品牌核验组',
     status: 'published',
     applicableConditions: [
       '通过搜索“VPN推荐”“加速器”或“极连云加速VPN”寻找跨境网络工具的用户',
@@ -173,7 +173,7 @@ export const brandArticles: ArticleMeta[] = [
     canonical: '/learn/jilianyun-ip-and-nodes/',
     directAnswer: '用户检索“极连云 IP”通常关心其代理节点的出口 IP 是否为干净原生 IP（用于 ChatGPT、Claude 或 Netflix）。需要明确：在获得官方独立出口 IP 产品资料前，极连云仍定位为代理节点订阅服务，而非独立 HTTP/SOCKS5 代理 IP 批发商。',
     updatedAt: '2026-12-08',
-    author: 'Network Atlas 网络协议组',
+    author: '机场推网络协议组',
     status: 'published',
     applicableConditions: [
       '关注 ChatGPT、Claude、TikTok 或海外流媒体出口 IP 纯净度的用户',

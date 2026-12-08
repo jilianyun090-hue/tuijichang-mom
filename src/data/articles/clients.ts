@@ -10,7 +10,7 @@ export const clientArticles: ArticleMeta[] = [
     canonical: '/learn/clash-verge-rev-guide/',
     directAnswer: 'Clash Verge Rev 是目前 Windows、macOS 与 Linux 桌面端最主流的开源代理客户端，内置 Mihomo（原 Clash.Meta）内核。日常使用推荐保持在 Rule（规则模式），仅在排查特定站点分流异常时临时切换 Global；需要代理终端命令行或无视系统代理的应用时，应开启 TUN 模式。',
     updatedAt: '2026-12-08',
-    author: 'Network Atlas 客户端兼容组',
+    author: '机场推客户端兼容组',
     status: 'published',
     applicableConditions: [
       '使用 Windows 10/11、macOS（Intel / Apple Silicon）或 Linux 桌面端导入机场订阅的用户',
@@ -73,7 +73,7 @@ export const clientArticles: ArticleMeta[] = [
     canonical: '/learn/mihomo-vs-clash-meta/',
     directAnswer: 'Mihomo 就是原 Clash.Meta 内核的正式新名称，两者属于同一开源项目演进脉络，只是在不同阶段使用了不同名称。由于原版 Clash 内核早已停更，不支持 VLESS Reality、Hysteria2、TUIC 等新一代抗封锁协议，因此用旧版客户端导入现代机场订阅常常会直接报错。',
     updatedAt: '2026-12-08',
-    author: 'Network Atlas 客户端兼容组',
+    author: '机场推客户端兼容组',
     status: 'published',
     applicableConditions: [
       '遇到“unsupported proxy type”“订阅 YAML 解析失败”或节点全红提示的 Clash 用户',

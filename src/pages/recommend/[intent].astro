@@ -193,7 +193,7 @@ const schemas: Record<string, unknown>[] = [
     description: pageDesc,
     path: canonicalPath,
     dateModified: matchedArticle ? matchedArticle.updatedAt : '2026-12-08',
-    author: matchedArticle ? matchedArticle.author : 'Network Atlas 技术编辑部',
+    author: matchedArticle ? matchedArticle.author : '机场推技术编辑部',
   }),
 ];
 const faqSource = matchedArticle?.faqs || item.faqs || [
@@ -205,7 +205,7 @@ if (faqSchema) schemas.push(faqSchema);
 ---
 
 <BaseLayout
-  title={`${pageTitle} — 机场推 · Network Atlas`}
+  title={`${pageTitle} — 机场推 jichangtui.mom`}
   description={pageDesc}
   canonicalPath={canonicalPath}
   ogType="article"

@@ -10,7 +10,7 @@ export const techArticles: ArticleMeta[] = [
     canonical: '/learn/vpn-vs-proxy-vs-airport/',
     directAnswer: '传统 VPN 在操作系统网络层建立加密虚拟网卡并接管全部流量；HTTP 与 SOCKS5 是应用层或会话层代理协议，通常只代理单个软件请求；“机场”则是提供多地区代理节点与规则订阅的服务商，借助 Clash/Shadowrocket 等客户端实现按域名精细分流。',
     updatedAt: '2026-12-08',
-    author: 'Network Atlas 网络协议组',
+    author: '机场推网络协议组',
     status: 'published',
     applicableConditions: [
       '初次接触跨境网络工具、经常把 VPN/代理/机场/梯子混为一谈的读者',
@@ -71,7 +71,7 @@ export const techArticles: ArticleMeta[] = [
     canonical: '/learn/iplc-vs-iepl/',
     directAnswer: '公网直连与普通 BGP 中转依然经过公网国际出口，晚高峰易受丢包与抖动影响；IPLC（国际专线）与 IEPL（以太网专线）通过运营商内网点对点跨境传输，不经过公网拥堵路由，晚高峰稳定性最高，但带宽采购成本显著高于公网中转。',
     updatedAt: '2026-12-08',
-    author: 'Network Atlas 网络协议组',
+    author: '机场推网络协议组',
     status: 'published',
     applicableConditions: [
       '需要高频远程办公、跨境视频会议、低延迟开发或对晚高峰丢包极度敏感的用户',
@@ -124,7 +124,7 @@ export const techArticles: ArticleMeta[] = [
     canonical: '/learn/proxy-ip-types/',
     directAnswer: '机房 IP 来自数据中心（ASN 标记为 Hosting），成本低但极易被流媒体与 AI 平台风控；原生 IP 指注册地与机房物理位置一致的 IP；住宅 IP 属于家庭宽带运营商（ISP），风控率最低但带宽成本高。任何 IP 类型都不构成目标平台的永久解锁保证。',
     updatedAt: '2026-12-08',
-    author: 'Network Atlas 网络协议组',
+    author: '机场推网络协议组',
     status: 'published',
     applicableConditions: [
       '使用 ChatGPT、Claude、Gemini、Netflix、Disney+ 或 TikTok 遇到地区限制与频繁验证的用户',
@@ -178,7 +178,7 @@ export const techArticles: ArticleMeta[] = [
     canonical: '/learn/peak-hour-troubleshooting/',
     directAnswer: '晚高峰（20:00–23:00）卡顿通常源于国际出口拥堵、节点高负载、本地 DNS 解析异常或客户端多代理冲突。排查应按“先测本地直连网关 -> 排除浏览器扩展冲突 -> 对比不同区域节点负载延迟与丢包 -> 检查协议与 TUN 模式”四步定位，避免盲目更换服务商。',
     updatedAt: '2026-12-08',
-    author: 'Network Atlas 网络协议组',
+    author: '机场推网络协议组',
     status: 'published',
     applicableConditions: [
       '白天速度飞快但一到晚上 8 点至 11 点网页缓冲缓慢、视频分辨率自动降级的用户',
@@ -188,7 +188,7 @@ export const techArticles: ArticleMeta[] = [
       '若本地宽带运营商在特定时段对跨省出口存在严厉 QOS 限速，单纯调整客户端参数只能部分缓解，无法突破物理带宽上限',
     ],
     evidence: [
-      { label: 'Network Atlas 排障标准流程', type: 'official', date: '2026-12-08' },
+      { label: '机场推排障标准流程', type: 'official', date: '2026-12-08' },
     ],
     relatedSlugs: ['iplc-vs-iepl', 'clash-verge-rev-guide', 'subscription-leak-response'],
     faqs: [
@@ -225,7 +225,7 @@ export const techArticles: ArticleMeta[] = [
     canonical: '/learn/subscription-leak-response/',
     directAnswer: '订阅链接中包含你的专属鉴权 Token，一旦泄露他人即可直接拉取并使用你的全部节点流量。发现异常耗流或误传链接后，应立即登录控制台点击「重置订阅链接（Reset Token）」，并在所有设备删除旧配置重新导入。',
     updatedAt: '2026-12-08',
-    author: 'Network Atlas 安全与合规组',
+    author: '机场推安全与合规组',
     status: 'published',
     applicableConditions: [
       '发现后台剩余流量在未使用时段异常暴增的用户',

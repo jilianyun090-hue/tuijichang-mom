@@ -207,7 +207,7 @@ for p in providers_raw:
         'verifiedAt': None,
         'summary': note_info.get(
             'summary',
-            f'{name} 已收录于 Network Atlas 品牌档案索引，当前处于资料核验队列中；套餐价格、协议支持与晚高峰表现待实测确认。',
+            f'{name} 已收录于机场推（jichangtui.mom）品牌档案索引，当前处于资料核验队列中；套餐价格、协议支持与晚高峰表现待实测确认。',
         ),
         'aliases': note_info.get('aliases', []),
         'sources': note_info.get(

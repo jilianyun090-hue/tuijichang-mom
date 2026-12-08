@@ -21,8 +21,8 @@
   <circle cx="1040" cy="230" r="9" fill="#8B5CF6" />
   <circle cx="995" cy="340" r="10" fill="#FFFFFF" />
   <rect x="120" y="130" width="230" height="38" rx="19" fill="#1E293B" stroke="#5271FF" stroke-opacity="0.5" />
-  <text x="144" y="155" fill="#20D9B5" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600">jichangtui.mom · Network Atlas</text>
-  <text x="120" y="255" fill="#F8FAFC" font-family="system-ui, -apple-system, PingFang SC, sans-serif" font-size="56" font-weight="800">机场推 · 跨境网络探索图谱</text>
+  <text x="144" y="155" fill="#20D9B5" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="600">jichangtui.mom · 机场推</text>
+  <text x="120" y="255" fill="#F8FAFC" font-family="system-ui, -apple-system, PingFang SC, sans-serif" font-size="56" font-weight="800">机场推 · 2026 机场推荐与实测指南</text>
   <text x="120" y="325" fill="#CBD5E1" font-family="system-ui, -apple-system, PingFang SC, sans-serif" font-size="28" font-weight="500">2026 机场推荐 · 双轨天梯榜 · 客户端矩阵 · 专线原理</text>
   <text x="120" y="420" fill="#94A3B8" font-family="system-ui, -apple-system, PingFang SC, sans-serif" font-size="22">坚持编辑精选与客观实测对照 · 未知参数透明标为「待核实」</text>
   <rect x="120" y="465" width="460" height="4" rx="2" fill="url(#accent)" />

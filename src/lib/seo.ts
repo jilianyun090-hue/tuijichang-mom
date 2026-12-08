@@ -1,4 +1,4 @@
-export const SITE_NAME = '机场推 · Network Atlas';
+export const SITE_NAME = '机场推 · jichangtui.mom';
 export const SITE_SHORT = '机场推';
 export const SITE_DESCRIPTION =
   '机场推（jichangtui.mom）专注 2026机场推荐、机场排行天梯榜、梯子推荐与 VPN推荐深度评测。坚持编辑精选与客观实测对照、未知参数透明披露。';
