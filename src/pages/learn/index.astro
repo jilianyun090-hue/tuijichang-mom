@@ -1,0 +1,47 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { articles } from '@/data/articles';
+import { buildBreadcrumbSchema, getSiteUrl } from '@/lib/seo';
+
+const siteUrl = getSiteUrl(Astro.site);
+const learnArticles = articles.filter((a) => a.canonical.startsWith('/learn/'));
+const schemas = [
+  buildBreadcrumbSchema(siteUrl, [
+    { name: '首页', path: '/' },
+    { name: '技术研究院', path: '/learn/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="技术研究院：代理协议、IPLC 专线、IP 百科与排障教程 · Network Atlas"
+  description="客观拆解 VPN 与代理区别、IPLC/IEPL 与 BGP 线路架构、原生/住宅 IP 风控、Mihomo 内核演进与晚高峰卡顿排查。"
+  canonicalPath="/learn/"
+  schemas={schemas}
+>
+  <section class="atlas-container py-10 space-y-8">
+    <nav aria-label="面包屑导航" class="text-xs text-[var(--text-muted)]">
+      <a href="/" class="hover:text-[var(--accent-cyan)]">首页</a> / <span class="text-[var(--text-primary)]">技术研究院</span>
+    </nav>
+
+    <header class="space-y-3 max-w-3xl">
+      <h1 class="text-3xl sm:text-4xl font-bold text-[var(--text-primary)]">技术研究院与知识图谱</h1>
+      <p class="text-sm text-[var(--text-secondary)]">
+        从传输层协议到客户端规则模式，提供可验证、无营销水分的技术科普与排障指南。
+      </p>
+    </header>
+
+    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {learnArticles.map((art) => (
+        <a href={art.canonical} class="atlas-card atlas-card-glow p-6 flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <span class="font-mono-tech text-[11px] text-[var(--accent-aurora)]">{art.categoryLabel}</span>
+            <h2 class="text-lg font-bold text-[var(--text-primary)]">{art.title}</h2>
+            <p class="text-xs leading-relaxed text-[var(--text-secondary)]">{art.directAnswer}</p>
+          </div>
+          <span class="text-xs font-semibold text-[var(--accent-cyan)]">阅读教程 →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,84 @@
+{
+  "$schema": "https://network-atlas.local/schemas/design-tokens.v1.json",
+  "meta": {
+    "name": "Network Atlas 网络探索图谱",
+    "version": "1.0.0",
+    "concept": "Network Atlas — 深空拓扑网络导航与技术媒体"
+  },
+  "colors": {
+    "dark": {
+      "bgPrimary": "#080C16",
+      "bgSecondary": "#0D1322",
+      "surfaceNebula": "#121B2D",
+      "surfaceElevated": "#18233A",
+      "borderSubtle": "rgba(148, 163, 184, 0.14)",
+      "borderStrong": "rgba(82, 113, 255, 0.35)",
+      "textPrimary": "#F4F7FC",
+      "textSecondary": "#B7C4DC",
+      "textMuted": "#7E8FA9",
+      "accentElectric": "#5271FF",
+      "accentAurora": "#8B5CF6",
+      "accentCyan": "#20D9B5",
+      "statusSuccess": "#20D9B5",
+      "statusWarning": "#F59E0B",
+      "statusDanger": "#F43F5E",
+      "statusInfo": "#5271FF"
+    },
+    "light": {
+      "bgPrimary": "#F4F7FC",
+      "bgSecondary": "#EBF0F9",
+      "surfaceNebula": "#FFFFFF",
+      "surfaceElevated": "#F8FAFF",
+      "borderSubtle": "rgba(15, 23, 42, 0.10)",
+      "borderStrong": "rgba(82, 113, 255, 0.35)",
+      "textPrimary": "#0B1120",
+      "textSecondary": "#334155",
+      "textMuted": "#64748B",
+      "accentElectric": "#3E5BFF",
+      "accentAurora": "#7C3AED",
+      "accentCyan": "#0D9488",
+      "statusSuccess": "#0D9488",
+      "statusWarning": "#D97706",
+      "statusDanger": "#E11D48",
+      "statusInfo": "#3E5BFF"
+    }
+  },
+  "typography": {
+    "fontSans": "'Geist', 'Inter', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', system-ui, -apple-system, sans-serif",
+    "fontMono": "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace",
+    "scale": {
+      "h1": { "size": "clamp(2rem, 4vw, 3.25rem)", "lineHeight": 1.15, "letterSpacing": "-0.02em", "weight": 700 },
+      "h2": { "size": "clamp(1.5rem, 2.5vw, 2.25rem)", "lineHeight": 1.25, "letterSpacing": "-0.015em", "weight": 700 },
+      "h3": { "size": "1.25rem", "lineHeight": 1.35, "weight": 600 },
+      "body": { "size": "1rem", "lineHeight": 1.7, "weight": 400 },
+      "small": { "size": "0.875rem", "lineHeight": 1.55, "weight": 400 },
+      "mono": { "size": "0.8125rem", "lineHeight": 1.5, "weight": 500 }
+    }
+  },
+  "layout": {
+    "columns": 12,
+    "maxWidth": "1440px",
+    "baseUnit": "8px",
+    "gutter": "24px",
+    "containerPaddingMobile": "16px",
+    "containerPaddingDesktop": "32px",
+    "minSupportedWidth": "320px"
+  },
+  "radii": {
+    "card": "16px",
+    "cardLarge": "24px",
+    "panel": "12px",
+    "pill": "9999px"
+  },
+  "motion": {
+    "durationFast": "150ms",
+    "durationBase": "240ms",
+    "durationSlow": "350ms",
+    "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "reducedMotion": "respects prefers-reduced-motion: reduce"
+  },
+  "accessibility": {
+    "contrastTarget": "WCAG AA (>= 4.5:1 normal text, >= 3:1 large text)",
+    "focusRing": "2px solid #20D9B5 with 2px offset"
+  }
+}

@@ -1,0 +1,193 @@
+---
+import '@/styles/global.css';
+import HeaderNav from '@/components/HeaderNav';
+import CommandSearch, { type SearchIndexItem } from '@/components/CommandSearch';
+import Footer from '@/components/Footer.astro';
+import { allProviders, faqClusters } from '@/lib/data';
+import { articles } from '@/data/articles';
+import { clientGuides } from '@/data/clients';
+import { resourceItems } from '@/data/resources';
+import {
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  buildOrganizationSchema,
+  buildWebSiteSchema,
+  getSiteUrl,
+} from '@/lib/seo';
+
+interface Props {
+  title: string;
+  description?: string;
+  keywords?: string;
+  canonicalPath?: string;
+  noindex?: boolean;
+  schemas?: Record<string, unknown>[];
+  showReadingProgress?: boolean;
+}
+
+const {
+  title,
+  description = SITE_DESCRIPTION,
+  keywords = '2026机场推荐,机场推荐,梯子推荐,VPN推荐,机场排行,机场天梯榜',
+  canonicalPath,
+  noindex = false,
+  schemas = [],
+  showReadingProgress = false,
+} = Astro.props;
+
+const siteUrl = getSiteUrl(Astro.site);
+const resolvedPath = canonicalPath || Astro.url.pathname;
+const canonicalUrl = `${siteUrl}${resolvedPath.startsWith('/') ? resolvedPath : `/${resolvedPath}`}`;
+const isPreview = import.meta.env.PUBLIC_IS_PREVIEW === 'true' || noindex;
+
+const searchItems: SearchIndexItem[] = [
+  ...allProviders.map((p) => ({
+    title: p.name,
+    subtitle: p.relationship === 'featured' ? '重点评测 · 实体档案与核验清单' : p.summary,
+    type: '品牌' as const,
+    href: `/providers/${p.slug}/`,
+    keywords: [p.name, p.slug, ...(p.aliases || [])].join(' '),
+  })),
+  ...articles.map((a) => ({
+    title: a.title,
+    subtitle: a.directAnswer,
+    type: '文章' as const,
+    href: a.canonical,
+    keywords: `${a.categoryLabel} ${a.slug}`,
+  })),
+  ...clientGuides.map((c) => ({
+    title: c.name,
+    subtitle: `${c.core} · ${c.platforms.join(' / ')}`,
+    type: '客户端' as const,
+    href: `/clients/${c.slug}/`,
+    keywords: `${c.core} ${c.protocols.join(' ')}`,
+  })),
+  ...faqClusters.flatMap((cluster) =>
+    cluster.questions.map((q) => ({
+      title: q.question,
+      subtitle: `${cluster.title} · ${q.answer}`,
+      type: 'FAQ' as const,
+      href: `${cluster.canonical}#${q.anchor}`,
+    }))
+  ),
+  ...resourceItems.map((r) => ({
+    title: r.name,
+    subtitle: `${r.subCategory} · ${r.description}`,
+    type: '资源' as const,
+    href: `/resources/${r.category}/`,
+  })),
+];
+
+const allSchemas = [
+  buildWebSiteSchema(siteUrl),
+  buildOrganizationSchema(siteUrl),
+  ...schemas,
+];
+---
+
+<!doctype html>
+<html lang="zh-CN" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {keywords && <meta name="keywords" content={keywords} />}
+    <meta name="theme-color" content="#3e5bff" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="shortcut icon" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/favicon.svg" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <link rel="canonical" href={canonicalUrl} />
+    {isPreview ? (
+      <meta name="robots" content="noindex, nofollow" />
+    ) : (
+      <meta name="robots" content="index, follow, max-image-preview:large" />
+    )}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="zh_CN" />
+    <meta property="og:site_name" content={SITE_NAME} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+
+    <link rel="alternate" type="application/rss+xml" title={SITE_NAME} href="/rss.xml" />
+
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('atlas-theme');
+          if (saved === 'light' || saved === 'dark') {
+            document.documentElement.setAttribute('data-theme', saved);
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    {allSchemas.map((schema) => (
+      <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    ))}
+  </head>
+
+  <body class="min-h-screen flex flex-col">
+    {showReadingProgress && <div id="reading-progress" class="reading-progress-bar" aria-hidden="true" />}
+
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-xl focus:bg-[var(--accent-cyan)] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-slate-950"
+    >
+      跳到正文内容
+    </a>
+
+    <HeaderNav client:load />
+    <CommandSearch client:idle items={searchItems} />
+
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+
+    <Footer />
+
+    <script is:inline>
+      // 卡片微光跟随
+      document.addEventListener('pointermove', function (e) {
+        var card = e.target && e.target.closest ? e.target.closest('.atlas-card-glow') : null;
+        if (!card) return;
+        var rect = card.getBoundingClientRect();
+        card.style.setProperty('--mouse-x', (e.clientX - rect.left) + 'px');
+        card.style.setProperty('--mouse-y', (e.clientY - rect.top) + 'px');
+      });
+
+      // 阅读进度条
+      var progressEl = document.getElementById('reading-progress');
+      if (progressEl) {
+        window.addEventListener('scroll', function () {
+          var doc = document.documentElement;
+          var total = doc.scrollHeight - doc.clientHeight;
+          var pct = total > 0 ? Math.min(100, Math.max(0, (window.scrollY / total) * 100)) : 0;
+          progressEl.style.width = pct + '%';
+        }, { passive: true });
+      }
+
+      // 滚动渐显（仅增强视觉层次，默认无 JS 也不影响首屏与内容读取）
+      if ('IntersectionObserver' in window) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.setAttribute('data-visible', 'true');
+              io.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+        document.querySelectorAll('.atlas-reveal').forEach(function (el) {
+          io.observe(el);
+        });
+      } else {
+        document.querySelectorAll('.atlas-reveal').forEach(function (el) {
+          el.setAttribute('data-visible', 'true');
+        });
+      }
+    </script>
+  </body>
+</html>

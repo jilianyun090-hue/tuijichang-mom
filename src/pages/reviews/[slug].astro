@@ -1,0 +1,50 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ArticleView from '@/components/ArticleView.astro';
+import { articles } from '@/data/articles';
+import { buildArticleSchema, buildBreadcrumbSchema, buildFaqSchema, getSiteUrl } from '@/lib/seo';
+import type { ArticleMeta } from '@/types/atlas';
+
+export function getStaticPaths() {
+  return articles
+    .filter((a) => a.canonical.startsWith('/reviews/'))
+    .map((article) => ({
+      params: { slug: article.slug },
+      props: { article },
+    }));
+}
+
+interface Props {
+  article: ArticleMeta;
+}
+
+const { article } = Astro.props;
+const siteUrl = getSiteUrl(Astro.site);
+const schemas: Record<string, unknown>[] = [
+  buildBreadcrumbSchema(siteUrl, [
+    { name: '首页', path: '/' },
+    { name: '深度测评', path: '/reviews/' },
+    { name: article.title, path: article.canonical },
+  ]),
+  buildArticleSchema({
+    siteUrl,
+    title: article.title,
+    description: article.description,
+    path: article.canonical,
+    dateModified: article.updatedAt,
+    author: article.author,
+  }),
+];
+const faqSchema = article.faqs ? buildFaqSchema(article.faqs) : null;
+if (faqSchema) schemas.push(faqSchema);
+---
+
+<BaseLayout
+  title={`${article.title} · Network Atlas`}
+  description={article.description}
+  canonicalPath={article.canonical}
+  schemas={schemas}
+  showReadingProgress={true}
+>
+  <ArticleView article={article} breadcrumbParent={{ name: '深度测评', path: '/reviews/' }} />
+</BaseLayout>

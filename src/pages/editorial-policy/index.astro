@@ -1,0 +1,32 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { buildBreadcrumbSchema, getSiteUrl } from '@/lib/seo';
+
+const siteUrl = getSiteUrl(Astro.site);
+const schemas = [
+  buildBreadcrumbSchema(siteUrl, [
+    { name: '首页', path: '/' },
+    { name: '编辑政策', path: '/editorial-policy/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="编辑与事实核验政策 · Network Atlas"
+  description="Network Atlas 的事实核验、未知字段处理、第三方报告标注与反作弊编辑政策。"
+  canonicalPath="/editorial-policy/"
+  schemas={schemas}
+>
+  <section class="atlas-container py-10 space-y-6 max-w-3xl">
+    <nav aria-label="面包屑导航" class="text-xs text-[var(--text-muted)]">
+      <a href="/" class="hover:text-[var(--accent-cyan)]">首页</a> / <span class="text-[var(--text-primary)]">编辑政策</span>
+    </nav>
+    <h1 class="text-3xl font-bold text-[var(--text-primary)]">编辑与事实核验政策</h1>
+    <div class="atlas-card p-6 space-y-4 text-sm leading-relaxed text-[var(--text-secondary)]">
+      <p><strong>1. 未知值不猜测：</strong>对于尚未核实的价格、流量、协议、客户端兼容性与退款政策，数据结构一律保留 <code class="font-mono-tech">null</code>，界面展示「待核实」，绝不填 0 或虚构。</p>
+      <p><strong>2. 来源分级标注：</strong>每条信息均区分「官方声明/名录」「第三方报告」「本站实测」三类来源及核验日期。</p>
+      <p><strong>3. 人工复核隔离：</strong>存在 HTTP 明文链接、裸 IP、非标准端口、同域名复用或第三方停运报告的条目自动进入复核队列，不在公开榜单推荐。</p>
+      <p><strong>4. 反对虚假运营：</strong>严禁抄袭竞品文章、伪造用户评价、刷点击、买垃圾外链或承诺搜索引擎排名第一。</p>
+    </div>
+  </section>
+</BaseLayout>

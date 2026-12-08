@@ -1,0 +1,51 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { faqClusters } from '@/lib/data';
+import { buildBreadcrumbSchema, getSiteUrl } from '@/lib/seo';
+
+const siteUrl = getSiteUrl(Astro.site);
+const totalQuestions = faqClusters.reduce((acc, c) => acc + c.questions.length, 0);
+const schemas = [
+  buildBreadcrumbSchema(siteUrl, [
+    { name: '首页', path: '/' },
+    { name: 'FAQ 问题库', path: '/faq/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="189 问机场与跨境网络 FAQ 聚类索引 · Network Atlas"
+  description="将 189 个高频搜索问题聚类至 14 个权威主题页，涵盖入门、客户端、节点、晚高峰排障、套餐计费、IPLC专线、AI/流媒体与防跑路。"
+  canonicalPath="/faq/"
+  schemas={schemas}
+>
+  <section class="atlas-container py-10 space-y-8">
+    <nav aria-label="面包屑导航" class="text-xs text-[var(--text-muted)]">
+      <a href="/" class="hover:text-[var(--accent-cyan)]">首页</a> / <span class="text-[var(--text-primary)]">FAQ 问题库</span>
+    </nav>
+
+    <header class="space-y-3 max-w-3xl">
+      <h1 class="text-3xl sm:text-4xl font-bold text-[var(--text-primary)]">FAQ 问题库（{totalQuestions} 问 · 14 大主题）</h1>
+      <p class="text-sm text-[var(--text-secondary)]">
+        为避免为单条同义问题生成薄页面，我们将全部 {totalQuestions} 条原始问题归并到 14 个结构化主题页面，每条问题均保留原始问法与对应锚点。
+      </p>
+    </header>
+
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {faqClusters.map((c) => (
+        <a href={c.canonical} class="atlas-card atlas-card-glow p-6 flex flex-col justify-between gap-3">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <h2 class="text-lg font-bold text-[var(--text-primary)]">{c.title}</h2>
+              <span class="rounded-full bg-[var(--bg-primary)] px-2.5 py-0.5 font-mono-tech text-xs text-[var(--accent-cyan)] border border-[var(--border-subtle)]">
+                {c.questions.length} 问
+              </span>
+            </div>
+            <p class="text-xs leading-relaxed text-[var(--text-secondary)]">{c.description}</p>
+          </div>
+          <div class="text-xs font-semibold text-[var(--accent-electric)]">进入主题问答 →</div>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

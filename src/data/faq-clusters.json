@@ -1,0 +1,1437 @@
+[
+  {
+    "id": "basics",
+    "title": "入门与基础概念",
+    "canonical": "/faq/basics/",
+    "description": "机场、VPN、梯子与订阅链接的基础定义与入门流程。",
+    "questions": [
+      {
+        "id": "q-001",
+        "question": "机场是什么？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-001",
+        "canonical": "/faq/basics/"
+      },
+      {
+        "id": "q-002",
+        "question": "机场和 VPN 有什么区别？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-002",
+        "canonical": "/faq/basics/"
+      },
+      {
+        "id": "q-003",
+        "question": "机场和梯子是一回事吗？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-003",
+        "canonical": "/faq/basics/"
+      },
+      {
+        "id": "q-004",
+        "question": "为什么很多人把机场叫做梯子？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-004",
+        "canonical": "/faq/basics/"
+      },
+      {
+        "id": "q-005",
+        "question": "科学上网工具是什么意思？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-005",
+        "canonical": "/faq/basics/"
+      },
+      {
+        "id": "q-006",
+        "question": "魔法上网工具是什么意思？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-006",
+        "canonical": "/faq/basics/"
+      },
+      {
+        "id": "q-007",
+        "question": "机场推荐应该看哪些因素？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-007",
+        "canonical": "/faq/basics/"
+      },
+      {
+        "id": "q-008",
+        "question": "2026 年还有稳定机场推荐吗？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-008",
+        "canonical": "/faq/basics/"
+      },
+      {
+        "id": "q-009",
+        "question": "新手怎么选择机场？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-009",
+        "canonical": "/faq/basics/"
+      },
+      {
+        "id": "q-011",
+        "question": "机场一般怎么使用？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-011",
+        "canonical": "/faq/basics/"
+      },
+      {
+        "id": "q-012",
+        "question": "机场订阅链接是什么？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-012",
+        "canonical": "/faq/basics/"
+      },
+      {
+        "id": "q-067",
+        "question": "稳定机场推荐看什么？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-067",
+        "canonical": "/faq/basics/"
+      },
+      {
+        "id": "q-111",
+        "question": "机场导航是什么？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-111",
+        "canonical": "/faq/basics/"
+      },
+      {
+        "id": "q-112",
+        "question": "梯子导航是什么？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-112",
+        "canonical": "/faq/basics/"
+      },
+      {
+        "id": "q-116",
+        "question": "机场推荐榜单应该看哪些维度？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-116",
+        "canonical": "/faq/basics/"
+      },
+      {
+        "id": "q-125",
+        "question": "机场套餐名字怎么看？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-125",
+        "canonical": "/faq/basics/"
+      },
+      {
+        "id": "q-135",
+        "question": "机场是否支持 Mihomo？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-135",
+        "canonical": "/faq/basics/"
+      },
+      {
+        "id": "q-144",
+        "question": "机场和代理有什么区别？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-144",
+        "canonical": "/faq/basics/"
+      },
+      {
+        "id": "q-145",
+        "question": "机场和节点订阅有什么区别？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-145",
+        "canonical": "/faq/basics/"
+      },
+      {
+        "id": "q-157",
+        "question": "机场延迟低就一定快吗？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-157",
+        "canonical": "/faq/basics/"
+      },
+      {
+        "id": "q-158",
+        "question": "机场速度快就一定稳定吗？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-158",
+        "canonical": "/faq/basics/"
+      },
+      {
+        "id": "q-159",
+        "question": "机场节点丢包是什么意思？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-159",
+        "canonical": "/faq/basics/"
+      },
+      {
+        "id": "q-167",
+        "question": "机场购买后如何开始使用？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-167",
+        "canonical": "/faq/basics/"
+      },
+      {
+        "id": "q-168",
+        "question": "机场使用过程中需要注意什么？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-168",
+        "canonical": "/faq/basics/"
+      }
+    ]
+  },
+  {
+    "id": "clients",
+    "title": "客户端与导入",
+    "canonical": "/faq/clients/",
+    "description": "Clash Verge Rev、Mihomo、Shadowrocket、v2rayN、sing-box 等客户端兼容与导入。",
+    "questions": [
+      {
+        "id": "q-013",
+        "question": "机场订阅链接怎么导入 Clash？",
+        "answer": "建议使用仍在积极维护的客户端（如基于 Mihomo 内核的 Clash Verge Rev、iOS 端的 Shadowrocket/Stash 或 sing-box 核心）。导入订阅前请确认服务商支持的协议格式，避免使用已停更的旧版内核。",
+        "anchor": "q-013",
+        "canonical": "/faq/clients/"
+      },
+      {
+        "id": "q-014",
+        "question": "机场订阅链接怎么导入 Shadowrocket？",
+        "answer": "建议使用仍在积极维护的客户端（如基于 Mihomo 内核的 Clash Verge Rev、iOS 端的 Shadowrocket/Stash 或 sing-box 核心）。导入订阅前请确认服务商支持的协议格式，避免使用已停更的旧版内核。",
+        "anchor": "q-014",
+        "canonical": "/faq/clients/"
+      },
+      {
+        "id": "q-015",
+        "question": "机场订阅链接怎么导入 v2rayN？",
+        "answer": "建议使用仍在积极维护的客户端（如基于 Mihomo 内核的 Clash Verge Rev、iOS 端的 Shadowrocket/Stash 或 sing-box 核心）。导入订阅前请确认服务商支持的协议格式，避免使用已停更的旧版内核。",
+        "anchor": "q-015",
+        "canonical": "/faq/clients/"
+      },
+      {
+        "id": "q-016",
+        "question": "机场订阅链接怎么导入 Stash？",
+        "answer": "建议使用仍在积极维护的客户端（如基于 Mihomo 内核的 Clash Verge Rev、iOS 端的 Shadowrocket/Stash 或 sing-box 核心）。导入订阅前请确认服务商支持的协议格式，避免使用已停更的旧版内核。",
+        "anchor": "q-016",
+        "canonical": "/faq/clients/"
+      },
+      {
+        "id": "q-017",
+        "question": "机场订阅链接怎么导入 Quantumult X？",
+        "answer": "建议使用仍在积极维护的客户端（如基于 Mihomo 内核的 Clash Verge Rev、iOS 端的 Shadowrocket/Stash 或 sing-box 核心）。导入订阅前请确认服务商支持的协议格式，避免使用已停更的旧版内核。",
+        "anchor": "q-017",
+        "canonical": "/faq/clients/"
+      },
+      {
+        "id": "q-018",
+        "question": "机场订阅链接怎么导入 sing-box？",
+        "answer": "建议使用仍在积极维护的客户端（如基于 Mihomo 内核的 Clash Verge Rev、iOS 端的 Shadowrocket/Stash 或 sing-box 核心）。导入订阅前请确认服务商支持的协议格式，避免使用已停更的旧版内核。",
+        "anchor": "q-018",
+        "canonical": "/faq/clients/"
+      },
+      {
+        "id": "q-019",
+        "question": "Clash 机场推荐怎么选？",
+        "answer": "建议使用仍在积极维护的客户端（如基于 Mihomo 内核的 Clash Verge Rev、iOS 端的 Shadowrocket/Stash 或 sing-box 核心）。导入订阅前请确认服务商支持的协议格式，避免使用已停更的旧版内核。",
+        "anchor": "q-019",
+        "canonical": "/faq/clients/"
+      },
+      {
+        "id": "q-020",
+        "question": "Shadowrocket 机场推荐怎么选？",
+        "answer": "建议使用仍在积极维护的客户端（如基于 Mihomo 内核的 Clash Verge Rev、iOS 端的 Shadowrocket/Stash 或 sing-box 核心）。导入订阅前请确认服务商支持的协议格式，避免使用已停更的旧版内核。",
+        "anchor": "q-020",
+        "canonical": "/faq/clients/"
+      },
+      {
+        "id": "q-021",
+        "question": "小火箭机场推荐怎么选？",
+        "answer": "建议使用仍在积极维护的客户端（如基于 Mihomo 内核的 Clash Verge Rev、iOS 端的 Shadowrocket/Stash 或 sing-box 核心）。导入订阅前请确认服务商支持的协议格式，避免使用已停更的旧版内核。",
+        "anchor": "q-021",
+        "canonical": "/faq/clients/"
+      },
+      {
+        "id": "q-022",
+        "question": "v2rayN 机场推荐怎么选？",
+        "answer": "建议使用仍在积极维护的客户端（如基于 Mihomo 内核的 Clash Verge Rev、iOS 端的 Shadowrocket/Stash 或 sing-box 核心）。导入订阅前请确认服务商支持的协议格式，避免使用已停更的旧版内核。",
+        "anchor": "q-022",
+        "canonical": "/faq/clients/"
+      },
+      {
+        "id": "q-023",
+        "question": "安卓手机用什么机场客户端？",
+        "answer": "建议使用仍在积极维护的客户端（如基于 Mihomo 内核的 Clash Verge Rev、iOS 端的 Shadowrocket/Stash 或 sing-box 核心）。导入订阅前请确认服务商支持的协议格式，避免使用已停更的旧版内核。",
+        "anchor": "q-023",
+        "canonical": "/faq/clients/"
+      },
+      {
+        "id": "q-024",
+        "question": "iPhone 用什么机场客户端？",
+        "answer": "建议使用仍在积极维护的客户端（如基于 Mihomo 内核的 Clash Verge Rev、iOS 端的 Shadowrocket/Stash 或 sing-box 核心）。导入订阅前请确认服务商支持的协议格式，避免使用已停更的旧版内核。",
+        "anchor": "q-024",
+        "canonical": "/faq/clients/"
+      },
+      {
+        "id": "q-025",
+        "question": "Windows 电脑怎么用机场？",
+        "answer": "建议使用仍在积极维护的客户端（如基于 Mihomo 内核的 Clash Verge Rev、iOS 端的 Shadowrocket/Stash 或 sing-box 核心）。导入订阅前请确认服务商支持的协议格式，避免使用已停更的旧版内核。",
+        "anchor": "q-025",
+        "canonical": "/faq/clients/"
+      },
+      {
+        "id": "q-026",
+        "question": "Mac 电脑怎么用机场？",
+        "answer": "建议使用仍在积极维护的客户端（如基于 Mihomo 内核的 Clash Verge Rev、iOS 端的 Shadowrocket/Stash 或 sing-box 核心）。导入订阅前请确认服务商支持的协议格式，避免使用已停更的旧版内核。",
+        "anchor": "q-026",
+        "canonical": "/faq/clients/"
+      },
+      {
+        "id": "q-133",
+        "question": "机场是否支持 Clash Verge？",
+        "answer": "建议使用仍在积极维护的客户端（如基于 Mihomo 内核的 Clash Verge Rev、iOS 端的 Shadowrocket/Stash 或 sing-box 核心）。导入订阅前请确认服务商支持的协议格式，避免使用已停更的旧版内核。",
+        "anchor": "q-133",
+        "canonical": "/faq/clients/"
+      },
+      {
+        "id": "q-134",
+        "question": "机场是否支持 Clash Meta？",
+        "answer": "建议使用仍在积极维护的客户端（如基于 Mihomo 内核的 Clash Verge Rev、iOS 端的 Shadowrocket/Stash 或 sing-box 核心）。导入订阅前请确认服务商支持的协议格式，避免使用已停更的旧版内核。",
+        "anchor": "q-134",
+        "canonical": "/faq/clients/"
+      },
+      {
+        "id": "q-136",
+        "question": "机场是否支持 Shadowrocket？",
+        "answer": "建议使用仍在积极维护的客户端（如基于 Mihomo 内核的 Clash Verge Rev、iOS 端的 Shadowrocket/Stash 或 sing-box 核心）。导入订阅前请确认服务商支持的协议格式，避免使用已停更的旧版内核。",
+        "anchor": "q-136",
+        "canonical": "/faq/clients/"
+      },
+      {
+        "id": "q-137",
+        "question": "机场是否支持 Quantumult X？",
+        "answer": "建议使用仍在积极维护的客户端（如基于 Mihomo 内核的 Clash Verge Rev、iOS 端的 Shadowrocket/Stash 或 sing-box 核心）。导入订阅前请确认服务商支持的协议格式，避免使用已停更的旧版内核。",
+        "anchor": "q-137",
+        "canonical": "/faq/clients/"
+      },
+      {
+        "id": "q-138",
+        "question": "机场是否支持 Surge？",
+        "answer": "建议使用仍在积极维护的客户端（如基于 Mihomo 内核的 Clash Verge Rev、iOS 端的 Shadowrocket/Stash 或 sing-box 核心）。导入订阅前请确认服务商支持的协议格式，避免使用已停更的旧版内核。",
+        "anchor": "q-138",
+        "canonical": "/faq/clients/"
+      },
+      {
+        "id": "q-139",
+        "question": "机场是否支持 Stash？",
+        "answer": "建议使用仍在积极维护的客户端（如基于 Mihomo 内核的 Clash Verge Rev、iOS 端的 Shadowrocket/Stash 或 sing-box 核心）。导入订阅前请确认服务商支持的协议格式，避免使用已停更的旧版内核。",
+        "anchor": "q-139",
+        "canonical": "/faq/clients/"
+      },
+      {
+        "id": "q-140",
+        "question": "机场是否支持 v2rayN？",
+        "answer": "建议使用仍在积极维护的客户端（如基于 Mihomo 内核的 Clash Verge Rev、iOS 端的 Shadowrocket/Stash 或 sing-box 核心）。导入订阅前请确认服务商支持的协议格式，避免使用已停更的旧版内核。",
+        "anchor": "q-140",
+        "canonical": "/faq/clients/"
+      },
+      {
+        "id": "q-141",
+        "question": "机场是否支持 v2rayNG？",
+        "answer": "建议使用仍在积极维护的客户端（如基于 Mihomo 内核的 Clash Verge Rev、iOS 端的 Shadowrocket/Stash 或 sing-box 核心）。导入订阅前请确认服务商支持的协议格式，避免使用已停更的旧版内核。",
+        "anchor": "q-141",
+        "canonical": "/faq/clients/"
+      },
+      {
+        "id": "q-142",
+        "question": "机场是否支持 sing-box？",
+        "answer": "建议使用仍在积极维护的客户端（如基于 Mihomo 内核的 Clash Verge Rev、iOS 端的 Shadowrocket/Stash 或 sing-box 核心）。导入订阅前请确认服务商支持的协议格式，避免使用已停更的旧版内核。",
+        "anchor": "q-142",
+        "canonical": "/faq/clients/"
+      },
+      {
+        "id": "q-143",
+        "question": "机场是否支持 Hiddify？",
+        "answer": "建议使用仍在积极维护的客户端（如基于 Mihomo 内核的 Clash Verge Rev、iOS 端的 Shadowrocket/Stash 或 sing-box 核心）。导入订阅前请确认服务商支持的协议格式，避免使用已停更的旧版内核。",
+        "anchor": "q-143",
+        "canonical": "/faq/clients/"
+      },
+      {
+        "id": "q-146",
+        "question": "机场订阅和代理软件是什么关系？",
+        "answer": "建议使用仍在积极维护的客户端（如基于 Mihomo 内核的 Clash Verge Rev、iOS 端的 Shadowrocket/Stash 或 sing-box 核心）。导入订阅前请确认服务商支持的协议格式，避免使用已停更的旧版内核。",
+        "anchor": "q-146",
+        "canonical": "/faq/clients/"
+      }
+    ]
+  },
+  {
+    "id": "nodes",
+    "title": "节点与地区选择",
+    "canonical": "/faq/nodes/",
+    "description": "节点倍率、延迟、港/台/日/新/美节点适用场景。",
+    "questions": [
+      {
+        "id": "q-027",
+        "question": "机场节点是什么意思？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-027",
+        "canonical": "/faq/nodes/"
+      },
+      {
+        "id": "q-028",
+        "question": "机场节点倍率是什么意思？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-028",
+        "canonical": "/faq/nodes/"
+      },
+      {
+        "id": "q-029",
+        "question": "机场节点延迟怎么看？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-029",
+        "canonical": "/faq/nodes/"
+      },
+      {
+        "id": "q-030",
+        "question": "机场节点速度怎么看？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-030",
+        "canonical": "/faq/nodes/"
+      },
+      {
+        "id": "q-031",
+        "question": "机场节点越多越好吗？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-031",
+        "canonical": "/faq/nodes/"
+      },
+      {
+        "id": "q-032",
+        "question": "机场节点地区怎么选？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-032",
+        "canonical": "/faq/nodes/"
+      },
+      {
+        "id": "q-033",
+        "question": "香港节点适合什么场景？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-033",
+        "canonical": "/faq/nodes/"
+      },
+      {
+        "id": "q-034",
+        "question": "台湾节点适合什么场景？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-034",
+        "canonical": "/faq/nodes/"
+      },
+      {
+        "id": "q-035",
+        "question": "日本节点适合什么场景？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-035",
+        "canonical": "/faq/nodes/"
+      },
+      {
+        "id": "q-036",
+        "question": "新加坡节点适合什么场景？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-036",
+        "canonical": "/faq/nodes/"
+      },
+      {
+        "id": "q-037",
+        "question": "美国节点适合什么场景？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-037",
+        "canonical": "/faq/nodes/"
+      }
+    ]
+  },
+  {
+    "id": "troubleshooting",
+    "title": "连接故障与晚高峰",
+    "canonical": "/faq/troubleshooting/",
+    "description": "晚高峰卡顿、节点全红、超时与订阅失效排查。",
+    "questions": [
+      {
+        "id": "q-038",
+        "question": "机场晚高峰卡顿正常吗？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-038",
+        "canonical": "/faq/troubleshooting/"
+      },
+      {
+        "id": "q-039",
+        "question": "机场晚高峰卡怎么办？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-039",
+        "canonical": "/faq/troubleshooting/"
+      },
+      {
+        "id": "q-040",
+        "question": "机场为什么白天快晚上慢？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-040",
+        "canonical": "/faq/troubleshooting/"
+      },
+      {
+        "id": "q-041",
+        "question": "机场速度慢是什么原因？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-041",
+        "canonical": "/faq/troubleshooting/"
+      },
+      {
+        "id": "q-042",
+        "question": "机场连不上是什么原因？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-042",
+        "canonical": "/faq/troubleshooting/"
+      },
+      {
+        "id": "q-043",
+        "question": "机场订阅链接失效怎么办？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-043",
+        "canonical": "/faq/troubleshooting/"
+      },
+      {
+        "id": "q-044",
+        "question": "机场节点全红怎么办？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-044",
+        "canonical": "/faq/troubleshooting/"
+      },
+      {
+        "id": "q-045",
+        "question": "机场显示超时怎么办？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-045",
+        "canonical": "/faq/troubleshooting/"
+      },
+      {
+        "id": "q-046",
+        "question": "Clash 导入订阅失败怎么办？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-046",
+        "canonical": "/faq/troubleshooting/"
+      },
+      {
+        "id": "q-047",
+        "question": "Shadowrocket 导入订阅失败怎么办？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-047",
+        "canonical": "/faq/troubleshooting/"
+      },
+      {
+        "id": "q-048",
+        "question": "v2rayN 连接失败怎么办？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-048",
+        "canonical": "/faq/troubleshooting/"
+      }
+    ]
+  },
+  {
+    "id": "pricing",
+    "title": "套餐与计费模式",
+    "canonical": "/faq/pricing/",
+    "description": "月付、年付、按量计费、不限时流量包与流量计算。",
+    "questions": [
+      {
+        "id": "q-049",
+        "question": "机场流量用完了怎么办？",
+        "answer": "首次使用建议优先选择月付或小额按量计费套餐测试本地晚高峰表现。不限时流量包适合低频备用；大额年付虽单价较低，但需承担服务商变动或停运风险。",
+        "anchor": "q-049",
+        "canonical": "/faq/pricing/"
+      },
+      {
+        "id": "q-050",
+        "question": "机场流量每月会重置吗？",
+        "answer": "首次使用建议优先选择月付或小额按量计费套餐测试本地晚高峰表现。不限时流量包适合低频备用；大额年付虽单价较低，但需承担服务商变动或停运风险。",
+        "anchor": "q-050",
+        "canonical": "/faq/pricing/"
+      },
+      {
+        "id": "q-051",
+        "question": "机场流量倍率怎么计算？",
+        "answer": "首次使用建议优先选择月付或小额按量计费套餐测试本地晚高峰表现。不限时流量包适合低频备用；大额年付虽单价较低，但需承担服务商变动或停运风险。",
+        "anchor": "q-051",
+        "canonical": "/faq/pricing/"
+      },
+      {
+        "id": "q-052",
+        "question": "机场套餐里的 100G 够用吗？",
+        "answer": "首次使用建议优先选择月付或小额按量计费套餐测试本地晚高峰表现。不限时流量包适合低频备用；大额年付虽单价较低，但需承担服务商变动或停运风险。",
+        "anchor": "q-052",
+        "canonical": "/faq/pricing/"
+      },
+      {
+        "id": "q-053",
+        "question": "小流量用户适合买什么机场？",
+        "answer": "首次使用建议优先选择月付或小额按量计费套餐测试本地晚高峰表现。不限时流量包适合低频备用；大额年付虽单价较低，但需承担服务商变动或停运风险。",
+        "anchor": "q-053",
+        "canonical": "/faq/pricing/"
+      },
+      {
+        "id": "q-054",
+        "question": "大流量用户适合买什么机场？",
+        "answer": "首次使用建议优先选择月付或小额按量计费套餐测试本地晚高峰表现。不限时流量包适合低频备用；大额年付虽单价较低，但需承担服务商变动或停运风险。",
+        "anchor": "q-054",
+        "canonical": "/faq/pricing/"
+      },
+      {
+        "id": "q-055",
+        "question": "按量计费机场适合哪些人？",
+        "answer": "首次使用建议优先选择月付或小额按量计费套餐测试本地晚高峰表现。不限时流量包适合低频备用；大额年付虽单价较低，但需承担服务商变动或停运风险。",
+        "anchor": "q-055",
+        "canonical": "/faq/pricing/"
+      },
+      {
+        "id": "q-056",
+        "question": "不限时机场是什么意思？",
+        "answer": "首次使用建议优先选择月付或小额按量计费套餐测试本地晚高峰表现。不限时流量包适合低频备用；大额年付虽单价较低，但需承担服务商变动或停运风险。",
+        "anchor": "q-056",
+        "canonical": "/faq/pricing/"
+      },
+      {
+        "id": "q-057",
+        "question": "不限时机场和月付机场哪个好？",
+        "answer": "首次使用建议优先选择月付或小额按量计费套餐测试本地晚高峰表现。不限时流量包适合低频备用；大额年付虽单价较低，但需承担服务商变动或停运风险。",
+        "anchor": "q-057",
+        "canonical": "/faq/pricing/"
+      },
+      {
+        "id": "q-058",
+        "question": "月付机场适合哪些用户？",
+        "answer": "首次使用建议优先选择月付或小额按量计费套餐测试本地晚高峰表现。不限时流量包适合低频备用；大额年付虽单价较低，但需承担服务商变动或停运风险。",
+        "anchor": "q-058",
+        "canonical": "/faq/pricing/"
+      },
+      {
+        "id": "q-059",
+        "question": "季付机场划算吗？",
+        "answer": "首次使用建议优先选择月付或小额按量计费套餐测试本地晚高峰表现。不限时流量包适合低频备用；大额年付虽单价较低，但需承担服务商变动或停运风险。",
+        "anchor": "q-059",
+        "canonical": "/faq/pricing/"
+      },
+      {
+        "id": "q-060",
+        "question": "年付机场值得买吗？",
+        "answer": "首次使用建议优先选择月付或小额按量计费套餐测试本地晚高峰表现。不限时流量包适合低频备用；大额年付虽单价较低，但需承担服务商变动或停运风险。",
+        "anchor": "q-060",
+        "canonical": "/faq/pricing/"
+      },
+      {
+        "id": "q-061",
+        "question": "机场买月付还是年付？",
+        "answer": "首次使用建议优先选择月付或小额按量计费套餐测试本地晚高峰表现。不限时流量包适合低频备用；大额年付虽单价较低，但需承担服务商变动或停运风险。",
+        "anchor": "q-061",
+        "canonical": "/faq/pricing/"
+      },
+      {
+        "id": "q-062",
+        "question": "机场可以长期使用吗？",
+        "answer": "首次使用建议优先选择月付或小额按量计费套餐测试本地晚高峰表现。不限时流量包适合低频备用；大额年付虽单价较低，但需承担服务商变动或停运风险。",
+        "anchor": "q-062",
+        "canonical": "/faq/pricing/"
+      },
+      {
+        "id": "q-063",
+        "question": "便宜机场靠谱吗？",
+        "answer": "首次使用建议优先选择月付或小额按量计费套餐测试本地晚高峰表现。不限时流量包适合低频备用；大额年付虽单价较低，但需承担服务商变动或停运风险。",
+        "anchor": "q-063",
+        "canonical": "/faq/pricing/"
+      },
+      {
+        "id": "q-064",
+        "question": "低价机场有什么风险？",
+        "answer": "首次使用建议优先选择月付或小额按量计费套餐测试本地晚高峰表现。不限时流量包适合低频备用；大额年付虽单价较低，但需承担服务商变动或停运风险。",
+        "anchor": "q-064",
+        "canonical": "/faq/pricing/"
+      },
+      {
+        "id": "q-065",
+        "question": "便宜机场推荐看哪些指标？",
+        "answer": "首次使用建议优先选择月付或小额按量计费套餐测试本地晚高峰表现。不限时流量包适合低频备用；大额年付虽单价较低，但需承担服务商变动或停运风险。",
+        "anchor": "q-065",
+        "canonical": "/faq/pricing/"
+      },
+      {
+        "id": "q-066",
+        "question": "高性价比机场怎么判断？",
+        "answer": "首次使用建议优先选择月付或小额按量计费套餐测试本地晚高峰表现。不限时流量包适合低频备用；大额年付虽单价较低，但需承担服务商变动或停运风险。",
+        "anchor": "q-066",
+        "canonical": "/faq/pricing/"
+      },
+      {
+        "id": "q-169",
+        "question": "机场长期使用怎么降低风险？",
+        "answer": "首次使用建议优先选择月付或小额按量计费套餐测试本地晚高峰表现。不限时流量包适合低频备用；大额年付虽单价较低，但需承担服务商变动或停运风险。",
+        "anchor": "q-169",
+        "canonical": "/faq/pricing/"
+      }
+    ]
+  },
+  {
+    "id": "lines",
+    "title": "专线与传输线路",
+    "canonical": "/faq/lines/",
+    "description": "IPLC、IEPL、BGP 中转与直连线路的原理和差异。",
+    "questions": [
+      {
+        "id": "q-068",
+        "question": "专线机场是什么意思？",
+        "answer": "直连线路依赖普通公网路由，成本低但晚高峰易拥堵；中转机场通过国内入口服务器转发，稳定性更好；IPLC/IEPL 属于跨境内网专线，不经过公网防火墙，抗干扰能力强但带宽成本更高。",
+        "anchor": "q-068",
+        "canonical": "/faq/lines/"
+      },
+      {
+        "id": "q-069",
+        "question": "IPLC 机场是什么意思？",
+        "answer": "直连线路依赖普通公网路由，成本低但晚高峰易拥堵；中转机场通过国内入口服务器转发，稳定性更好；IPLC/IEPL 属于跨境内网专线，不经过公网防火墙，抗干扰能力强但带宽成本更高。",
+        "anchor": "q-069",
+        "canonical": "/faq/lines/"
+      },
+      {
+        "id": "q-070",
+        "question": "IEPL 机场是什么意思？",
+        "answer": "直连线路依赖普通公网路由，成本低但晚高峰易拥堵；中转机场通过国内入口服务器转发，稳定性更好；IPLC/IEPL 属于跨境内网专线，不经过公网防火墙，抗干扰能力强但带宽成本更高。",
+        "anchor": "q-070",
+        "canonical": "/faq/lines/"
+      },
+      {
+        "id": "q-071",
+        "question": "中转机场是什么意思？",
+        "answer": "直连线路依赖普通公网路由，成本低但晚高峰易拥堵；中转机场通过国内入口服务器转发，稳定性更好；IPLC/IEPL 属于跨境内网专线，不经过公网防火墙，抗干扰能力强但带宽成本更高。",
+        "anchor": "q-071",
+        "canonical": "/faq/lines/"
+      },
+      {
+        "id": "q-072",
+        "question": "直连机场是什么意思？",
+        "answer": "直连线路依赖普通公网路由，成本低但晚高峰易拥堵；中转机场通过国内入口服务器转发，稳定性更好；IPLC/IEPL 属于跨境内网专线，不经过公网防火墙，抗干扰能力强但带宽成本更高。",
+        "anchor": "q-072",
+        "canonical": "/faq/lines/"
+      },
+      {
+        "id": "q-073",
+        "question": "专线机场和中转机场哪个好？",
+        "answer": "直连线路依赖普通公网路由，成本低但晚高峰易拥堵；中转机场通过国内入口服务器转发，稳定性更好；IPLC/IEPL 属于跨境内网专线，不经过公网防火墙，抗干扰能力强但带宽成本更高。",
+        "anchor": "q-073",
+        "canonical": "/faq/lines/"
+      },
+      {
+        "id": "q-074",
+        "question": "IPLC 和 IEPL 有什么区别？",
+        "answer": "直连线路依赖普通公网路由，成本低但晚高峰易拥堵；中转机场通过国内入口服务器转发，稳定性更好；IPLC/IEPL 属于跨境内网专线，不经过公网防火墙，抗干扰能力强但带宽成本更高。",
+        "anchor": "q-074",
+        "canonical": "/faq/lines/"
+      },
+      {
+        "id": "q-075",
+        "question": "直连机场和中转机场有什么区别？",
+        "answer": "直连线路依赖普通公网路由，成本低但晚高峰易拥堵；中转机场通过国内入口服务器转发，稳定性更好；IPLC/IEPL 属于跨境内网专线，不经过公网防火墙，抗干扰能力强但带宽成本更高。",
+        "anchor": "q-075",
+        "canonical": "/faq/lines/"
+      },
+      {
+        "id": "q-076",
+        "question": "专线机场为什么更贵？",
+        "answer": "直连线路依赖普通公网路由，成本低但晚高峰易拥堵；中转机场通过国内入口服务器转发，稳定性更好；IPLC/IEPL 属于跨境内网专线，不经过公网防火墙，抗干扰能力强但带宽成本更高。",
+        "anchor": "q-076",
+        "canonical": "/faq/lines/"
+      },
+      {
+        "id": "q-077",
+        "question": "普通用户有必要买专线机场吗？",
+        "answer": "直连线路依赖普通公网路由，成本低但晚高峰易拥堵；中转机场通过国内入口服务器转发，稳定性更好；IPLC/IEPL 属于跨境内网专线，不经过公网防火墙，抗干扰能力强但带宽成本更高。",
+        "anchor": "q-077",
+        "canonical": "/faq/lines/"
+      }
+    ]
+  },
+  {
+    "id": "ai-streaming",
+    "title": "AI 工具与流媒体",
+    "canonical": "/faq/ai-streaming/",
+    "description": "ChatGPT、Claude、Gemini、Netflix、Disney+、TikTok 访问核对。",
+    "questions": [
+      {
+        "id": "q-078",
+        "question": "机场能解锁 Netflix 吗？",
+        "answer": "平台可用性取决于出口 IP 的纯净度与地区归属，并非永久解锁保证。使用 ChatGPT、Claude 或 Netflix 前，建议核对服务商是否明确标注支持对应地区及近期实测状态。",
+        "anchor": "q-078",
+        "canonical": "/faq/ai-streaming/"
+      },
+      {
+        "id": "q-079",
+        "question": "机场能解锁 Disney+ 吗？",
+        "answer": "平台可用性取决于出口 IP 的纯净度与地区归属，并非永久解锁保证。使用 ChatGPT、Claude 或 Netflix 前，建议核对服务商是否明确标注支持对应地区及近期实测状态。",
+        "anchor": "q-079",
+        "canonical": "/faq/ai-streaming/"
+      },
+      {
+        "id": "q-080",
+        "question": "机场能看 YouTube 吗？",
+        "answer": "平台可用性取决于出口 IP 的纯净度与地区归属，并非永久解锁保证。使用 ChatGPT、Claude 或 Netflix 前，建议核对服务商是否明确标注支持对应地区及近期实测状态。",
+        "anchor": "q-080",
+        "canonical": "/faq/ai-streaming/"
+      },
+      {
+        "id": "q-081",
+        "question": "机场能用 TikTok 吗？",
+        "answer": "平台可用性取决于出口 IP 的纯净度与地区归属，并非永久解锁保证。使用 ChatGPT、Claude 或 Netflix 前，建议核对服务商是否明确标注支持对应地区及近期实测状态。",
+        "anchor": "q-081",
+        "canonical": "/faq/ai-streaming/"
+      },
+      {
+        "id": "q-082",
+        "question": "机场能用 ChatGPT 吗？",
+        "answer": "平台可用性取决于出口 IP 的纯净度与地区归属，并非永久解锁保证。使用 ChatGPT、Claude 或 Netflix 前，建议核对服务商是否明确标注支持对应地区及近期实测状态。",
+        "anchor": "q-082",
+        "canonical": "/faq/ai-streaming/"
+      },
+      {
+        "id": "q-083",
+        "question": "机场能用 Gemini 吗？",
+        "answer": "平台可用性取决于出口 IP 的纯净度与地区归属，并非永久解锁保证。使用 ChatGPT、Claude 或 Netflix 前，建议核对服务商是否明确标注支持对应地区及近期实测状态。",
+        "anchor": "q-083",
+        "canonical": "/faq/ai-streaming/"
+      },
+      {
+        "id": "q-084",
+        "question": "机场能用 Claude 吗？",
+        "answer": "平台可用性取决于出口 IP 的纯净度与地区归属，并非永久解锁保证。使用 ChatGPT、Claude 或 Netflix 前，建议核对服务商是否明确标注支持对应地区及近期实测状态。",
+        "anchor": "q-084",
+        "canonical": "/faq/ai-streaming/"
+      },
+      {
+        "id": "q-085",
+        "question": "ChatGPT 机场推荐怎么选？",
+        "answer": "平台可用性取决于出口 IP 的纯净度与地区归属，并非永久解锁保证。使用 ChatGPT、Claude 或 Netflix 前，建议核对服务商是否明确标注支持对应地区及近期实测状态。",
+        "anchor": "q-085",
+        "canonical": "/faq/ai-streaming/"
+      },
+      {
+        "id": "q-086",
+        "question": "流媒体解锁机场怎么选？",
+        "answer": "平台可用性取决于出口 IP 的纯净度与地区归属，并非永久解锁保证。使用 ChatGPT、Claude 或 Netflix 前，建议核对服务商是否明确标注支持对应地区及近期实测状态。",
+        "anchor": "q-086",
+        "canonical": "/faq/ai-streaming/"
+      },
+      {
+        "id": "q-087",
+        "question": "Netflix 机场推荐看什么？",
+        "answer": "平台可用性取决于出口 IP 的纯净度与地区归属，并非永久解锁保证。使用 ChatGPT、Claude 或 Netflix 前，建议核对服务商是否明确标注支持对应地区及近期实测状态。",
+        "anchor": "q-087",
+        "canonical": "/faq/ai-streaming/"
+      },
+      {
+        "id": "q-088",
+        "question": "TikTok 机场推荐看什么？",
+        "answer": "平台可用性取决于出口 IP 的纯净度与地区归属，并非永久解锁保证。使用 ChatGPT、Claude 或 Netflix 前，建议核对服务商是否明确标注支持对应地区及近期实测状态。",
+        "anchor": "q-088",
+        "canonical": "/faq/ai-streaming/"
+      },
+      {
+        "id": "q-093",
+        "question": "机场为什么有些节点不能看流媒体？",
+        "answer": "平台可用性取决于出口 IP 的纯净度与地区归属，并非永久解锁保证。使用 ChatGPT、Claude 或 Netflix 前，建议核对服务商是否明确标注支持对应地区及近期实测状态。",
+        "anchor": "q-093",
+        "canonical": "/faq/ai-streaming/"
+      },
+      {
+        "id": "q-094",
+        "question": "机场为什么有些节点不能用 AI 工具？",
+        "answer": "平台可用性取决于出口 IP 的纯净度与地区归属，并非永久解锁保证。使用 ChatGPT、Claude 或 Netflix 前，建议核对服务商是否明确标注支持对应地区及近期实测状态。",
+        "anchor": "q-094",
+        "canonical": "/faq/ai-streaming/"
+      },
+      {
+        "id": "q-154",
+        "question": "机场适合看流媒体吗？",
+        "answer": "平台可用性取决于出口 IP 的纯净度与地区归属，并非永久解锁保证。使用 ChatGPT、Claude 或 Netflix 前，建议核对服务商是否明确标注支持对应地区及近期实测状态。",
+        "anchor": "q-154",
+        "canonical": "/faq/ai-streaming/"
+      }
+    ]
+  },
+  {
+    "id": "ip",
+    "title": "IP 类型与原生归属",
+    "canonical": "/faq/ip/",
+    "description": "原生 IP、住宅 IP、动态与静态 IP 的用途与限制。",
+    "questions": [
+      {
+        "id": "q-089",
+        "question": "机场原生 IP 是什么意思？",
+        "answer": "机房 IP 成本低但容易触发流媒体或 AI 风控；原生 IP 指广播归属地与实际机房一致的 IP；住宅 IP 来自家庭宽带运营商，风控率更低但价格和带宽通常受限。",
+        "anchor": "q-089",
+        "canonical": "/faq/ip/"
+      },
+      {
+        "id": "q-090",
+        "question": "原生 IP 机场有什么用？",
+        "answer": "机房 IP 成本低但容易触发流媒体或 AI 风控；原生 IP 指广播归属地与实际机房一致的 IP；住宅 IP 来自家庭宽带运营商，风控率更低但价格和带宽通常受限。",
+        "anchor": "q-090",
+        "canonical": "/faq/ip/"
+      },
+      {
+        "id": "q-091",
+        "question": "机场住宅 IP 是什么意思？",
+        "answer": "机房 IP 成本低但容易触发流媒体或 AI 风控；原生 IP 指广播归属地与实际机房一致的 IP；住宅 IP 来自家庭宽带运营商，风控率更低但价格和带宽通常受限。",
+        "anchor": "q-091",
+        "canonical": "/faq/ip/"
+      },
+      {
+        "id": "q-092",
+        "question": "机场动态 IP 和静态 IP 有什么区别？",
+        "answer": "机房 IP 成本低但容易触发流媒体或 AI 风控；原生 IP 指广播归属地与实际机房一致的 IP；住宅 IP 来自家庭宽带运营商，风控率更低但价格和带宽通常受限。",
+        "anchor": "q-092",
+        "canonical": "/faq/ip/"
+      }
+    ]
+  },
+  {
+    "id": "coupons",
+    "title": "优惠码与试用核验",
+    "canonical": "/faq/coupons/",
+    "description": "免费试用、一元试用、优惠码有效期与购买前检查。",
+    "questions": [
+      {
+        "id": "q-095",
+        "question": "机场优惠码在哪里找？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-095",
+        "canonical": "/faq/coupons/"
+      },
+      {
+        "id": "q-096",
+        "question": "机场折扣码怎么用？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-096",
+        "canonical": "/faq/coupons/"
+      },
+      {
+        "id": "q-097",
+        "question": "机场优惠活动靠谱吗？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-097",
+        "canonical": "/faq/coupons/"
+      },
+      {
+        "id": "q-098",
+        "question": "免费试用机场安全吗？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-098",
+        "canonical": "/faq/coupons/"
+      },
+      {
+        "id": "q-099",
+        "question": "一元试用机场值得买吗？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-099",
+        "canonical": "/faq/coupons/"
+      },
+      {
+        "id": "q-100",
+        "question": "机场试用应该测试什么？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-100",
+        "canonical": "/faq/coupons/"
+      },
+      {
+        "id": "q-101",
+        "question": "机场购买前要注意什么？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-101",
+        "canonical": "/faq/coupons/"
+      },
+      {
+        "id": "q-180",
+        "question": "机场优惠码页面应该写哪些问题？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-180",
+        "canonical": "/faq/coupons/"
+      },
+      {
+        "id": "q-181",
+        "question": "免费试用机场页面应该写哪些问题？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-181",
+        "canonical": "/faq/coupons/"
+      }
+    ]
+  },
+  {
+    "id": "security",
+    "title": "安全风险与停运应对",
+    "canonical": "/faq/security/",
+    "description": "跑路识别、官网失联、备用入口与订阅泄露处理。",
+    "questions": [
+      {
+        "id": "q-102",
+        "question": "机场跑路是什么意思？",
+        "answer": "请勿向不明来源链接充值或复用重要密码。若订阅链接疑似泄露，应立即在控制台重置订阅 Token；若遇长期失联或第三方停运报告，请参考更正与风险档案，避免二次损失。",
+        "anchor": "q-102",
+        "canonical": "/faq/security/"
+      },
+      {
+        "id": "q-103",
+        "question": "怎么判断机场会不会跑路？",
+        "answer": "请勿向不明来源链接充值或复用重要密码。若订阅链接疑似泄露，应立即在控制台重置订阅 Token；若遇长期失联或第三方停运报告，请参考更正与风险档案，避免二次损失。",
+        "anchor": "q-103",
+        "canonical": "/faq/security/"
+      },
+      {
+        "id": "q-104",
+        "question": "机场官网打不开怎么办？",
+        "answer": "请勿向不明来源链接充值或复用重要密码。若订阅链接疑似泄露，应立即在控制台重置订阅 Token；若遇长期失联或第三方停运报告，请参考更正与风险档案，避免二次损失。",
+        "anchor": "q-104",
+        "canonical": "/faq/security/"
+      },
+      {
+        "id": "q-105",
+        "question": "机场客服联系不上怎么办？",
+        "answer": "请勿向不明来源链接充值或复用重要密码。若订阅链接疑似泄露，应立即在控制台重置订阅 Token；若遇长期失联或第三方停运报告，请参考更正与风险档案，避免二次损失。",
+        "anchor": "q-105",
+        "canonical": "/faq/security/"
+      },
+      {
+        "id": "q-106",
+        "question": "机场订阅突然不能用了怎么办？",
+        "answer": "请勿向不明来源链接充值或复用重要密码。若订阅链接疑似泄露，应立即在控制台重置订阅 Token；若遇长期失联或第三方停运报告，请参考更正与风险档案，避免二次损失。",
+        "anchor": "q-106",
+        "canonical": "/faq/security/"
+      },
+      {
+        "id": "q-107",
+        "question": "机场被封了怎么办？",
+        "answer": "请勿向不明来源链接充值或复用重要密码。若订阅链接疑似泄露，应立即在控制台重置订阅 Token；若遇长期失联或第三方停运报告，请参考更正与风险档案，避免二次损失。",
+        "anchor": "q-107",
+        "canonical": "/faq/security/"
+      },
+      {
+        "id": "q-108",
+        "question": "机场换域名怎么办？",
+        "answer": "请勿向不明来源链接充值或复用重要密码。若订阅链接疑似泄露，应立即在控制台重置订阅 Token；若遇长期失联或第三方停运报告，请参考更正与风险档案，避免二次损失。",
+        "anchor": "q-108",
+        "canonical": "/faq/security/"
+      },
+      {
+        "id": "q-109",
+        "question": "机场公告在哪里看？",
+        "answer": "请勿向不明来源链接充值或复用重要密码。若订阅链接疑似泄露，应立即在控制台重置订阅 Token；若遇长期失联或第三方停运报告，请参考更正与风险档案，避免二次损失。",
+        "anchor": "q-109",
+        "canonical": "/faq/security/"
+      },
+      {
+        "id": "q-110",
+        "question": "机场备用官网有什么用？",
+        "answer": "请勿向不明来源链接充值或复用重要密码。若订阅链接疑似泄露，应立即在控制台重置订阅 Token；若遇长期失联或第三方停运报告，请参考更正与风险档案，避免二次损失。",
+        "anchor": "q-110",
+        "canonical": "/faq/security/"
+      },
+      {
+        "id": "q-132",
+        "question": "机场订阅链接泄露怎么办？",
+        "answer": "请勿向不明来源链接充值或复用重要密码。若订阅链接疑似泄露，应立即在控制台重置订阅 Token；若遇长期失联或第三方停运报告，请参考更正与风险档案，避免二次损失。",
+        "anchor": "q-132",
+        "canonical": "/faq/security/"
+      },
+      {
+        "id": "q-175",
+        "question": "某个机场跑路后怎么处理？",
+        "answer": "请勿向不明来源链接充值或复用重要密码。若订阅链接疑似泄露，应立即在控制台重置订阅 Token；若遇长期失联或第三方停运报告，请参考更正与风险档案，避免二次损失。",
+        "anchor": "q-175",
+        "canonical": "/faq/security/"
+      }
+    ]
+  },
+  {
+    "id": "credibility",
+    "title": "榜单可信度与测评",
+    "canonical": "/faq/credibility/",
+    "description": "排行榜维度、评测可信度、测速与实际体验差异。",
+    "questions": [
+      {
+        "id": "q-113",
+        "question": "机场排行榜靠谱吗？",
+        "answer": "评估榜单可信度时，应重点查看是否区分“编辑精选排序”与“客观实测数据”，是否公布测试样本数、多运营商基线及未知项说明，而非仅看单次高带宽截图。",
+        "anchor": "q-113",
+        "canonical": "/faq/credibility/"
+      },
+      {
+        "id": "q-114",
+        "question": "机场天梯榜靠谱吗？",
+        "answer": "评估榜单可信度时，应重点查看是否区分“编辑精选排序”与“客观实测数据”，是否公布测试样本数、多运营商基线及未知项说明，而非仅看单次高带宽截图。",
+        "anchor": "q-114",
+        "canonical": "/faq/credibility/"
+      },
+      {
+        "id": "q-115",
+        "question": "2026 机场天梯榜怎么排名？",
+        "answer": "评估榜单可信度时，应重点查看是否区分“编辑精选排序”与“客观实测数据”，是否公布测试样本数、多运营商基线及未知项说明，而非仅看单次高带宽截图。",
+        "anchor": "q-115",
+        "canonical": "/faq/credibility/"
+      },
+      {
+        "id": "q-117",
+        "question": "机场评测文章可信吗？",
+        "answer": "评估榜单可信度时，应重点查看是否区分“编辑精选排序”与“客观实测数据”，是否公布测试样本数、多运营商基线及未知项说明，而非仅看单次高带宽截图。",
+        "anchor": "q-117",
+        "canonical": "/faq/credibility/"
+      },
+      {
+        "id": "q-118",
+        "question": "机场推荐知乎可信吗？",
+        "answer": "评估榜单可信度时，应重点查看是否区分“编辑精选排序”与“客观实测数据”，是否公布测试样本数、多运营商基线及未知项说明，而非仅看单次高带宽截图。",
+        "anchor": "q-118",
+        "canonical": "/faq/credibility/"
+      },
+      {
+        "id": "q-119",
+        "question": "机场推荐 GitHub 可信吗？",
+        "answer": "评估榜单可信度时，应重点查看是否区分“编辑精选排序”与“客观实测数据”，是否公布测试样本数、多运营商基线及未知项说明，而非仅看单次高带宽截图。",
+        "anchor": "q-119",
+        "canonical": "/faq/credibility/"
+      },
+      {
+        "id": "q-120",
+        "question": "机场推荐 Reddit 可信吗？",
+        "answer": "评估榜单可信度时，应重点查看是否区分“编辑精选排序”与“客观实测数据”，是否公布测试样本数、多运营商基线及未知项说明，而非仅看单次高带宽截图。",
+        "anchor": "q-120",
+        "canonical": "/faq/credibility/"
+      },
+      {
+        "id": "q-121",
+        "question": "机场评测应该看速度还是稳定性？",
+        "answer": "评估榜单可信度时，应重点查看是否区分“编辑精选排序”与“客观实测数据”，是否公布测试样本数、多运营商基线及未知项说明，而非仅看单次高带宽截图。",
+        "anchor": "q-121",
+        "canonical": "/faq/credibility/"
+      },
+      {
+        "id": "q-122",
+        "question": "机场评测应该看价格还是线路？",
+        "answer": "评估榜单可信度时，应重点查看是否区分“编辑精选排序”与“客观实测数据”，是否公布测试样本数、多运营商基线及未知项说明，而非仅看单次高带宽截图。",
+        "anchor": "q-122",
+        "canonical": "/faq/credibility/"
+      },
+      {
+        "id": "q-123",
+        "question": "机场推荐里常见的坑有哪些？",
+        "answer": "评估榜单可信度时，应重点查看是否区分“编辑精选排序”与“客观实测数据”，是否公布测试样本数、多运营商基线及未知项说明，而非仅看单次高带宽截图。",
+        "anchor": "q-123",
+        "canonical": "/faq/credibility/"
+      },
+      {
+        "id": "q-124",
+        "question": "机场新手最容易踩哪些坑？",
+        "answer": "评估榜单可信度时，应重点查看是否区分“编辑精选排序”与“客观实测数据”，是否公布测试样本数、多运营商基线及未知项说明，而非仅看单次高带宽截图。",
+        "anchor": "q-124",
+        "canonical": "/faq/credibility/"
+      },
+      {
+        "id": "q-160",
+        "question": "机场测速怎么看才准确？",
+        "answer": "评估榜单可信度时，应重点查看是否区分“编辑精选排序”与“客观实测数据”，是否公布测试样本数、多运营商基线及未知项说明，而非仅看单次高带宽截图。",
+        "anchor": "q-160",
+        "canonical": "/faq/credibility/"
+      },
+      {
+        "id": "q-161",
+        "question": "机场测速软件可信吗？",
+        "answer": "评估榜单可信度时，应重点查看是否区分“编辑精选排序”与“客观实测数据”，是否公布测试样本数、多运营商基线及未知项说明，而非仅看单次高带宽截图。",
+        "anchor": "q-161",
+        "canonical": "/faq/credibility/"
+      },
+      {
+        "id": "q-162",
+        "question": "机场测速结果和实际体验为什么不一样？",
+        "answer": "评估榜单可信度时，应重点查看是否区分“编辑精选排序”与“客观实测数据”，是否公布测试样本数、多运营商基线及未知项说明，而非仅看单次高带宽截图。",
+        "anchor": "q-162",
+        "canonical": "/faq/credibility/"
+      }
+    ]
+  },
+  {
+    "id": "devices",
+    "title": "设备限制与账号合规",
+    "canonical": "/faq/devices/",
+    "description": "在线设备数、多人共用风险与账号封禁原因。",
+    "questions": [
+      {
+        "id": "q-126",
+        "question": "机场在线设备数是什么意思？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-126",
+        "canonical": "/faq/devices/"
+      },
+      {
+        "id": "q-127",
+        "question": "机场限制设备数量吗？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-127",
+        "canonical": "/faq/devices/"
+      },
+      {
+        "id": "q-128",
+        "question": "机场可以多人共用吗？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-128",
+        "canonical": "/faq/devices/"
+      },
+      {
+        "id": "q-129",
+        "question": "机场共享账号安全吗？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-129",
+        "canonical": "/faq/devices/"
+      },
+      {
+        "id": "q-130",
+        "question": "机场账号被封是什么原因？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-130",
+        "canonical": "/faq/devices/"
+      },
+      {
+        "id": "q-131",
+        "question": "机场订阅链接可以分享给别人吗？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-131",
+        "canonical": "/faq/devices/"
+      }
+    ]
+  },
+  {
+    "id": "use-cases",
+    "title": "使用场景匹配",
+    "canonical": "/faq/use-cases/",
+    "description": "外贸、留学生、程序员、跨境电商、游戏与自建对比。",
+    "questions": [
+      {
+        "id": "q-010",
+        "question": "机场适合新手使用吗？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-010",
+        "canonical": "/faq/use-cases/"
+      },
+      {
+        "id": "q-147",
+        "question": "机场需要自己搭建吗？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-147",
+        "canonical": "/faq/use-cases/"
+      },
+      {
+        "id": "q-148",
+        "question": "自建节点和买机场哪个好？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-148",
+        "canonical": "/faq/use-cases/"
+      },
+      {
+        "id": "q-149",
+        "question": "机场适合外贸用户吗？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-149",
+        "canonical": "/faq/use-cases/"
+      },
+      {
+        "id": "q-150",
+        "question": "机场适合留学生吗？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-150",
+        "canonical": "/faq/use-cases/"
+      },
+      {
+        "id": "q-151",
+        "question": "机场适合程序员吗？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-151",
+        "canonical": "/faq/use-cases/"
+      },
+      {
+        "id": "q-152",
+        "question": "机场适合跨境电商吗？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-152",
+        "canonical": "/faq/use-cases/"
+      },
+      {
+        "id": "q-153",
+        "question": "机场适合刷短视频吗？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-153",
+        "canonical": "/faq/use-cases/"
+      },
+      {
+        "id": "q-155",
+        "question": "机场适合打游戏吗？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-155",
+        "canonical": "/faq/use-cases/"
+      },
+      {
+        "id": "q-156",
+        "question": "游戏加速能用机场吗？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-156",
+        "canonical": "/faq/use-cases/"
+      }
+    ]
+  },
+  {
+    "id": "brand-nav",
+    "title": "品牌档案与导航结构",
+    "canonical": "/faq/brand-nav/",
+    "description": "品牌页阅读方式、替代推荐、官网辨别与专题页定位。",
+    "questions": [
+      {
+        "id": "q-163",
+        "question": "机场推荐页面应该怎么对比套餐？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-163",
+        "canonical": "/faq/brand-nav/"
+      },
+      {
+        "id": "q-164",
+        "question": "机场品牌页应该看哪些信息？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-164",
+        "canonical": "/faq/brand-nav/"
+      },
+      {
+        "id": "q-165",
+        "question": "机场官网入口怎么辨别真假？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-165",
+        "canonical": "/faq/brand-nav/"
+      },
+      {
+        "id": "q-166",
+        "question": "机场备用地址怎么保存？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-166",
+        "canonical": "/faq/brand-nav/"
+      },
+      {
+        "id": "q-170",
+        "question": "机场推荐 2026 应该怎么更新？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-170",
+        "canonical": "/faq/brand-nav/"
+      },
+      {
+        "id": "q-171",
+        "question": "机场相关内容为什么需要经常更新？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-171",
+        "canonical": "/faq/brand-nav/"
+      },
+      {
+        "id": "q-172",
+        "question": "机场品牌词落地页应该写哪些问题？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-172",
+        "canonical": "/faq/brand-nav/"
+      },
+      {
+        "id": "q-173",
+        "question": "机场替代推荐是什么意思？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-173",
+        "canonical": "/faq/brand-nav/"
+      },
+      {
+        "id": "q-174",
+        "question": "某个机场打不开时可以换什么？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-174",
+        "canonical": "/faq/brand-nav/"
+      },
+      {
+        "id": "q-176",
+        "question": "机场导航页应该收录哪些内容？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-176",
+        "canonical": "/faq/brand-nav/"
+      },
+      {
+        "id": "q-177",
+        "question": "梯子推荐页应该解决哪些问题？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-177",
+        "canonical": "/faq/brand-nav/"
+      },
+      {
+        "id": "q-178",
+        "question": "科学上网工具推荐页应该写什么？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-178",
+        "canonical": "/faq/brand-nav/"
+      },
+      {
+        "id": "q-179",
+        "question": "魔法上网工具推荐页应该写什么？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-179",
+        "canonical": "/faq/brand-nav/"
+      },
+      {
+        "id": "q-182",
+        "question": "按量计费机场页面应该写哪些问题？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-182",
+        "canonical": "/faq/brand-nav/"
+      },
+      {
+        "id": "q-183",
+        "question": "便宜机场推荐页面应该写哪些问题？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-183",
+        "canonical": "/faq/brand-nav/"
+      },
+      {
+        "id": "q-184",
+        "question": "稳定机场推荐页面应该写哪些问题？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-184",
+        "canonical": "/faq/brand-nav/"
+      },
+      {
+        "id": "q-185",
+        "question": "专线机场推荐页面应该写哪些问题？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-185",
+        "canonical": "/faq/brand-nav/"
+      },
+      {
+        "id": "q-186",
+        "question": "Clash 机场推荐页面应该写哪些问题？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-186",
+        "canonical": "/faq/brand-nav/"
+      },
+      {
+        "id": "q-187",
+        "question": "Shadowrocket 机场推荐页面应该写哪些问题？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-187",
+        "canonical": "/faq/brand-nav/"
+      },
+      {
+        "id": "q-188",
+        "question": "2026 梯子推荐页面应该写哪些问题？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-188",
+        "canonical": "/faq/brand-nav/"
+      },
+      {
+        "id": "q-189",
+        "question": "2026 机场推荐页面应该写哪些问题？",
+        "answer": "建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。",
+        "anchor": "q-189",
+        "canonical": "/faq/brand-nav/"
+      }
+    ]
+  }
+]

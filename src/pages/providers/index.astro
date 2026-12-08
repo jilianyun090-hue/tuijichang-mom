@@ -1,0 +1,83 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ProviderBadge from '@/components/ProviderBadge';
+import { allProviders, getReasonLabel, getStatusBadge } from '@/lib/data';
+import { buildBreadcrumbSchema, getSiteUrl } from '@/lib/seo';
+
+const siteUrl = getSiteUrl(Astro.site);
+const publicList = allProviders.filter((p) => p.status !== 'review_required' && p.status !== 'suspended_reported');
+const reviewList = allProviders.filter((p) => p.status === 'review_required' || p.status === 'suspended_reported');
+
+const schemas = [
+  buildBreadcrumbSchema(siteUrl, [
+    { name: '首页', path: '/' },
+    { name: '品牌档案索引', path: '/providers/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="56 家服务商品牌档案索引与人工复核队列 · Network Atlas"
+  description="收录 56 家代理与机场服务商实体档案，区分重点评测品牌、待核验收录与存在技术/停运风险的人工复核队列。"
+  canonicalPath="/providers/"
+  schemas={schemas}
+>
+  <section class="atlas-container py-10 space-y-10">
+    <nav aria-label="面包屑导航" class="text-xs text-[var(--text-muted)]">
+      <a href="/" class="hover:text-[var(--accent-cyan)]">首页</a> / <span class="text-[var(--text-primary)]">品牌档案索引</span>
+    </nav>
+
+    <header class="space-y-3 max-w-3xl">
+      <h1 class="text-3xl sm:text-4xl font-bold text-[var(--text-primary)]">服务商品牌档案索引</h1>
+      <p class="text-sm text-[var(--text-secondary)]">
+        已公开展示 {publicList.length} 家品牌档案；另有 {reviewList.length} 家因 HTTP 明文链接、裸 IP、非标准端口、同域名复用或第三方停运报告进入人工复核队列。
+      </p>
+    </header>
+
+    <div class="space-y-4">
+      <h2 class="text-xl font-bold text-[var(--text-primary)]">公开档案名录（{publicList.length} 家）</h2>
+      <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {publicList.map((p) => {
+          const badge = getStatusBadge(p.status);
+          return (
+            <a href={`/providers/${p.slug}/`} class="atlas-card atlas-card-glow p-5 flex items-start gap-3.5">
+              <ProviderBadge name={p.name} size="md" accent={p.relationship === 'featured' ? 'electric' : 'cyan'} />
+              <div class="min-w-0 space-y-1">
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="font-bold text-[var(--text-primary)]">{p.name}</span>
+                  <span class="font-mono-tech text-[10px] text-[var(--text-muted)]">#{p.displayOrder}</span>
+                </div>
+                <div class="text-[11px] text-[var(--accent-cyan)]">{badge.label}</div>
+                <p class="text-xs text-[var(--text-secondary)] line-clamp-2">{p.summary}</p>
+              </div>
+            </a>
+          );
+        })}
+      </div>
+    </div>
+
+    <div class="space-y-4 pt-4 border-t border-[var(--border-subtle)]">
+      <h2 class="text-xl font-bold text-[var(--text-primary)]">人工复核与风险隔离队列（{reviewList.length} 家）</h2>
+      <p class="text-xs text-[var(--text-muted)]">
+        以下条目暂不进入公开推荐榜单，仅保留透明度记录供核查；如奈云存在第三方停运报告，请勿向未核实链接充值。
+      </p>
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        {reviewList.map((p) => (
+          <a href={`/providers/${p.slug}/`} class="atlas-card p-4 border-amber-500/25 flex items-start justify-between gap-3">
+            <div class="space-y-1">
+              <div class="font-bold text-sm text-[var(--text-primary)]">{p.name}</div>
+              <div class="flex flex-wrap gap-1.5">
+                {p.reviewReasons.map((r) => (
+                  <span class="rounded bg-[var(--tone-warning-bg)] border border-[var(--tone-warning-border)] px-2 py-0.5 text-[11px] font-medium text-[var(--tone-warning-text)]">
+                    {getReasonLabel(r)}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <span class="text-xs text-[var(--text-muted)] shrink-0">查看详情 →</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

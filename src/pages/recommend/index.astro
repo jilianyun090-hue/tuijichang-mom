@@ -1,0 +1,59 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import QuickMatcher from '@/components/QuickMatcher';
+import { allProviders } from '@/lib/data';
+import { buildBreadcrumbSchema, getSiteUrl } from '@/lib/seo';
+
+const siteUrl = getSiteUrl(Astro.site);
+const schemas = [
+  buildBreadcrumbSchema(siteUrl, [
+    { name: '首页', path: '/' },
+    { name: '按需选购', path: '/recommend/' },
+  ]),
+];
+
+const intentTopics = [
+  { slug: 'vpn', title: 'VPN 推荐：传统 VPN、机场订阅与代理工具怎么选', tag: '核心主词：VPN 推荐' },
+  { slug: 'ladder', title: '梯子推荐：手机与电脑网络工具全平台选购指南', tag: '核心主词：梯子推荐' },
+  { slug: 'airport-2026', title: '机场推荐 2026：如何挑选适合自己的稳定机场', tag: '核心主词：机场推荐 2026' },
+  { slug: 'stable', title: '稳定机场推荐：晚高峰、丢包与连接成功率核对', tag: '核心主词：稳定机场推荐' },
+  { slug: 'budget', title: '便宜机场推荐：月付、年付一次性实付与每 GB 成本', tag: '核心主词：便宜机场推荐' },
+  { slug: 'pay-as-you-go', title: '按量计费机场：不限时流量包适合哪些用户', tag: '核心主词：按量计费机场' },
+  { slug: 'dedicated-line', title: '专线机场推荐：IPLC、IEPL 与公网中转选购指南', tag: '核心主词：专线机场推荐' },
+  { slug: 'ai-tools', title: 'ChatGPT / Claude 机场推荐：AI 稳定性与地区支持核对', tag: '核心主词：ChatGPT 机场推荐' },
+  { slug: 'streaming', title: '流媒体机场推荐：Netflix、Disney+ 可用性如何判断', tag: '核心主词：流媒体解锁机场' },
+  { slug: 'cross-border-office', title: '跨境办公网络工具：稳定连接、隐私边界与成本控制', tag: '商务办公专题' },
+];
+---
+
+<BaseLayout
+  title="按需选购中心与核心场景专题 · Network Atlas"
+  description="按预算、设备系统、线路架构与用途（VPN、梯子、AI 工具、流媒体、专线、按量计费）匹配适合的网络工具与选购专题。"
+  canonicalPath="/recommend/"
+  schemas={schemas}
+>
+  <section class="atlas-container py-10 space-y-10">
+    <nav aria-label="面包屑导航" class="text-xs text-[var(--text-muted)]">
+      <a href="/" class="hover:text-[var(--accent-cyan)]">首页</a> / <span class="text-[var(--text-primary)]">按需选购</span>
+    </nav>
+
+    <header class="space-y-3 max-w-3xl">
+      <h1 class="text-3xl sm:text-4xl font-bold text-[var(--text-primary)]">按需选购与核心意图专题</h1>
+      <p class="text-sm text-[var(--text-secondary)]">
+        每个核心搜索意图对应唯一 Canonical 专题页面，避免同义词互相竞争。先使用下方交互匹配器，再进入对应深度指南。
+      </p>
+    </header>
+
+    <QuickMatcher client:load providers={allProviders} />
+
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {intentTopics.map((t) => (
+        <a href={`/recommend/${t.slug}/`} class="atlas-card atlas-card-glow p-5 space-y-2">
+          <span class="font-mono-tech text-[11px] text-[var(--accent-cyan)]">{t.tag}</span>
+          <h2 class="text-base font-bold text-[var(--text-primary)]">{t.title}</h2>
+          <span class="inline-block text-xs text-[var(--accent-electric)] pt-1">进入专题页 →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

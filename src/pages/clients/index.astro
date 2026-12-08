@@ -1,0 +1,52 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { clientGuides } from '@/data/clients';
+import { buildBreadcrumbSchema, getSiteUrl } from '@/lib/seo';
+
+const siteUrl = getSiteUrl(Astro.site);
+const schemas = [
+  buildBreadcrumbSchema(siteUrl, [
+    { name: '首页', path: '/' },
+    { name: '客户端矩阵', path: '/clients/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="代理客户端矩阵：Clash Verge Rev / Shadowrocket / v2rayN / sing-box · Network Atlas"
+  description="覆盖 Windows、macOS、iOS、Android 与 Linux 的主流代理客户端兼容矩阵，包含核心演进、协议支持与安全下载提醒。"
+  canonicalPath="/clients/"
+  schemas={schemas}
+>
+  <section class="atlas-container py-10 space-y-8">
+    <nav aria-label="面包屑导航" class="text-xs text-[var(--text-muted)]">
+      <a href="/" class="hover:text-[var(--accent-cyan)]">首页</a> / <span class="text-[var(--text-primary)]">客户端矩阵</span>
+    </nav>
+
+    <header class="space-y-3 max-w-3xl">
+      <h1 class="text-3xl sm:text-4xl font-bold text-[var(--text-primary)]">全平台代理客户端兼容矩阵</h1>
+      <p class="text-sm text-[var(--text-secondary)]">
+        原版 Clash 核心已停止维护，建议优先迁移至 Mihomo（Clash.Meta）或 sing-box 生态客户端。请务必从开源官方仓库或正版应用商店获取安装包。
+      </p>
+    </header>
+
+    <div class="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+      {clientGuides.map((c) => (
+        <a href={`/clients/${c.slug}/`} class="atlas-card atlas-card-glow p-6 flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-lg font-bold text-[var(--text-primary)]">{c.name}</h2>
+              <span class="rounded bg-[var(--bg-primary)] px-2 py-0.5 font-mono-tech text-[10px] text-[var(--accent-cyan)] border border-[var(--border-subtle)]">
+                {c.license}
+              </span>
+            </div>
+            <div class="text-xs text-[var(--accent-electric)] font-mono-tech">内核：{c.core}</div>
+            <p class="text-xs leading-relaxed text-[var(--text-secondary)]">{c.description}</p>
+            <div class="text-[11px] text-[var(--text-muted)]">支持平台：{c.platforms.join(' / ')}</div>
+          </div>
+          <span class="text-xs font-semibold text-[var(--accent-cyan)]">查看兼容与配置指南 →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

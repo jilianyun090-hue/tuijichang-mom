@@ -1,0 +1,31 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { buildBreadcrumbSchema, getSiteUrl } from '@/lib/seo';
+
+const siteUrl = getSiteUrl(Astro.site);
+const schemas = [
+  buildBreadcrumbSchema(siteUrl, [
+    { name: '首页', path: '/' },
+    { name: '隐私政策', path: '/privacy/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="隐私政策 · Network Atlas"
+  description="Network Atlas 隐私保护与无痕事件原则说明。"
+  canonicalPath="/privacy/"
+  schemas={schemas}
+>
+  <section class="atlas-container py-10 space-y-6 max-w-3xl">
+    <nav aria-label="面包屑导航" class="text-xs text-[var(--text-muted)]">
+      <a href="/" class="hover:text-[var(--accent-cyan)]">首页</a> / <span class="text-[var(--text-primary)]">隐私政策</span>
+    </nav>
+    <h1 class="text-3xl font-bold text-[var(--text-primary)]">隐私政策</h1>
+    <div class="atlas-card p-6 space-y-4 text-sm leading-relaxed text-[var(--text-secondary)]">
+      <p>1. 本站默认不设用户账户系统、不收集个人身份信息、不在本地或服务端存储任何用户的订阅密钥或敏感个人 URL。</p>
+      <p>2. 若部署统计事件，仅记录匿名化的 <code class="font-mono-tech">provider_id</code>、<code class="font-mono-tech">placement</code> 与 <code class="font-mono-tech">page_type</code>，严格尊重用户隐私与浏览器合规偏好。</p>
+      <p>3. 主题偏好（深色/浅色）仅保存在本地浏览器 <code class="font-mono-tech">localStorage</code>，不上传服务器。</p>
+    </div>
+  </section>
+</BaseLayout>

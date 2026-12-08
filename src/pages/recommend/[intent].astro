@@ -1,0 +1,259 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ArticleView from '@/components/ArticleView.astro';
+import { articles } from '@/data/articles';
+import { buildArticleSchema, buildBreadcrumbSchema, buildFaqSchema, getSiteUrl } from '@/lib/seo';
+
+interface IntentConfig {
+  intent: string;
+  title: string;
+  description: string;
+  directAnswer: string;
+  points: string[];
+  caveats: string[];
+  relatedLinks: { label: string; href: string }[];
+}
+
+export function getStaticPaths() {
+  const INTENTS: IntentConfig[] = [
+  {
+    intent: 'vpn',
+    title: 'VPN 推荐：传统商业 VPN、机场订阅与代理工具怎么选',
+    description: '客观区分商业 VPN（WireGuard/OpenVPN）、机场订阅与 HTTP/SOCKS5 代理，明确各自适用边界。',
+    directAnswer: '商业 VPN（如 Proton VPN、Surfshark 等）操作最简单且强调无日志审计，但在国内复杂网络环境下直连速度与晚高峰抗干扰常弱于优质专线机场；机场订阅配合 Clash/Shadowrocket 分流更细、延迟更低，但需自行导入订阅配置。',
+    points: [
+      'VPN 在操作系统虚拟网卡层接管全部流量；机场订阅主要在应用/规则层按域名分流',
+      '若需要极简“一键开关”且不介意偶尔切换协议，可考虑商业 VPN',
+      '若需要国内直连不绕远、同时高速访问 AI 与开发文档，机场订阅更具优势',
+    ],
+    caveats: ['部分服务商虽被称为“XX VPN”，实际底层仍是机场代理协议，请勿混为一谈'],
+    relatedLinks: [
+      { label: 'VPN、HTTP代理与机场区别详解', href: '/learn/vpn-vs-proxy-vs-airport/' },
+      { label: '极连云加速VPN与传统VPN区别', href: '/learn/jilianyun-vpn-vs-traditional/' },
+      { label: '查看双轨机场排行榜', href: '/rankings/' },
+    ],
+  },
+  {
+    intent: 'ladder',
+    title: '梯子推荐：手机与电脑网络工具全平台选购指南',
+    description: '覆盖 Windows、macOS、iOS 与 Android 的“梯子”工具选购逻辑、客户端搭配与防跑路原则。',
+    directAnswer: '“梯子”是中文语境下对代理工具与机场订阅的统称。桌面端首选 Clash Verge Rev 或 v2rayN，iOS 首选 Shadowrocket（小火箭），Android 首选 FlClash 或 v2rayNG；服务端优先选择支持月付且公开客户端兼容说明的方案。',
+    points: [
+      '先确定自己手机/电脑系统，再核对服务商是否提供对应订阅格式',
+      '坚持月付试错，保留一家按量不限时服务作防失联备用',
+    ],
+    caveats: ['切勿从未知第三方网盘下载破解版客户端，所有开源客户端均应从 GitHub 官方仓库获取'],
+    relatedLinks: [
+      { label: '客户端兼容矩阵', href: '/clients/' },
+      { label: '极连云实体档案', href: '/providers/jilianyun/' },
+    ],
+  },
+  {
+    intent: 'airport-2026',
+    title: '机场推荐 2026：如何挑选适合自己的稳定机场',
+    description: '2026 年选择稳定机场的核心核验标准：线路、客户端内核、月付策略与避坑指南。',
+    directAnswer: '2026 年选购机场应优先核对：1）是否支持 Mihomo/sing-box 等活跃客户端；2）晚高峰连接成功率与丢包表现；3）是否透明披露实测样本与真实套餐；4）绝不盲目购买大额多年付。',
+    points: [
+      '连接成功率（30%）与晚高峰稳定性（25%）是最关键指标',
+      '警惕将普通公网中转包装为“全专线”的宣传话术',
+    ],
+    caveats: ['本站尚未完成全库三网实测前，所有待核验指标均透明标为「待核实」'],
+    relatedLinks: [
+      { label: '查看 56 家品牌档案', href: '/providers/' },
+      { label: '实测方法论说明', href: '/methodology/' },
+    ],
+  },
+  {
+    intent: 'stable',
+    title: '稳定机场推荐：晚高峰、丢包与连接成功率核对',
+    description: '解析决定稳定性的真实网络指标，教你在 20:00–23:00 晚高峰正确测速与排障。',
+    directAnswer: '衡量“稳定”不能只看单次下载峰值，而要看晚高峰连续请求的丢包率、空载与负载延迟差值（Bufferbloat）以及多运营商出口表现。',
+    points: [
+      '使用 Cloudflare Speed Test 观察负载延迟与抖动',
+      '优先选择具备多入口容灾与正常客服公告渠道的服务商',
+    ],
+    caveats: ['同一节点在电信、联通、移动宽带下的表现差异可能极大'],
+    relatedLinks: [
+      { label: '晚高峰卡顿排查方法', href: '/learn/peak-hour-troubleshooting/' },
+      { label: '横向对比工具', href: '/compare/' },
+    ],
+  },
+  {
+    intent: 'budget',
+    title: '便宜机场推荐：月付、年付一次性实付与每 GB 成本',
+    description: '理性对比低价入门套餐与高性价比方案，提醒年付折算陷阱与低价跑路风险。',
+    directAnswer: '评估便宜机场不能只看“低至几元/月”的年付折算价，必须核对实际一次性支付金额、节点流量倍率以及是否存在严苛限速。',
+    points: [
+      '任何“折合每月 X 元”的宣传都应核对年付一次性总支出',
+      '低价直连机场在晚高峰容易拥堵，适合轻度查资料而非重度 4K/AI 办公',
+    ],
+    caveats: ['超低价大额年付是机场跑路高发区，请控制单次沉没成本'],
+    relatedLinks: [
+      { label: '对比每 GB 成本', href: '/compare/' },
+      { label: '优惠码与试用核验', href: '/coupons/' },
+    ],
+  },
+  {
+    intent: 'pay-as-you-go',
+    title: '按量计费机场：不限时流量包适合哪些用户',
+    description: '分析不限时流量包的适用人群、计费倍率注意事项与作为“防失联备用”的价值。',
+    directAnswer: '按量计费（不限时流量包）最适合每月实际用量低于 30GB 的轻度用户，或作为主力月付机场的“防失联应急备份”，避免每月流量清零浪费。',
+    points: [
+      '注意核对“不限时”是否附带账户长期不登录回收条款',
+      '留意高倍率节点（如 2x/3x）会成倍消耗流量包余额',
+    ],
+    caveats: ['部分服务商的按量包单价较高，重度视频用户仍建议月付大流量套餐'],
+    relatedLinks: [
+      { label: '流量倍率计算说明', href: '/learn/subscription-leak-response/' },
+    ],
+  },
+  {
+    intent: 'dedicated-line',
+    title: '专线机场推荐：IPLC、IEPL 与公网中转选购指南',
+    description: '深入解释 IPLC/IEPL 内网专线与 BGP/CN2 中转的架构区别及适用场景。',
+    directAnswer: 'IPLC 与 IEPL 跨境专线不经过公网国际出口拥堵路由，具备极高的抗干扰能力与低抖动，适合跨境办公、实时语音及对稳定性要求严苛的场景；但带宽成本高，需警惕虚假“专线”宣传。',
+    points: [
+      'IPLC（国际专线）与 IEPL（以太网专线）均属运营商点对点传输',
+      '普通 BGP 多线中转在日常性价比上往往足够满足多数影音与网页需求',
+    ],
+    caveats: ['仅凭面板节点名称中的“IEPL”字样无法证明真实走线，需结合晚高峰丢包实测'],
+    relatedLinks: [{ label: 'IPLC 与 IEPL 原理对比', href: '/learn/iplc-vs-iepl/' }],
+  },
+  {
+    intent: 'ai-tools',
+    title: 'ChatGPT / Claude 机场推荐：AI 稳定性与地区支持核对',
+    description: '解决使用 ChatGPT、Claude、Gemini、Cursor 时的地区限制、风控弹窗与 IP 纯净度问题。',
+    directAnswer: '访问 ChatGPT、Claude 与 Cursor 的核心不是最高带宽，而是出口 IP 的地区合规性与低风控率。建议优先选择美西、日本或新加坡干净节点，并尽量固定单一地区出口避免频繁跳 IP 触发封号风控。',
+    points: [
+      '香港节点通常不支持 ChatGPT 与 Claude 直接访问，需通过规则分流到美/日/新节点',
+      '使用 IPinfo 与 Scamalytics 自检当前节点 IP 风险分值',
+    ],
+    caveats: ['任何服务商均无法保证 100% 永久免验证码，目标平台风控策略会随时调整'],
+    relatedLinks: [
+      { label: 'AI 工具资源导航', href: '/resources/ai/' },
+      { label: '原生 IP 与住宅 IP 百科', href: '/learn/proxy-ip-types/' },
+    ],
+  },
+  {
+    intent: 'streaming',
+    title: '流媒体机场推荐：Netflix、Disney+ 可用性如何判断',
+    description: '说明流媒体解锁的底层 IP 机制，提醒“平台可用性非永久解锁保证”。',
+    directAnswer: 'Netflix、Disney+ 与 TikTok 对数据中心 IP 封锁严格，通常需要原生广播 IP 或经 DNS/中转解锁。购买前请查看服务商节点说明并做好“解锁状态随时间动态变化”的预期。',
+    points: [
+      '香港节点常用于港台版权剧集，美/日/新节点对应各自区域片库',
+      '4K 串流建议确保晚高峰稳定带宽在 25 Mbps 以上',
+    ],
+    caveats: ['流媒体平台会定期清理代理 IP 段，任何宣传“永久解锁”的说法均不可信'],
+    relatedLinks: [{ label: '原生 IP 与机房 IP 区别', href: '/learn/proxy-ip-types/' }],
+  },
+  {
+    intent: 'cross-border-office',
+    title: '跨境办公网络工具：稳定连接、隐私边界与成本控制',
+    description: '面向外贸、远程开发与跨境团队的网络工具选型建议，强调合规、加密与容灾备份。',
+    directAnswer: '跨境办公用户应将“零断连冗余”放在首位：建议配备 1 家专线主力 + 1 家按量备用，在客户端开启严格分流规则，并定期检查 WebRTC 与 DNS 是否存在泄露。',
+    points: [
+      '避免在公共共享账号或不可信客户端中登录企业后台与支付账户',
+      '定期使用 BrowserLeaks 检查浏览器泄露状态',
+    ],
+    caveats: ['涉密企业内网通讯应使用公司合规专线或零信任 VPN，而非公共机场节点'],
+    relatedLinks: [
+      { label: '网络检测工具导航', href: '/resources/tools/' },
+      { label: '订阅泄露应急处理', href: '/learn/subscription-leak-response/' },
+    ],
+  },
+];
+
+  return INTENTS.map((item) => ({
+    params: { intent: item.intent },
+    props: { item },
+  }));
+}
+
+interface Props {
+  item: IntentConfig;
+}
+
+const { item } = Astro.props;
+const siteUrl = getSiteUrl(Astro.site);
+const canonicalPath = `/recommend/${item.intent}/`;
+const matchedArticle = articles.find((a) => a.canonical === canonicalPath);
+const pageTitle = matchedArticle ? matchedArticle.title : item.title;
+const pageDesc = matchedArticle ? matchedArticle.description : item.description;
+
+const schemas: Record<string, unknown>[] = [
+  buildBreadcrumbSchema(siteUrl, [
+    { name: '首页', path: '/' },
+    { name: '按需选购', path: '/recommend/' },
+    { name: pageTitle, path: canonicalPath },
+  ]),
+  buildArticleSchema({
+    siteUrl,
+    title: pageTitle,
+    description: pageDesc,
+    path: canonicalPath,
+    dateModified: matchedArticle ? matchedArticle.updatedAt : '2026-12-08',
+    author: matchedArticle ? matchedArticle.author : 'Network Atlas 技术编辑部',
+  }),
+];
+const faqSchema = matchedArticle?.faqs ? buildFaqSchema(matchedArticle.faqs) : null;
+if (faqSchema) schemas.push(faqSchema);
+---
+
+<BaseLayout
+  title={`${pageTitle} · Network Atlas`}
+  description={pageDesc}
+  canonicalPath={canonicalPath}
+  schemas={schemas}
+  showReadingProgress={Boolean(matchedArticle)}
+>
+  {matchedArticle ? (
+    <ArticleView article={matchedArticle} breadcrumbParent={{ name: '按需选购', path: '/recommend/' }} />
+  ) : (
+    <article class="atlas-container py-10 space-y-8 max-w-4xl">
+    <nav aria-label="面包屑导航" class="text-xs text-[var(--text-muted)]">
+      <a href="/" class="hover:text-[var(--accent-cyan)]">首页</a> /
+      <a href="/recommend/" class="hover:text-[var(--accent-cyan)]">按需选购</a> /
+      <span class="text-[var(--text-primary)]">{item.intent}</span>
+    </nav>
+
+    <header class="space-y-4">
+      <h1 class="text-2xl sm:text-4xl font-bold text-[var(--text-primary)] leading-tight">{item.title}</h1>
+      <p class="text-sm sm:text-base text-[var(--text-secondary)]">{item.description}</p>
+
+      <div class="atlas-card p-5 border-[var(--border-strong)]">
+        <div class="font-mono-tech text-xs text-[var(--accent-cyan)] mb-1.5">直接答案</div>
+        <p class="text-sm leading-relaxed text-[var(--text-primary)]">{item.directAnswer}</p>
+      </div>
+    </header>
+
+    <section class="atlas-card p-6 space-y-3">
+      <h2 class="text-lg font-bold text-[var(--text-primary)]">核心核对要点</h2>
+      <ul class="space-y-2 text-sm text-[var(--text-secondary)]">
+        {item.points.map((pt) => (
+          <li>• {pt}</li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="atlas-card p-6 border-[var(--tone-warning-border)] bg-[var(--tone-warning-bg)] space-y-2">
+      <h2 class="text-base font-bold text-[var(--tone-warning-text)]">风险与局限提示</h2>
+      <ul class="space-y-1.5 text-xs text-[var(--text-secondary)]">
+        {item.caveats.map((c) => (
+          <li>• {c}</li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="flex flex-wrap gap-3">
+      {item.relatedLinks.map((lnk) => (
+        <a
+          href={lnk.href}
+          class="rounded-xl border border-[var(--border-strong)] bg-[var(--surface-nebula)] px-4 py-2.5 text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--surface-elevated)]"
+        >
+          {lnk.label} →
+        </a>
+      ))}
+    </section>
+    </article>
+  )}
+</BaseLayout>

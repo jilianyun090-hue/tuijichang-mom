@@ -1,0 +1,2352 @@
+[
+  {
+    "id": "prov-001",
+    "name": "极连云",
+    "slug": "jilianyun",
+    "logo": null,
+    "logoCandidateUrl": "https://i.ibb.co/5XvXTMxR/photo-2025-12-14-16-40-25.jpg",
+    "logoLicenseVerified": false,
+    "registrationUrl": "https://haozevpn02.jlyvipaff.com/#/?code=6aTAi9bW",
+    "officialUrl": null,
+    "relationship": "featured",
+    "displayOrder": 1,
+    "publishLink": false,
+    "status": "active_partner",
+    "reviewReasons": [],
+    "verifiedAt": null,
+    "summary": "极连云（JilianCloud）在公开第三方评测线索中多被归类为中高端 IPLC/IEPL 专线服务商，支持主流桌面与移动端客户端；具体套餐、节点实时可用性与出口 IP 归属仍待本站实测核验。",
+    "aliases": [
+      "极连云机场",
+      "极连云加速VPN",
+      "极连云加速器"
+    ],
+    "sources": [
+      {
+        "label": "业主提供初始名录（重点评测序号 #1）",
+        "type": "official",
+        "date": "2026-12-08"
+      },
+      {
+        "label": "公开第三方评测检索线索（待本站复核）",
+        "type": "third_party",
+        "date": "2026-12-08",
+        "note": "第三方资料提及 IPLC/IEPL 专线及约 ¥18/月起入门档，未在本站实测验证"
+      }
+    ],
+    "plans": null,
+    "currency": null,
+    "billingCycle": null,
+    "trafficGB": null,
+    "regions": null,
+    "lineTypes": null,
+    "protocols": null,
+    "clients": [
+      {
+        "name": "Clash Verge Rev",
+        "status": "unverified",
+        "note": "第三方线索提及支持通用订阅，待本站实测"
+      },
+      {
+        "name": "Shadowrocket",
+        "status": "unverified",
+        "note": "第三方线索提及支持，待本站实测"
+      },
+      {
+        "name": "v2rayN",
+        "status": "unverified",
+        "note": "待本站实测"
+      },
+      {
+        "name": "Stash",
+        "status": "unverified",
+        "note": "待本站实测"
+      }
+    ],
+    "refundPolicy": null,
+    "deviceLimit": null,
+    "testReports": null,
+    "limitations": [
+      "本站尚未完成多运营商晚高峰独立测速，暂不给出综合实测评分。",
+      "是否提供独立代理 IP 产品尚未证实，极连云实体页不暗示独立代理 IP 业务。",
+      "公开注册入口不作为“已验证官网”，使用前请先核对官方域名。"
+    ]
+  },
+  {
+    "id": "prov-002",
+    "name": "光年梯",
+    "slug": "guangnianti",
+    "logo": null,
+    "logoCandidateUrl": "https://i.ibb.co/Gv8rp8rk/photo-2026-04-15-13-24-38.jpg",
+    "logoLicenseVerified": false,
+    "registrationUrl": "https://gnt001.gntvipaff.cc/#/?code=j1ufpE44",
+    "officialUrl": null,
+    "relationship": "featured",
+    "displayOrder": 2,
+    "publishLink": false,
+    "status": "active_partner",
+    "reviewReasons": [],
+    "verifiedAt": null,
+    "summary": "光年梯在公开第三方线索中定位高性价比专线/中转服务，并提供自研客户端；需特别注意第三方报告提示其对部分 Clash 客户端或旧内核存在兼容性限制，必须人工核对后才能确认。",
+    "aliases": [
+      "光年梯机场",
+      "光年梯客户端"
+    ],
+    "sources": [
+      {
+        "label": "业主提供初始名录（重点评测序号 #2）",
+        "type": "official",
+        "date": "2026-12-08"
+      },
+      {
+        "label": "公开第三方兼容性线索（存在限制提示）",
+        "type": "third_party",
+        "date": "2026-12-08",
+        "note": "提示存在自研客户端及对部分 Clash 旧内核的解析限制，不能默认支持所有 Clash 客户端"
+      }
+    ],
+    "plans": null,
+    "currency": null,
+    "billingCycle": null,
+    "trafficGB": null,
+    "regions": null,
+    "lineTypes": null,
+    "protocols": null,
+    "clients": [
+      {
+        "name": "官方自研客户端",
+        "status": "unverified",
+        "note": "第三方线索提及其主推自研客户端，待核实"
+      },
+      {
+        "name": "Clash Verge Rev / Mihomo",
+        "status": "conditional",
+        "note": "第三方线索提示可能需新版 Mihomo 内核，存在限制风险，待重新核对"
+      },
+      {
+        "name": "Shadowrocket",
+        "status": "unverified",
+        "note": "待本站实测"
+      }
+    ],
+    "refundPolicy": null,
+    "deviceLimit": null,
+    "testReports": null,
+    "limitations": [
+      "存在第三方报告的 Clash 兼容性限制线索，未核实前不能默认标注支持 Clash。",
+      "自研客户端安全性、订阅格式与真实套餐细节待业主或官方进一步核实。",
+      "本站尚未完成独立测速，暂不给出综合实测评分。"
+    ]
+  },
+  {
+    "id": "prov-003",
+    "name": "大佬云",
+    "slug": "dalaoyun",
+    "logo": null,
+    "logoCandidateUrl": null,
+    "logoLicenseVerified": false,
+    "registrationUrl": "https://haozevpn01.dalaoyunaff.com/#/?code=xA9jCleY",
+    "officialUrl": null,
+    "relationship": "featured",
+    "displayOrder": 3,
+    "publishLink": false,
+    "status": "active_partner",
+    "reviewReasons": [],
+    "verifiedAt": null,
+    "summary": "大佬云在公开第三方资料中定位亲民月付及专线中继机场，存在多档周期套餐线索；具体在线设备限制、退款政策与晚高峰丢包率尚待本站实测确认。",
+    "aliases": [
+      "大佬云机场"
+    ],
+    "sources": [
+      {
+        "label": "业主提供初始名录（重点评测序号 #3）",
+        "type": "official",
+        "date": "2026-12-08"
+      },
+      {
+        "label": "公开第三方评测检索线索（待本站复核）",
+        "type": "third_party",
+        "date": "2026-12-08",
+        "note": "第三方资料提及其月付入门约 ¥19.99/月起，未在本站实测验证"
+      }
+    ],
+    "plans": null,
+    "currency": null,
+    "billingCycle": null,
+    "trafficGB": null,
+    "regions": null,
+    "lineTypes": null,
+    "protocols": null,
+    "clients": [
+      {
+        "name": "Clash Verge Rev",
+        "status": "unverified",
+        "note": "待本站实测"
+      },
+      {
+        "name": "Shadowrocket",
+        "status": "unverified",
+        "note": "待本站实测"
+      },
+      {
+        "name": "v2rayN",
+        "status": "unverified",
+        "note": "待本站实测"
+      }
+    ],
+    "refundPolicy": null,
+    "deviceLimit": null,
+    "testReports": null,
+    "limitations": [
+      "本站尚未完成多运营商晚高峰独立测速，暂不给出综合实测评分。",
+      "第三方价格线索仅供参考，实际套餐、限速与退款条款待核实。"
+    ]
+  },
+  {
+    "id": "prov-004",
+    "name": "跨界云",
+    "slug": "kuajieyun",
+    "logo": null,
+    "logoCandidateUrl": null,
+    "logoLicenseVerified": false,
+    "registrationUrl": "https://haozevpn.kuajieaff.com/#/?code=dp4EdOAa",
+    "officialUrl": null,
+    "relationship": "directory",
+    "displayOrder": 4,
+    "publishLink": false,
+    "status": "pending_verification",
+    "reviewReasons": [],
+    "verifiedAt": null,
+    "summary": "跨界云 已收录于 Network Atlas 品牌档案索引，当前处于资料核验队列中；套餐价格、协议支持与晚高峰表现待实测确认。",
+    "aliases": [],
+    "sources": [
+      {
+        "label": "业主提供初始名录",
+        "type": "official",
+        "date": "2026-12-08"
+      }
+    ],
+    "plans": null,
+    "currency": null,
+    "billingCycle": null,
+    "trafficGB": null,
+    "regions": null,
+    "lineTypes": null,
+    "protocols": null,
+    "clients": null,
+    "refundPolicy": null,
+    "deviceLimit": null,
+    "testReports": null,
+    "limitations": [
+      "当前处于待核验状态，未知参数保持 null，不作猜测填充。",
+      "注册入口默认暂不直接开放，待核验确认后更新。"
+    ]
+  },
+  {
+    "id": "prov-005",
+    "name": "大哥云",
+    "slug": "dageyun",
+    "logo": null,
+    "logoCandidateUrl": null,
+    "logoLicenseVerified": false,
+    "registrationUrl": "https://aff02.dgy02.com/#/register?code=T0q7hXMH",
+    "officialUrl": null,
+    "relationship": "directory",
+    "displayOrder": 5,
+    "publishLink": false,
+    "status": "pending_verification",
+    "reviewReasons": [],
+    "verifiedAt": null,
+    "summary": "大哥云 已收录于 Network Atlas 品牌档案索引，当前处于资料核验队列中；套餐价格、协议支持与晚高峰表现待实测确认。",
+    "aliases": [],
+    "sources": [
+      {
+        "label": "业主提供初始名录",
+        "type": "official",
+        "date": "2026-12-08"
+      }
+    ],
+    "plans": null,
+    "currency": null,
+    "billingCycle": null,
+    "trafficGB": null,
+    "regions": null,
+    "lineTypes": null,
+    "protocols": null,
+    "clients": null,
+    "refundPolicy": null,
+    "deviceLimit": null,
+    "testReports": null,
+    "limitations": [
+      "当前处于待核验状态，未知参数保持 null，不作猜测填充。",
+      "注册入口默认暂不直接开放，待核验确认后更新。"
+    ]
+  },
+  {
+    "id": "prov-006",
+    "name": "Edge-X",
+    "slug": "edge-x",
+    "logo": null,
+    "logoCandidateUrl": "https://i.ibb.co/F4VvFN55/edge.jpg",
+    "logoLicenseVerified": false,
+    "registrationUrl": "https://edge-invite.net/#/register?code=73ienU2h",
+    "officialUrl": null,
+    "relationship": "directory",
+    "displayOrder": 6,
+    "publishLink": false,
+    "status": "pending_verification",
+    "reviewReasons": [],
+    "verifiedAt": null,
+    "summary": "Edge-X 已收录于 Network Atlas 品牌档案索引，当前处于资料核验队列中；套餐价格、协议支持与晚高峰表现待实测确认。",
+    "aliases": [],
+    "sources": [
+      {
+        "label": "业主提供初始名录",
+        "type": "official",
+        "date": "2026-12-08"
+      }
+    ],
+    "plans": null,
+    "currency": null,
+    "billingCycle": null,
+    "trafficGB": null,
+    "regions": null,
+    "lineTypes": null,
+    "protocols": null,
+    "clients": null,
+    "refundPolicy": null,
+    "deviceLimit": null,
+    "testReports": null,
+    "limitations": [
+      "当前处于待核验状态，未知参数保持 null，不作猜测填充。",
+      "注册入口默认暂不直接开放，待核验确认后更新。"
+    ]
+  },
+  {
+    "id": "prov-007",
+    "name": "榴莲云",
+    "slug": "liulianyun",
+    "logo": null,
+    "logoCandidateUrl": null,
+    "logoLicenseVerified": false,
+    "registrationUrl": "https://haibing01.liulianyunaff.com/#/?code=0lnqSPF9",
+    "officialUrl": null,
+    "relationship": "directory",
+    "displayOrder": 7,
+    "publishLink": false,
+    "status": "pending_verification",
+    "reviewReasons": [],
+    "verifiedAt": null,
+    "summary": "榴莲云 已收录于 Network Atlas 品牌档案索引，当前处于资料核验队列中；套餐价格、协议支持与晚高峰表现待实测确认。",
+    "aliases": [],
+    "sources": [
+      {
+        "label": "业主提供初始名录",
+        "type": "official",
+        "date": "2026-12-08"
+      }
+    ],
+    "plans": null,
+    "currency": null,
+    "billingCycle": null,
+    "trafficGB": null,
+    "regions": null,
+    "lineTypes": null,
+    "protocols": null,
+    "clients": null,
+    "refundPolicy": null,
+    "deviceLimit": null,
+    "testReports": null,
+    "limitations": [
+      "当前处于待核验状态，未知参数保持 null，不作猜测填充。",
+      "注册入口默认暂不直接开放，待核验确认后更新。"
+    ]
+  },
+  {
+    "id": "prov-008",
+    "name": "山水云",
+    "slug": "shanshuiyun",
+    "logo": null,
+    "logoCandidateUrl": "https://i.ibb.co/LD8J8vN2/image.jpg",
+    "logoLicenseVerified": false,
+    "registrationUrl": "https://47.86.34.254:5210/#/register?code=jkziWeb8",
+    "officialUrl": null,
+    "relationship": "directory",
+    "displayOrder": 8,
+    "publishLink": false,
+    "status": "review_required",
+    "reviewReasons": [
+      "bare_ip",
+      "non_standard_port"
+    ],
+    "verifiedAt": null,
+    "summary": "山水云 已收录于 Network Atlas 品牌档案索引，当前处于资料核验队列中；套餐价格、协议支持与晚高峰表现待实测确认。",
+    "aliases": [],
+    "sources": [
+      {
+        "label": "业主提供初始名录",
+        "type": "official",
+        "date": "2026-12-08"
+      }
+    ],
+    "plans": null,
+    "currency": null,
+    "billingCycle": null,
+    "trafficGB": null,
+    "regions": null,
+    "lineTypes": null,
+    "protocols": null,
+    "clients": null,
+    "refundPolicy": null,
+    "deviceLimit": null,
+    "testReports": null,
+    "limitations": [
+      "当前处于待核验状态，未知参数保持 null，不作猜测填充。",
+      "注册入口默认暂不直接开放，待核验确认后更新。"
+    ]
+  },
+  {
+    "id": "prov-009",
+    "name": "闪电鼠",
+    "slug": "shandianshu",
+    "logo": null,
+    "logoCandidateUrl": null,
+    "logoLicenseVerified": false,
+    "registrationUrl": "https://haozevpn.shandianshuaff.com/#/?code=htqQLwdu",
+    "officialUrl": null,
+    "relationship": "directory",
+    "displayOrder": 9,
+    "publishLink": false,
+    "status": "pending_verification",
+    "reviewReasons": [],
+    "verifiedAt": null,
+    "summary": "闪电鼠 已收录于 Network Atlas 品牌档案索引，当前处于资料核验队列中；套餐价格、协议支持与晚高峰表现待实测确认。",
+    "aliases": [],
+    "sources": [
+      {
+        "label": "业主提供初始名录",
+        "type": "official",
+        "date": "2026-12-08"
+      }
+    ],
+    "plans": null,
+    "currency": null,
+    "billingCycle": null,
+    "trafficGB": null,
+    "regions": null,
+    "lineTypes": null,
+    "protocols": null,
+    "clients": null,
+    "refundPolicy": null,
+    "deviceLimit": null,
+    "testReports": null,
+    "limitations": [
+      "当前处于待核验状态，未知参数保持 null，不作猜测填充。",
+      "注册入口默认暂不直接开放，待核验确认后更新。"
+    ]
+  },
+  {
+    "id": "prov-010",
+    "name": "奈云",
+    "slug": "naiyun",
+    "logo": null,
+    "logoCandidateUrl": "https://i.ibb.co/RTB2cqwW/image.png",
+    "logoLicenseVerified": false,
+    "registrationUrl": "https://www.anyaff.cc?path=register&code=A612DB2z",
+    "officialUrl": null,
+    "relationship": "directory",
+    "displayOrder": 10,
+    "publishLink": false,
+    "status": "suspended_reported",
+    "reviewReasons": [
+      "reported_shutdown"
+    ],
+    "verifiedAt": null,
+    "summary": "奈云在第三方公开报告中存在 2026 年中旬停运/跑路记录；本站将其移入风险核查队列，暂不公开推荐，提醒用户辨别同名品牌并避免向未知链接充值。",
+    "aliases": [],
+    "sources": [
+      {
+        "label": "业主提供初始名录",
+        "type": "official",
+        "date": "2026-12-08"
+      },
+      {
+        "label": "第三方停运/跑路风险报告",
+        "type": "third_party",
+        "date": "2026-12-08",
+        "note": "多方第三方记录报告 NyCloud/奈云 于 2026 年中旬出现失联与停运"
+      }
+    ],
+    "plans": null,
+    "currency": null,
+    "billingCycle": null,
+    "trafficGB": null,
+    "regions": null,
+    "lineTypes": null,
+    "protocols": null,
+    "clients": null,
+    "refundPolicy": null,
+    "deviceLimit": null,
+    "testReports": null,
+    "limitations": [
+      "存在第三方停运报告，当前已暂停公开推荐并进入人工核查。",
+      "网络上可能存在同名或关联马甲站点，请勿在未核实前充值。"
+    ]
+  },
+  {
+    "id": "prov-011",
+    "name": "秒秒云",
+    "slug": "miaomiaoyun",
+    "logo": null,
+    "logoCandidateUrl": null,
+    "logoLicenseVerified": false,
+    "registrationUrl": "https://141.11.77.26/#/register?code=g3bq7bpK",
+    "officialUrl": null,
+    "relationship": "directory",
+    "displayOrder": 11,
+    "publishLink": false,
+    "status": "review_required",
+    "reviewReasons": [
+      "bare_ip"
+    ],
+    "verifiedAt": null,
+    "summary": "秒秒云 已收录于 Network Atlas 品牌档案索引，当前处于资料核验队列中；套餐价格、协议支持与晚高峰表现待实测确认。",
+    "aliases": [],
+    "sources": [
+      {
+        "label": "业主提供初始名录",
+        "type": "official",
+        "date": "2026-12-08"
+      }
+    ],
+    "plans": null,
+    "currency": null,
+    "billingCycle": null,
+    "trafficGB": null,
+    "regions": null,
+    "lineTypes": null,
+    "protocols": null,
+    "clients": null,
+    "refundPolicy": null,
+    "deviceLimit": null,
+    "testReports": null,
+    "limitations": [
+      "当前处于待核验状态，未知参数保持 null，不作猜测填充。",
+      "注册入口默认暂不直接开放，待核验确认后更新。"
+    ]
+  },
+  {
+    "id": "prov-012",
+    "name": "firefly",
+    "slug": "firefly",
+    "logo": null,
+    "logoCandidateUrl": null,
+    "logoLicenseVerified": false,
+    "registrationUrl": "http://haozevpn.fireflyaff.com/#/?code=t1Xo1DdU",
+    "officialUrl": null,
+    "relationship": "directory",
+    "displayOrder": 12,
+    "publishLink": false,
+    "status": "review_required",
+    "reviewReasons": [
+      "http_protocol",
+      "duplicate_domain"
+    ],
+    "verifiedAt": null,
+    "summary": "firefly 已收录于 Network Atlas 品牌档案索引，当前处于资料核验队列中；套餐价格、协议支持与晚高峰表现待实测确认。",
+    "aliases": [],
+    "sources": [
+      {
+        "label": "业主提供初始名录",
+        "type": "official",
+        "date": "2026-12-08"
+      }
+    ],
+    "plans": null,
+    "currency": null,
+    "billingCycle": null,
+    "trafficGB": null,
+    "regions": null,
+    "lineTypes": null,
+    "protocols": null,
+    "clients": null,
+    "refundPolicy": null,
+    "deviceLimit": null,
+    "testReports": null,
+    "limitations": [
+      "当前处于待核验状态，未知参数保持 null，不作猜测填充。",
+      "注册入口默认暂不直接开放，待核验确认后更新。"
+    ]
+  },
+  {
+    "id": "prov-013",
+    "name": "浪网",
+    "slug": "langwang",
+    "logo": null,
+    "logoCandidateUrl": null,
+    "logoLicenseVerified": false,
+    "registrationUrl": "http://haozevpn.wavenetaff.com/#/?code=DsIhwoFs",
+    "officialUrl": null,
+    "relationship": "directory",
+    "displayOrder": 13,
+    "publishLink": false,
+    "status": "review_required",
+    "reviewReasons": [
+      "http_protocol"
+    ],
+    "verifiedAt": null,
+    "summary": "浪网 已收录于 Network Atlas 品牌档案索引，当前处于资料核验队列中；套餐价格、协议支持与晚高峰表现待实测确认。",
+    "aliases": [],
+    "sources": [
+      {
+        "label": "业主提供初始名录",
+        "type": "official",
+        "date": "2026-12-08"
+      }
+    ],
+    "plans": null,
+    "currency": null,
+    "billingCycle": null,
+    "trafficGB": null,
+    "regions": null,
+    "lineTypes": null,
+    "protocols": null,
+    "clients": null,
+    "refundPolicy": null,
+    "deviceLimit": null,
+    "testReports": null,
+    "limitations": [
+      "当前处于待核验状态，未知参数保持 null，不作猜测填充。",
+      "注册入口默认暂不直接开放，待核验确认后更新。"
+    ]
+  },
+  {
+    "id": "prov-014",
+    "name": "星岛梦",
+    "slug": "xingdaomeng",
+    "logo": null,
+    "logoCandidateUrl": null,
+    "logoLicenseVerified": false,
+    "registrationUrl": "https://wuyou202001.xdmvipaff.cc/#/?code=olWCiAhj",
+    "officialUrl": null,
+    "relationship": "directory",
+    "displayOrder": 14,
+    "publishLink": false,
+    "status": "pending_verification",
+    "reviewReasons": [],
+    "verifiedAt": null,
+    "summary": "星岛梦 已收录于 Network Atlas 品牌档案索引，当前处于资料核验队列中；套餐价格、协议支持与晚高峰表现待实测确认。",
+    "aliases": [],
+    "sources": [
+      {
+        "label": "业主提供初始名录",
+        "type": "official",
+        "date": "2026-12-08"
+      }
+    ],
+    "plans": null,
+    "currency": null,
+    "billingCycle": null,
+    "trafficGB": null,
+    "regions": null,
+    "lineTypes": null,
+    "protocols": null,
+    "clients": null,
+    "refundPolicy": null,
+    "deviceLimit": null,
+    "testReports": null,
+    "limitations": [
+      "当前处于待核验状态，未知参数保持 null，不作猜测填充。",
+      "注册入口默认暂不直接开放，待核验确认后更新。"
+    ]
+  },
+  {
+    "id": "prov-015",
+    "name": "云界线",
+    "slug": "yunjiexian",
+    "logo": null,
+    "logoCandidateUrl": null,
+    "logoLicenseVerified": false,
+    "registrationUrl": "https://yiyige163.yunjiexianaff.com/#/?code=cTclFZc7",
+    "officialUrl": null,
+    "relationship": "directory",
+    "displayOrder": 15,
+    "publishLink": false,
+    "status": "pending_verification",
+    "reviewReasons": [],
+    "verifiedAt": null,
+    "summary": "云界线 已收录于 Network Atlas 品牌档案索引，当前处于资料核验队列中；套餐价格、协议支持与晚高峰表现待实测确认。",
+    "aliases": [],
+    "sources": [
+      {
+        "label": "业主提供初始名录",
+        "type": "official",
+        "date": "2026-12-08"
+      }
+    ],
+    "plans": null,
+    "currency": null,
+    "billingCycle": null,
+    "trafficGB": null,
+    "regions": null,
+    "lineTypes": null,
+    "protocols": null,
+    "clients": null,
+    "refundPolicy": null,
+    "deviceLimit": null,
+    "testReports": null,
+    "limitations": [
+      "当前处于待核验状态，未知参数保持 null，不作猜测填充。",
+      "注册入口默认暂不直接开放，待核验确认后更新。"
+    ]
+  },
+  {
+    "id": "prov-016",
+    "name": "灯塔机场",
+    "slug": "dengta",
+    "logo": null,
+    "logoCandidateUrl": null,
+    "logoLicenseVerified": false,
+    "registrationUrl": "https://www.dengta12.com/reg?ref=Fz0wIDwv&utm_source=invite&utm_medium=referral&utm_campaign=web",
+    "officialUrl": null,
+    "relationship": "directory",
+    "displayOrder": 16,
+    "publishLink": false,
+    "status": "pending_verification",
+    "reviewReasons": [],
+    "verifiedAt": null,
+    "summary": "灯塔机场 已收录于 Network Atlas 品牌档案索引，当前处于资料核验队列中；套餐价格、协议支持与晚高峰表现待实测确认。",
+    "aliases": [],
+    "sources": [
+      {
+        "label": "业主提供初始名录",
+        "type": "official",
+        "date": "2026-12-08"
+      }
+    ],
+    "plans": null,
+    "currency": null,
+    "billingCycle": null,
+    "trafficGB": null,
+    "regions": null,
+    "lineTypes": null,
+    "protocols": null,
+    "clients": null,
+    "refundPolicy": null,
+    "deviceLimit": null,
+    "testReports": null,
+    "limitations": [
+      "当前处于待核验状态，未知参数保持 null，不作猜测填充。",
+      "注册入口默认暂不直接开放，待核验确认后更新。"
+    ]
+  },
+  {
+    "id": "prov-017",
+    "name": "Lumina",
+    "slug": "lumina",
+    "logo": null,
+    "logoCandidateUrl": null,
+    "logoLicenseVerified": false,
+    "registrationUrl": "https://lumina.yakit.de5.net/#/register?code=dCgHyjFi",
+    "officialUrl": null,
+    "relationship": "directory",
+    "displayOrder": 17,
+    "publishLink": false,
+    "status": "pending_verification",
+    "reviewReasons": [],
+    "verifiedAt": null,
+    "summary": "Lumina 已收录于 Network Atlas 品牌档案索引，当前处于资料核验队列中；套餐价格、协议支持与晚高峰表现待实测确认。",
+    "aliases": [],
+    "sources": [
+      {
+        "label": "业主提供初始名录",
+        "type": "official",
+        "date": "2026-12-08"
+      }
+    ],
+    "plans": null,
+    "currency": null,
+    "billingCycle": null,
+    "trafficGB": null,
+    "regions": null,
+    "lineTypes": null,
+    "protocols": null,
+    "clients": null,
+    "refundPolicy": null,
+    "deviceLimit": null,
+    "testReports": null,
+    "limitations": [
+      "当前处于待核验状态，未知参数保持 null，不作猜测填充。",
+      "注册入口默认暂不直接开放，待核验确认后更新。"
+    ]
+  },
+  {
+    "id": "prov-018",
+    "name": "哆啦A梦",
+    "slug": "doraemon",
+    "logo": null,
+    "logoCandidateUrl": null,
+    "logoLicenseVerified": false,
+    "registrationUrl": "https://store.yyds2-doraemon.site/login/register?invite_code=5VxQMw0k",
+    "officialUrl": null,
+    "relationship": "directory",
+    "displayOrder": 18,
+    "publishLink": false,
+    "status": "pending_verification",
+    "reviewReasons": [],
+    "verifiedAt": null,
+    "summary": "哆啦A梦 已收录于 Network Atlas 品牌档案索引，当前处于资料核验队列中；套餐价格、协议支持与晚高峰表现待实测确认。",
+    "aliases": [],
+    "sources": [
+      {
+        "label": "业主提供初始名录",
+        "type": "official",
+        "date": "2026-12-08"
+      }
+    ],
+    "plans": null,
+    "currency": null,
+    "billingCycle": null,
+    "trafficGB": null,
+    "regions": null,
+    "lineTypes": null,
+    "protocols": null,
+    "clients": null,
+    "refundPolicy": null,
+    "deviceLimit": null,
+    "testReports": null,
+    "limitations": [
+      "当前处于待核验状态，未知参数保持 null，不作猜测填充。",
+      "注册入口默认暂不直接开放，待核验确认后更新。"
+    ]
+  },
+  {
+    "id": "prov-019",
+    "name": "瞬云",
+    "slug": "shunyun",
+    "logo": null,
+    "logoCandidateUrl": "https://i.ibb.co/DHLgNf1d/Gemini-Generated-Image-7oufv07oufv07ouf-1.png",
+    "logoLicenseVerified": false,
+    "registrationUrl": "https://ddd.jichang.best/#/register?code=o4I4kToe",
+    "officialUrl": null,
+    "relationship": "directory",
+    "displayOrder": 19,
+    "publishLink": false,
+    "status": "pending_verification",
+    "reviewReasons": [],
+    "verifiedAt": null,
+    "summary": "瞬云 已收录于 Network Atlas 品牌档案索引，当前处于资料核验队列中；套餐价格、协议支持与晚高峰表现待实测确认。",
+    "aliases": [],
+    "sources": [
+      {
+        "label": "业主提供初始名录",
+        "type": "official",
+        "date": "2026-12-08"
+      }
+    ],
+    "plans": null,
+    "currency": null,
+    "billingCycle": null,
+    "trafficGB": null,
+    "regions": null,
+    "lineTypes": null,
+    "protocols": null,
+    "clients": null,
+    "refundPolicy": null,
+    "deviceLimit": null,
+    "testReports": null,
+    "limitations": [
+      "当前处于待核验状态，未知参数保持 null，不作猜测填充。",
+      "注册入口默认暂不直接开放，待核验确认后更新。"
+    ]
+  },
+  {
+    "id": "prov-020",
+    "name": "速界",
+    "slug": "sujie",
+    "logo": null,
+    "logoCandidateUrl": null,
+    "logoLicenseVerified": false,
+    "registrationUrl": "https://everett7623.speedworldaff.com/#/register?code=r7IOqoY7",
+    "officialUrl": null,
+    "relationship": "directory",
+    "displayOrder": 20,
+    "publishLink": false,
+    "status": "pending_verification",
+    "reviewReasons": [],
+    "verifiedAt": null,
+    "summary": "速界 已收录于 Network Atlas 品牌档案索引，当前处于资料核验队列中；套餐价格、协议支持与晚高峰表现待实测确认。",
+    "aliases": [],
+    "sources": [
+      {
+        "label": "业主提供初始名录",
+        "type": "official",
+        "date": "2026-12-08"
+      }
+    ],
+    "plans": null,
+    "currency": null,
+    "billingCycle": null,
+    "trafficGB": null,
+    "regions": null,
+    "lineTypes": null,
+    "protocols": null,
+    "clients": null,
+    "refundPolicy": null,
+    "deviceLimit": null,
+    "testReports": null,
+    "limitations": [
+      "当前处于待核验状态，未知参数保持 null，不作猜测填充。",
+      "注册入口默认暂不直接开放，待核验确认后更新。"
+    ]
+  },
+  {
+    "id": "prov-021",
+    "name": "鲲鹏加速",
+    "slug": "kunpeng",
+    "logo": null,
+    "logoCandidateUrl": null,
+    "logoLicenseVerified": false,
+    "registrationUrl": "https://kunpengjiasu.com/#/register?code=QAo8sMhc",
+    "officialUrl": null,
+    "relationship": "directory",
+    "displayOrder": 21,
+    "publishLink": false,
+    "status": "pending_verification",
+    "reviewReasons": [],
+    "verifiedAt": null,
+    "summary": "鲲鹏加速 已收录于 Network Atlas 品牌档案索引，当前处于资料核验队列中；套餐价格、协议支持与晚高峰表现待实测确认。",
+    "aliases": [],
+    "sources": [
+      {
+        "label": "业主提供初始名录",
+        "type": "official",
+        "date": "2026-12-08"
+      }
+    ],
+    "plans": null,
+    "currency": null,
+    "billingCycle": null,
+    "trafficGB": null,
+    "regions": null,
+    "lineTypes": null,
+    "protocols": null,
+    "clients": null,
+    "refundPolicy": null,
+    "deviceLimit": null,
+    "testReports": null,
+    "limitations": [
+      "当前处于待核验状态，未知参数保持 null，不作猜测填充。",
+      "注册入口默认暂不直接开放，待核验确认后更新。"
+    ]
+  },
+  {
+    "id": "prov-022",
+    "name": "影子vpn",
+    "slug": "yingzi-vpn",
+    "logo": null,
+    "logoCandidateUrl": null,
+    "logoLicenseVerified": false,
+    "registrationUrl": "https://www.yingzi03.com/register?code=X7XPN1cS",
+    "officialUrl": null,
+    "relationship": "directory",
+    "displayOrder": 22,
+    "publishLink": false,
+    "status": "pending_verification",
+    "reviewReasons": [],
+    "verifiedAt": null,
+    "summary": "影子vpn 已收录于 Network Atlas 品牌档案索引，当前处于资料核验队列中；套餐价格、协议支持与晚高峰表现待实测确认。",
+    "aliases": [],
+    "sources": [
+      {
+        "label": "业主提供初始名录",
+        "type": "official",
+        "date": "2026-12-08"
+      }
+    ],
+    "plans": null,
+    "currency": null,
+    "billingCycle": null,
+    "trafficGB": null,
+    "regions": null,
+    "lineTypes": null,
+    "protocols": null,
+    "clients": null,
+    "refundPolicy": null,
+    "deviceLimit": null,
+    "testReports": null,
+    "limitations": [
+      "当前处于待核验状态，未知参数保持 null，不作猜测填充。",
+      "注册入口默认暂不直接开放，待核验确认后更新。"
+    ]
+  },
+  {
+    "id": "prov-023",
+    "name": "二猫云",
+    "slug": "ermaoyun",
+    "logo": null,
+    "logoCandidateUrl": null,
+    "logoLicenseVerified": false,
+    "registrationUrl": "https://august.ermaoaff.com/#/register?code=EDo6hBTI",
+    "officialUrl": null,
+    "relationship": "directory",
+    "displayOrder": 23,
+    "publishLink": false,
+    "status": "pending_verification",
+    "reviewReasons": [],
+    "verifiedAt": null,
+    "summary": "二猫云 已收录于 Network Atlas 品牌档案索引，当前处于资料核验队列中；套餐价格、协议支持与晚高峰表现待实测确认。",
+    "aliases": [],
+    "sources": [
+      {
+        "label": "业主提供初始名录",
+        "type": "official",
+        "date": "2026-12-08"
+      }
+    ],
+    "plans": null,
+    "currency": null,
+    "billingCycle": null,
+    "trafficGB": null,
+    "regions": null,
+    "lineTypes": null,
+    "protocols": null,
+    "clients": null,
+    "refundPolicy": null,
+    "deviceLimit": null,
+    "testReports": null,
+    "limitations": [
+      "当前处于待核验状态，未知参数保持 null，不作猜测填充。",
+      "注册入口默认暂不直接开放，待核验确认后更新。"
+    ]
+  },
+  {
+    "id": "prov-024",
+    "name": "极速cloud",
+    "slug": "jisu-cloud",
+    "logo": null,
+    "logoCandidateUrl": null,
+    "logoLicenseVerified": false,
+    "registrationUrl": "https://august.jsjc456789.com",
+    "officialUrl": null,
+    "relationship": "directory",
+    "displayOrder": 24,
+    "publishLink": false,
+    "status": "pending_verification",
+    "reviewReasons": [],
+    "verifiedAt": null,
+    "summary": "极速cloud 已收录于 Network Atlas 品牌档案索引，当前处于资料核验队列中；套餐价格、协议支持与晚高峰表现待实测确认。",
+    "aliases": [],
+    "sources": [
+      {
+        "label": "业主提供初始名录",
+        "type": "official",
+        "date": "2026-12-08"
+      }
+    ],
+    "plans": null,
+    "currency": null,
+    "billingCycle": null,
+    "trafficGB": null,
+    "regions": null,
+    "lineTypes": null,
+    "protocols": null,
+    "clients": null,
+    "refundPolicy": null,
+    "deviceLimit": null,
+    "testReports": null,
+    "limitations": [
+      "当前处于待核验状态，未知参数保持 null，不作猜测填充。",
+      "注册入口默认暂不直接开放，待核验确认后更新。"
+    ]
+  },
+  {
+    "id": "prov-025",
+    "name": "极速云",
+    "slug": "jisuyun",
+    "logo": null,
+    "logoCandidateUrl": "https://i.ibb.co/qF3fTyK4/jisu-LOGO.png",
+    "logoLicenseVerified": false,
+    "registrationUrl": "https://tg.sintotgch.com/#/register?code=RENHYxqv",
+    "officialUrl": null,
+    "relationship": "directory",
+    "displayOrder": 25,
+    "publishLink": false,
+    "status": "pending_verification",
+    "reviewReasons": [],
+    "verifiedAt": null,
+    "summary": "极速云 已收录于 Network Atlas 品牌档案索引，当前处于资料核验队列中；套餐价格、协议支持与晚高峰表现待实测确认。",
+    "aliases": [],
+    "sources": [
+      {
+        "label": "业主提供初始名录",
+        "type": "official",
+        "date": "2026-12-08"
+      }
+    ],
+    "plans": null,
+    "currency": null,
+    "billingCycle": null,
+    "trafficGB": null,
+    "regions": null,
+    "lineTypes": null,
+    "protocols": null,
+    "clients": null,
+    "refundPolicy": null,
+    "deviceLimit": null,
+    "testReports": null,
+    "limitations": [
+      "当前处于待核验状态，未知参数保持 null，不作猜测填充。",
+      "注册入口默认暂不直接开放，待核验确认后更新。"
+    ]
+  },
+  {
+    "id": "prov-026",
+    "name": "U1S1",
+    "slug": "u1s1",
+    "logo": null,
+    "logoCandidateUrl": null,
+    "logoLicenseVerified": false,
+    "registrationUrl": "https://haoze.vipaff.cc/#/?code=TV9ROgLG",
+    "officialUrl": null,
+    "relationship": "directory",
+    "displayOrder": 26,
+    "publishLink": false,
+    "status": "pending_verification",
+    "reviewReasons": [],
+    "verifiedAt": null,
+    "summary": "U1S1 已收录于 Network Atlas 品牌档案索引，当前处于资料核验队列中；套餐价格、协议支持与晚高峰表现待实测确认。",
+    "aliases": [],
+    "sources": [
+      {
+        "label": "业主提供初始名录",
+        "type": "official",
+        "date": "2026-12-08"
+      }
+    ],
+    "plans": null,
+    "currency": null,
+    "billingCycle": null,
+    "trafficGB": null,
+    "regions": null,
+    "lineTypes": null,
+    "protocols": null,
+    "clients": null,
+    "refundPolicy": null,
+    "deviceLimit": null,
+    "testReports": null,
+    "limitations": [
+      "当前处于待核验状态，未知参数保持 null，不作猜测填充。",
+      "注册入口默认暂不直接开放，待核验确认后更新。"
+    ]
+  },
+  {
+    "id": "prov-027",
+    "name": "边界云加速器",
+    "slug": "bianjieyun",
+    "logo": null,
+    "logoCandidateUrl": "https://i.ibb.co/RpffcYng/image.jpg",
+    "logoLicenseVerified": false,
+    "registrationUrl": "https://www.bianjiecloud.com/r/6UQDZT",
+    "officialUrl": null,
+    "relationship": "directory",
+    "displayOrder": 27,
+    "publishLink": false,
+    "status": "pending_verification",
+    "reviewReasons": [],
+    "verifiedAt": null,
+    "summary": "边界云加速器 已收录于 Network Atlas 品牌档案索引，当前处于资料核验队列中；套餐价格、协议支持与晚高峰表现待实测确认。",
+    "aliases": [],
+    "sources": [
+      {
+        "label": "业主提供初始名录",
+        "type": "official",
+        "date": "2026-12-08"
+      }
+    ],
+    "plans": null,
+    "currency": null,
+    "billingCycle": null,
+    "trafficGB": null,
+    "regions": null,
+    "lineTypes": null,
+    "protocols": null,
+    "clients": null,
+    "refundPolicy": null,
+    "deviceLimit": null,
+    "testReports": null,
+    "limitations": [
+      "当前处于待核验状态，未知参数保持 null，不作猜测填充。",
+      "注册入口默认暂不直接开放，待核验确认后更新。"
+    ]
+  },
+  {
+    "id": "prov-028",
+    "name": "NICE加速",
+    "slug": "nice-jiasu",
+    "logo": null,
+    "logoCandidateUrl": null,
+    "logoLicenseVerified": false,
+    "registrationUrl": "https://yao.nicecc.cc/#/register?code=7nNS5xdG",
+    "officialUrl": null,
+    "relationship": "directory",
+    "displayOrder": 28,
+    "publishLink": false,
+    "status": "pending_verification",
+    "reviewReasons": [],
+    "verifiedAt": null,
+    "summary": "NICE加速 已收录于 Network Atlas 品牌档案索引，当前处于资料核验队列中；套餐价格、协议支持与晚高峰表现待实测确认。",
+    "aliases": [],
+    "sources": [
+      {
+        "label": "业主提供初始名录",
+        "type": "official",
+        "date": "2026-12-08"
+      }
+    ],
+    "plans": null,
+    "currency": null,
+    "billingCycle": null,
+    "trafficGB": null,
+    "regions": null,
+    "lineTypes": null,
+    "protocols": null,
+    "clients": null,
+    "refundPolicy": null,
+    "deviceLimit": null,
+    "testReports": null,
+    "limitations": [
+      "当前处于待核验状态，未知参数保持 null，不作猜测填充。",
+      "注册入口默认暂不直接开放，待核验确认后更新。"
+    ]
+  },
+  {
+    "id": "prov-029",
+    "name": "鲤云",
+    "slug": "liyun",
+    "logo": null,
+    "logoCandidateUrl": null,
+    "logoLicenseVerified": false,
+    "registrationUrl": "https://ly888.liydl.com:8888/#/register?code=NQtRyXxd",
+    "officialUrl": null,
+    "relationship": "directory",
+    "displayOrder": 29,
+    "publishLink": false,
+    "status": "review_required",
+    "reviewReasons": [
+      "non_standard_port"
+    ],
+    "verifiedAt": null,
+    "summary": "鲤云 已收录于 Network Atlas 品牌档案索引，当前处于资料核验队列中；套餐价格、协议支持与晚高峰表现待实测确认。",
+    "aliases": [],
+    "sources": [
+      {
+        "label": "业主提供初始名录",
+        "type": "official",
+        "date": "2026-12-08"
+      }
+    ],
+    "plans": null,
+    "currency": null,
+    "billingCycle": null,
+    "trafficGB": null,
+    "regions": null,
+    "lineTypes": null,
+    "protocols": null,
+    "clients": null,
+    "refundPolicy": null,
+    "deviceLimit": null,
+    "testReports": null,
+    "limitations": [
+      "当前处于待核验状态，未知参数保持 null，不作猜测填充。",
+      "注册入口默认暂不直接开放，待核验确认后更新。"
+    ]
+  },
+  {
+    "id": "prov-030",
+    "name": "全球云",
+    "slug": "quanqiuyun",
+    "logo": null,
+    "logoCandidateUrl": "https://i.ibb.co/4Zzh2Qk6/image.png",
+    "logoLicenseVerified": false,
+    "registrationUrl": "https://haozevpn.gcvipaff.cc/#/?code=WRQJc2v4",
+    "officialUrl": null,
+    "relationship": "directory",
+    "displayOrder": 30,
+    "publishLink": false,
+    "status": "pending_verification",
+    "reviewReasons": [],
+    "verifiedAt": null,
+    "summary": "全球云 已收录于 Network Atlas 品牌档案索引，当前处于资料核验队列中；套餐价格、协议支持与晚高峰表现待实测确认。",
+    "aliases": [],
+    "sources": [
+      {
+        "label": "业主提供初始名录",
+        "type": "official",
+        "date": "2026-12-08"
+      }
+    ],
+    "plans": null,
+    "currency": null,
+    "billingCycle": null,
+    "trafficGB": null,
+    "regions": null,
+    "lineTypes": null,
+    "protocols": null,
+    "clients": null,
+    "refundPolicy": null,
+    "deviceLimit": null,
+    "testReports": null,
+    "limitations": [
+      "当前处于待核验状态，未知参数保持 null，不作猜测填充。",
+      "注册入口默认暂不直接开放，待核验确认后更新。"
+    ]
+  },
+  {
+    "id": "prov-031",
+    "name": "9云",
+    "slug": "9yun",
+    "logo": null,
+    "logoCandidateUrl": null,
+    "logoLicenseVerified": false,
+    "registrationUrl": "https://daoyi.jiuyyq.com",
+    "officialUrl": null,
+    "relationship": "directory",
+    "displayOrder": 31,
+    "publishLink": false,
+    "status": "pending_verification",
+    "reviewReasons": [],
+    "verifiedAt": null,
+    "summary": "9云 已收录于 Network Atlas 品牌档案索引，当前处于资料核验队列中；套餐价格、协议支持与晚高峰表现待实测确认。",
+    "aliases": [],
+    "sources": [
+      {
+        "label": "业主提供初始名录",
+        "type": "official",
+        "date": "2026-12-08"
+      }
+    ],
+    "plans": null,
+    "currency": null,
+    "billingCycle": null,
+    "trafficGB": null,
+    "regions": null,
+    "lineTypes": null,
+    "protocols": null,
+    "clients": null,
+    "refundPolicy": null,
+    "deviceLimit": null,
+    "testReports": null,
+    "limitations": [
+      "当前处于待核验状态，未知参数保持 null，不作猜测填充。",
+      "注册入口默认暂不直接开放，待核验确认后更新。"
+    ]
+  },
+  {
+    "id": "prov-032",
+    "name": "灵猫",
+    "slug": "lingmao",
+    "logo": null,
+    "logoCandidateUrl": null,
+    "logoLicenseVerified": false,
+    "registrationUrl": "https://haozevpn.civetaff.com/#/?code=1pboeliL",
+    "officialUrl": null,
+    "relationship": "directory",
+    "displayOrder": 32,
+    "publishLink": false,
+    "status": "pending_verification",
+    "reviewReasons": [],
+    "verifiedAt": null,
+    "summary": "灵猫 已收录于 Network Atlas 品牌档案索引，当前处于资料核验队列中；套餐价格、协议支持与晚高峰表现待实测确认。",
+    "aliases": [],
+    "sources": [
+      {
+        "label": "业主提供初始名录",
+        "type": "official",
+        "date": "2026-12-08"
+      }
+    ],
+    "plans": null,
+    "currency": null,
+    "billingCycle": null,
+    "trafficGB": null,
+    "regions": null,
+    "lineTypes": null,
+    "protocols": null,
+    "clients": null,
+    "refundPolicy": null,
+    "deviceLimit": null,
+    "testReports": null,
+    "limitations": [
+      "当前处于待核验状态，未知参数保持 null，不作猜测填充。",
+      "注册入口默认暂不直接开放，待核验确认后更新。"
+    ]
+  },
+  {
+    "id": "prov-033",
+    "name": "边缘节点",
+    "slug": "bianyuanjiedian",
+    "logo": null,
+    "logoCandidateUrl": null,
+    "logoLicenseVerified": false,
+    "registrationUrl": "https://zoio.edgenovaaff.cc/#/register?code=Oy1wZvzJ",
+    "officialUrl": null,
+    "relationship": "directory",
+    "displayOrder": 33,
+    "publishLink": false,
+    "status": "pending_verification",
+    "reviewReasons": [],
+    "verifiedAt": null,
+    "summary": "边缘节点 已收录于 Network Atlas 品牌档案索引，当前处于资料核验队列中；套餐价格、协议支持与晚高峰表现待实测确认。",
+    "aliases": [],
+    "sources": [
+      {
+        "label": "业主提供初始名录",
+        "type": "official",
+        "date": "2026-12-08"
+      }
+    ],
+    "plans": null,
+    "currency": null,
+    "billingCycle": null,
+    "trafficGB": null,
+    "regions": null,
+    "lineTypes": null,
+    "protocols": null,
+    "clients": null,
+    "refundPolicy": null,
+    "deviceLimit": null,
+    "testReports": null,
+    "limitations": [
+      "当前处于待核验状态，未知参数保持 null，不作猜测填充。",
+      "注册入口默认暂不直接开放，待核验确认后更新。"
+    ]
+  },
+  {
+    "id": "prov-034",
+    "name": "山海机场",
+    "slug": "shanhai",
+    "logo": null,
+    "logoCandidateUrl": "https://ibb.co/dsVwTgx2",
+    "logoLicenseVerified": false,
+    "registrationUrl": "https://shanhai.sbs/#/register?code=qVTbPfWP",
+    "officialUrl": null,
+    "relationship": "directory",
+    "displayOrder": 34,
+    "publishLink": false,
+    "status": "pending_verification",
+    "reviewReasons": [],
+    "verifiedAt": null,
+    "summary": "山海机场 已收录于 Network Atlas 品牌档案索引，当前处于资料核验队列中；套餐价格、协议支持与晚高峰表现待实测确认。",
+    "aliases": [],
+    "sources": [
+      {
+        "label": "业主提供初始名录",
+        "type": "official",
+        "date": "2026-12-08"
+      }
+    ],
+    "plans": null,
+    "currency": null,
+    "billingCycle": null,
+    "trafficGB": null,
+    "regions": null,
+    "lineTypes": null,
+    "protocols": null,
+    "clients": null,
+    "refundPolicy": null,
+    "deviceLimit": null,
+    "testReports": null,
+    "limitations": [
+      "当前处于待核验状态，未知参数保持 null，不作猜测填充。",
+      "注册入口默认暂不直接开放，待核验确认后更新。"
+    ]
+  },
+  {
+    "id": "prov-035",
+    "name": "可信云",
+    "slug": "kexinyun",
+    "logo": null,
+    "logoCandidateUrl": null,
+    "logoLicenseVerified": false,
+    "registrationUrl": "https://haibing822.kosingaff.com/#/register?code=zcjBlIde",
+    "officialUrl": null,
+    "relationship": "directory",
+    "displayOrder": 35,
+    "publishLink": false,
+    "status": "pending_verification",
+    "reviewReasons": [],
+    "verifiedAt": null,
+    "summary": "可信云 已收录于 Network Atlas 品牌档案索引，当前处于资料核验队列中；套餐价格、协议支持与晚高峰表现待实测确认。",
+    "aliases": [],
+    "sources": [
+      {
+        "label": "业主提供初始名录",
+        "type": "official",
+        "date": "2026-12-08"
+      }
+    ],
+    "plans": null,
+    "currency": null,
+    "billingCycle": null,
+    "trafficGB": null,
+    "regions": null,
+    "lineTypes": null,
+    "protocols": null,
+    "clients": null,
+    "refundPolicy": null,
+    "deviceLimit": null,
+    "testReports": null,
+    "limitations": [
+      "当前处于待核验状态，未知参数保持 null，不作猜测填充。",
+      "注册入口默认暂不直接开放，待核验确认后更新。"
+    ]
+  },
+  {
+    "id": "prov-036",
+    "name": "快狸",
+    "slug": "kuaili",
+    "logo": null,
+    "logoCandidateUrl": null,
+    "logoLicenseVerified": false,
+    "registrationUrl": "https://yyo649929.kuailiaff.com/#/register?code=G56QwHto",
+    "officialUrl": null,
+    "relationship": "directory",
+    "displayOrder": 36,
+    "publishLink": false,
+    "status": "pending_verification",
+    "reviewReasons": [],
+    "verifiedAt": null,
+    "summary": "快狸 已收录于 Network Atlas 品牌档案索引，当前处于资料核验队列中；套餐价格、协议支持与晚高峰表现待实测确认。",
+    "aliases": [],
+    "sources": [
+      {
+        "label": "业主提供初始名录",
+        "type": "official",
+        "date": "2026-12-08"
+      }
+    ],
+    "plans": null,
+    "currency": null,
+    "billingCycle": null,
+    "trafficGB": null,
+    "regions": null,
+    "lineTypes": null,
+    "protocols": null,
+    "clients": null,
+    "refundPolicy": null,
+    "deviceLimit": null,
+    "testReports": null,
+    "limitations": [
+      "当前处于待核验状态，未知参数保持 null，不作猜测填充。",
+      "注册入口默认暂不直接开放，待核验确认后更新。"
+    ]
+  },
+  {
+    "id": "prov-037",
+    "name": "锦云",
+    "slug": "jinyun",
+    "logo": null,
+    "logoCandidateUrl": null,
+    "logoLicenseVerified": false,
+    "registrationUrl": "https://216.236.63.115/#/register?code=BIGc8qrQ",
+    "officialUrl": null,
+    "relationship": "directory",
+    "displayOrder": 37,
+    "publishLink": false,
+    "status": "review_required",
+    "reviewReasons": [
+      "bare_ip"
+    ],
+    "verifiedAt": null,
+    "summary": "锦云 已收录于 Network Atlas 品牌档案索引，当前处于资料核验队列中；套餐价格、协议支持与晚高峰表现待实测确认。",
+    "aliases": [],
+    "sources": [
+      {
+        "label": "业主提供初始名录",
+        "type": "official",
+        "date": "2026-12-08"
+      }
+    ],
+    "plans": null,
+    "currency": null,
+    "billingCycle": null,
+    "trafficGB": null,
+    "regions": null,
+    "lineTypes": null,
+    "protocols": null,
+    "clients": null,
+    "refundPolicy": null,
+    "deviceLimit": null,
+    "testReports": null,
+    "limitations": [
+      "当前处于待核验状态，未知参数保持 null，不作猜测填充。",
+      "注册入口默认暂不直接开放，待核验确认后更新。"
+    ]
+  },
+  {
+    "id": "prov-038",
+    "name": "光速云",
+    "slug": "guangsuyun",
+    "logo": null,
+    "logoCandidateUrl": "https://i.ibb.co/FkYmVdyN/logo.jpg",
+    "logoLicenseVerified": false,
+    "registrationUrl": "https://kjlq01.gsyvipaff.cc/#/?code=b1OTkTeL",
+    "officialUrl": null,
+    "relationship": "directory",
+    "displayOrder": 38,
+    "publishLink": false,
+    "status": "pending_verification",
+    "reviewReasons": [],
+    "verifiedAt": null,
+    "summary": "光速云 已收录于 Network Atlas 品牌档案索引，当前处于资料核验队列中；套餐价格、协议支持与晚高峰表现待实测确认。",
+    "aliases": [],
+    "sources": [
+      {
+        "label": "业主提供初始名录",
+        "type": "official",
+        "date": "2026-12-08"
+      }
+    ],
+    "plans": null,
+    "currency": null,
+    "billingCycle": null,
+    "trafficGB": null,
+    "regions": null,
+    "lineTypes": null,
+    "protocols": null,
+    "clients": null,
+    "refundPolicy": null,
+    "deviceLimit": null,
+    "testReports": null,
+    "limitations": [
+      "当前处于待核验状态，未知参数保持 null，不作猜测填充。",
+      "注册入口默认暂不直接开放，待核验确认后更新。"
+    ]
+  },
+  {
+    "id": "prov-039",
+    "name": "迅达VPN",
+    "slug": "xunda-vpn",
+    "logo": null,
+    "logoCandidateUrl": "https://i.ibb.co/Sw0nyMS8/image.jpg",
+    "logoLicenseVerified": false,
+    "registrationUrl": "https://rcyt.ascsgg.com/register?code=lfITU4zy",
+    "officialUrl": null,
+    "relationship": "directory",
+    "displayOrder": 39,
+    "publishLink": false,
+    "status": "pending_verification",
+    "reviewReasons": [],
+    "verifiedAt": null,
+    "summary": "迅达VPN 已收录于 Network Atlas 品牌档案索引，当前处于资料核验队列中；套餐价格、协议支持与晚高峰表现待实测确认。",
+    "aliases": [],
+    "sources": [
+      {
+        "label": "业主提供初始名录",
+        "type": "official",
+        "date": "2026-12-08"
+      }
+    ],
+    "plans": null,
+    "currency": null,
+    "billingCycle": null,
+    "trafficGB": null,
+    "regions": null,
+    "lineTypes": null,
+    "protocols": null,
+    "clients": null,
+    "refundPolicy": null,
+    "deviceLimit": null,
+    "testReports": null,
+    "limitations": [
+      "当前处于待核验状态，未知参数保持 null，不作猜测填充。",
+      "注册入口默认暂不直接开放，待核验确认后更新。"
+    ]
+  },
+  {
+    "id": "prov-040",
+    "name": "隐云",
+    "slug": "yinyun",
+    "logo": null,
+    "logoCandidateUrl": "https://i.ibb.co/FCC7ptp/logo.webp",
+    "logoLicenseVerified": false,
+    "registrationUrl": "https://wkacc.xyz/?code=711d7afb",
+    "officialUrl": null,
+    "relationship": "directory",
+    "displayOrder": 40,
+    "publishLink": false,
+    "status": "review_required",
+    "reviewReasons": [
+      "suspected_related_shutdown_risk"
+    ],
+    "verifiedAt": null,
+    "summary": "隐云 已收录于 Network Atlas 品牌档案索引，当前处于资料核验队列中；套餐价格、协议支持与晚高峰表现待实测确认。",
+    "aliases": [],
+    "sources": [
+      {
+        "label": "业主提供初始名录",
+        "type": "official",
+        "date": "2026-12-08"
+      }
+    ],
+    "plans": null,
+    "currency": null,
+    "billingCycle": null,
+    "trafficGB": null,
+    "regions": null,
+    "lineTypes": null,
+    "protocols": null,
+    "clients": null,
+    "refundPolicy": null,
+    "deviceLimit": null,
+    "testReports": null,
+    "limitations": [
+      "当前处于待核验状态，未知参数保持 null，不作猜测填充。",
+      "注册入口默认暂不直接开放，待核验确认后更新。"
+    ]
+  },
+  {
+    "id": "prov-041",
+    "name": "无忧链接",
+    "slug": "wuyoulianjie",
+    "logo": null,
+    "logoCandidateUrl": null,
+    "logoLicenseVerified": false,
+    "registrationUrl": "https://haozevpn.fireflyaff.com/#/?code=XQ4fNPfi",
+    "officialUrl": null,
+    "relationship": "directory",
+    "displayOrder": 41,
+    "publishLink": false,
+    "status": "review_required",
+    "reviewReasons": [
+      "duplicate_domain"
+    ],
+    "verifiedAt": null,
+    "summary": "无忧链接 已收录于 Network Atlas 品牌档案索引，当前处于资料核验队列中；套餐价格、协议支持与晚高峰表现待实测确认。",
+    "aliases": [],
+    "sources": [
+      {
+        "label": "业主提供初始名录",
+        "type": "official",
+        "date": "2026-12-08"
+      }
+    ],
+    "plans": null,
+    "currency": null,
+    "billingCycle": null,
+    "trafficGB": null,
+    "regions": null,
+    "lineTypes": null,
+    "protocols": null,
+    "clients": null,
+    "refundPolicy": null,
+    "deviceLimit": null,
+    "testReports": null,
+    "limitations": [
+      "当前处于待核验状态，未知参数保持 null，不作猜测填充。",
+      "注册入口默认暂不直接开放，待核验确认后更新。"
+    ]
+  },
+  {
+    "id": "prov-042",
+    "name": "99吧",
+    "slug": "99ba",
+    "logo": null,
+    "logoCandidateUrl": null,
+    "logoLicenseVerified": false,
+    "registrationUrl": "https://99ba.net/register?code=Uni7IOJh",
+    "officialUrl": null,
+    "relationship": "directory",
+    "displayOrder": 42,
+    "publishLink": false,
+    "status": "pending_verification",
+    "reviewReasons": [],
+    "verifiedAt": null,
+    "summary": "99吧 已收录于 Network Atlas 品牌档案索引，当前处于资料核验队列中；套餐价格、协议支持与晚高峰表现待实测确认。",
+    "aliases": [],
+    "sources": [
+      {
+        "label": "业主提供初始名录",
+        "type": "official",
+        "date": "2026-12-08"
+      }
+    ],
+    "plans": null,
+    "currency": null,
+    "billingCycle": null,
+    "trafficGB": null,
+    "regions": null,
+    "lineTypes": null,
+    "protocols": null,
+    "clients": null,
+    "refundPolicy": null,
+    "deviceLimit": null,
+    "testReports": null,
+    "limitations": [
+      "当前处于待核验状态，未知参数保持 null，不作猜测填充。",
+      "注册入口默认暂不直接开放，待核验确认后更新。"
+    ]
+  },
+  {
+    "id": "prov-043",
+    "name": "飞鸟",
+    "slug": "feiniao",
+    "logo": null,
+    "logoCandidateUrl": null,
+    "logoLicenseVerified": false,
+    "registrationUrl": "https://fbinv02.fbaff.cc/auth/register?code=tKfsJoVl",
+    "officialUrl": null,
+    "relationship": "directory",
+    "displayOrder": 43,
+    "publishLink": false,
+    "status": "pending_verification",
+    "reviewReasons": [],
+    "verifiedAt": null,
+    "summary": "飞鸟 已收录于 Network Atlas 品牌档案索引，当前处于资料核验队列中；套餐价格、协议支持与晚高峰表现待实测确认。",
+    "aliases": [],
+    "sources": [
+      {
+        "label": "业主提供初始名录",
+        "type": "official",
+        "date": "2026-12-08"
+      }
+    ],
+    "plans": null,
+    "currency": null,
+    "billingCycle": null,
+    "trafficGB": null,
+    "regions": null,
+    "lineTypes": null,
+    "protocols": null,
+    "clients": null,
+    "refundPolicy": null,
+    "deviceLimit": null,
+    "testReports": null,
+    "limitations": [
+      "当前处于待核验状态，未知参数保持 null，不作猜测填充。",
+      "注册入口默认暂不直接开放，待核验确认后更新。"
+    ]
+  },
+  {
+    "id": "prov-044",
+    "name": "青云梯",
+    "slug": "qingyunti",
+    "logo": null,
+    "logoCandidateUrl": null,
+    "logoLicenseVerified": false,
+    "registrationUrl": "https://a09.qytaff02.cc/register?aff=FSYW2vrc",
+    "officialUrl": null,
+    "relationship": "directory",
+    "displayOrder": 44,
+    "publishLink": false,
+    "status": "pending_verification",
+    "reviewReasons": [],
+    "verifiedAt": null,
+    "summary": "青云梯 已收录于 Network Atlas 品牌档案索引，当前处于资料核验队列中；套餐价格、协议支持与晚高峰表现待实测确认。",
+    "aliases": [],
+    "sources": [
+      {
+        "label": "业主提供初始名录",
+        "type": "official",
+        "date": "2026-12-08"
+      }
+    ],
+    "plans": null,
+    "currency": null,
+    "billingCycle": null,
+    "trafficGB": null,
+    "regions": null,
+    "lineTypes": null,
+    "protocols": null,
+    "clients": null,
+    "refundPolicy": null,
+    "deviceLimit": null,
+    "testReports": null,
+    "limitations": [
+      "当前处于待核验状态，未知参数保持 null，不作猜测填充。",
+      "注册入口默认暂不直接开放，待核验确认后更新。"
+    ]
+  },
+  {
+    "id": "prov-045",
+    "name": "微风网络",
+    "slug": "weifeng",
+    "logo": null,
+    "logoCandidateUrl": null,
+    "logoLicenseVerified": false,
+    "registrationUrl": "https://vip01.breezenetaff.com/#/?code=JxFsshSn",
+    "officialUrl": null,
+    "relationship": "directory",
+    "displayOrder": 45,
+    "publishLink": false,
+    "status": "pending_verification",
+    "reviewReasons": [],
+    "verifiedAt": null,
+    "summary": "微风网络 已收录于 Network Atlas 品牌档案索引，当前处于资料核验队列中；套餐价格、协议支持与晚高峰表现待实测确认。",
+    "aliases": [],
+    "sources": [
+      {
+        "label": "业主提供初始名录",
+        "type": "official",
+        "date": "2026-12-08"
+      }
+    ],
+    "plans": null,
+    "currency": null,
+    "billingCycle": null,
+    "trafficGB": null,
+    "regions": null,
+    "lineTypes": null,
+    "protocols": null,
+    "clients": null,
+    "refundPolicy": null,
+    "deviceLimit": null,
+    "testReports": null,
+    "limitations": [
+      "当前处于待核验状态，未知参数保持 null，不作猜测填充。",
+      "注册入口默认暂不直接开放，待核验确认后更新。"
+    ]
+  },
+  {
+    "id": "prov-046",
+    "name": "lizione",
+    "slug": "lizione",
+    "logo": null,
+    "logoCandidateUrl": "https://i.ibb.co/PGkmP1rg/lizione.jpg",
+    "logoLicenseVerified": false,
+    "registrationUrl": "https://lizione.vip/#/register?code=Wmf3jYMy",
+    "officialUrl": null,
+    "relationship": "directory",
+    "displayOrder": 46,
+    "publishLink": false,
+    "status": "pending_verification",
+    "reviewReasons": [],
+    "verifiedAt": null,
+    "summary": "lizione 已收录于 Network Atlas 品牌档案索引，当前处于资料核验队列中；套餐价格、协议支持与晚高峰表现待实测确认。",
+    "aliases": [],
+    "sources": [
+      {
+        "label": "业主提供初始名录",
+        "type": "official",
+        "date": "2026-12-08"
+      }
+    ],
+    "plans": null,
+    "currency": null,
+    "billingCycle": null,
+    "trafficGB": null,
+    "regions": null,
+    "lineTypes": null,
+    "protocols": null,
+    "clients": null,
+    "refundPolicy": null,
+    "deviceLimit": null,
+    "testReports": null,
+    "limitations": [
+      "当前处于待核验状态，未知参数保持 null，不作猜测填充。",
+      "注册入口默认暂不直接开放，待核验确认后更新。"
+    ]
+  },
+  {
+    "id": "prov-047",
+    "name": "寰宇云",
+    "slug": "huanyuyun",
+    "logo": null,
+    "logoCandidateUrl": "https://i.ibb.co/wrhvStSP/Gemini-Generated-Image-8su9c18su9c18su9-1.png",
+    "logoLicenseVerified": false,
+    "registrationUrl": "https://hyy.52kok.cn/#/register?code=K6h5VWw2",
+    "officialUrl": null,
+    "relationship": "directory",
+    "displayOrder": 47,
+    "publishLink": false,
+    "status": "pending_verification",
+    "reviewReasons": [],
+    "verifiedAt": null,
+    "summary": "寰宇云 已收录于 Network Atlas 品牌档案索引，当前处于资料核验队列中；套餐价格、协议支持与晚高峰表现待实测确认。",
+    "aliases": [],
+    "sources": [
+      {
+        "label": "业主提供初始名录",
+        "type": "official",
+        "date": "2026-12-08"
+      }
+    ],
+    "plans": null,
+    "currency": null,
+    "billingCycle": null,
+    "trafficGB": null,
+    "regions": null,
+    "lineTypes": null,
+    "protocols": null,
+    "clients": null,
+    "refundPolicy": null,
+    "deviceLimit": null,
+    "testReports": null,
+    "limitations": [
+      "当前处于待核验状态，未知参数保持 null，不作猜测填充。",
+      "注册入口默认暂不直接开放，待核验确认后更新。"
+    ]
+  },
+  {
+    "id": "prov-048",
+    "name": "环球梯",
+    "slug": "huanqiuti",
+    "logo": null,
+    "logoCandidateUrl": null,
+    "logoLicenseVerified": false,
+    "registrationUrl": "https://haozevpn01.huanqiutiaff.com/#/?code=2xpedcFa",
+    "officialUrl": null,
+    "relationship": "directory",
+    "displayOrder": 48,
+    "publishLink": false,
+    "status": "pending_verification",
+    "reviewReasons": [],
+    "verifiedAt": null,
+    "summary": "环球梯 已收录于 Network Atlas 品牌档案索引，当前处于资料核验队列中；套餐价格、协议支持与晚高峰表现待实测确认。",
+    "aliases": [],
+    "sources": [
+      {
+        "label": "业主提供初始名录",
+        "type": "official",
+        "date": "2026-12-08"
+      }
+    ],
+    "plans": null,
+    "currency": null,
+    "billingCycle": null,
+    "trafficGB": null,
+    "regions": null,
+    "lineTypes": null,
+    "protocols": null,
+    "clients": null,
+    "refundPolicy": null,
+    "deviceLimit": null,
+    "testReports": null,
+    "limitations": [
+      "当前处于待核验状态，未知参数保持 null，不作猜测填充。",
+      "注册入口默认暂不直接开放，待核验确认后更新。"
+    ]
+  },
+  {
+    "id": "prov-049",
+    "name": "云图",
+    "slug": "yuntu",
+    "logo": null,
+    "logoCandidateUrl": null,
+    "logoLicenseVerified": false,
+    "registrationUrl": "https://super.yuntujc.cc/#/register?code=qPHQtI9a",
+    "officialUrl": null,
+    "relationship": "directory",
+    "displayOrder": 49,
+    "publishLink": false,
+    "status": "pending_verification",
+    "reviewReasons": [],
+    "verifiedAt": null,
+    "summary": "云图 已收录于 Network Atlas 品牌档案索引，当前处于资料核验队列中；套餐价格、协议支持与晚高峰表现待实测确认。",
+    "aliases": [],
+    "sources": [
+      {
+        "label": "业主提供初始名录",
+        "type": "official",
+        "date": "2026-12-08"
+      }
+    ],
+    "plans": null,
+    "currency": null,
+    "billingCycle": null,
+    "trafficGB": null,
+    "regions": null,
+    "lineTypes": null,
+    "protocols": null,
+    "clients": null,
+    "refundPolicy": null,
+    "deviceLimit": null,
+    "testReports": null,
+    "limitations": [
+      "当前处于待核验状态，未知参数保持 null，不作猜测填充。",
+      "注册入口默认暂不直接开放，待核验确认后更新。"
+    ]
+  },
+  {
+    "id": "prov-050",
+    "name": "唯兔云",
+    "slug": "weituyun",
+    "logo": null,
+    "logoCandidateUrl": null,
+    "logoLicenseVerified": false,
+    "registrationUrl": "https://haoze.v2yunvipaff.com/#/?code=trJG2874",
+    "officialUrl": null,
+    "relationship": "directory",
+    "displayOrder": 50,
+    "publishLink": false,
+    "status": "pending_verification",
+    "reviewReasons": [],
+    "verifiedAt": null,
+    "summary": "唯兔云 已收录于 Network Atlas 品牌档案索引，当前处于资料核验队列中；套餐价格、协议支持与晚高峰表现待实测确认。",
+    "aliases": [],
+    "sources": [
+      {
+        "label": "业主提供初始名录",
+        "type": "official",
+        "date": "2026-12-08"
+      }
+    ],
+    "plans": null,
+    "currency": null,
+    "billingCycle": null,
+    "trafficGB": null,
+    "regions": null,
+    "lineTypes": null,
+    "protocols": null,
+    "clients": null,
+    "refundPolicy": null,
+    "deviceLimit": null,
+    "testReports": null,
+    "limitations": [
+      "当前处于待核验状态，未知参数保持 null，不作猜测填充。",
+      "注册入口默认暂不直接开放，待核验确认后更新。"
+    ]
+  },
+  {
+    "id": "prov-051",
+    "name": "熊猫",
+    "slug": "xiongmao",
+    "logo": null,
+    "logoCandidateUrl": null,
+    "logoLicenseVerified": false,
+    "registrationUrl": "https://cl888.cailudl.com:9999/#/register?code=kBhb2LlC",
+    "officialUrl": null,
+    "relationship": "directory",
+    "displayOrder": 51,
+    "publishLink": false,
+    "status": "review_required",
+    "reviewReasons": [
+      "non_standard_port"
+    ],
+    "verifiedAt": null,
+    "summary": "熊猫 已收录于 Network Atlas 品牌档案索引，当前处于资料核验队列中；套餐价格、协议支持与晚高峰表现待实测确认。",
+    "aliases": [],
+    "sources": [
+      {
+        "label": "业主提供初始名录",
+        "type": "official",
+        "date": "2026-12-08"
+      }
+    ],
+    "plans": null,
+    "currency": null,
+    "billingCycle": null,
+    "trafficGB": null,
+    "regions": null,
+    "lineTypes": null,
+    "protocols": null,
+    "clients": null,
+    "refundPolicy": null,
+    "deviceLimit": null,
+    "testReports": null,
+    "limitations": [
+      "当前处于待核验状态，未知参数保持 null，不作猜测填充。",
+      "注册入口默认暂不直接开放，待核验确认后更新。"
+    ]
+  },
+  {
+    "id": "prov-052",
+    "name": "花云",
+    "slug": "huayun",
+    "logo": null,
+    "logoCandidateUrl": null,
+    "logoLicenseVerified": false,
+    "registrationUrl": "https://api-flowercloud.com/aff.php?aff=16018",
+    "officialUrl": null,
+    "relationship": "directory",
+    "displayOrder": 52,
+    "publishLink": false,
+    "status": "pending_verification",
+    "reviewReasons": [],
+    "verifiedAt": null,
+    "summary": "花云 已收录于 Network Atlas 品牌档案索引，当前处于资料核验队列中；套餐价格、协议支持与晚高峰表现待实测确认。",
+    "aliases": [],
+    "sources": [
+      {
+        "label": "业主提供初始名录",
+        "type": "official",
+        "date": "2026-12-08"
+      }
+    ],
+    "plans": null,
+    "currency": null,
+    "billingCycle": null,
+    "trafficGB": null,
+    "regions": null,
+    "lineTypes": null,
+    "protocols": null,
+    "clients": null,
+    "refundPolicy": null,
+    "deviceLimit": null,
+    "testReports": null,
+    "limitations": [
+      "当前处于待核验状态，未知参数保持 null，不作猜测填充。",
+      "注册入口默认暂不直接开放，待核验确认后更新。"
+    ]
+  },
+  {
+    "id": "prov-053",
+    "name": "飞猫云",
+    "slug": "feimaoyun",
+    "logo": null,
+    "logoCandidateUrl": null,
+    "logoLicenseVerified": false,
+    "registrationUrl": "https://flycat.flycatvipaff.cc/#/?code=1arEKHqh",
+    "officialUrl": null,
+    "relationship": "directory",
+    "displayOrder": 53,
+    "publishLink": false,
+    "status": "pending_verification",
+    "reviewReasons": [],
+    "verifiedAt": null,
+    "summary": "飞猫云 已收录于 Network Atlas 品牌档案索引，当前处于资料核验队列中；套餐价格、协议支持与晚高峰表现待实测确认。",
+    "aliases": [],
+    "sources": [
+      {
+        "label": "业主提供初始名录",
+        "type": "official",
+        "date": "2026-12-08"
+      }
+    ],
+    "plans": null,
+    "currency": null,
+    "billingCycle": null,
+    "trafficGB": null,
+    "regions": null,
+    "lineTypes": null,
+    "protocols": null,
+    "clients": null,
+    "refundPolicy": null,
+    "deviceLimit": null,
+    "testReports": null,
+    "limitations": [
+      "当前处于待核验状态，未知参数保持 null，不作猜测填充。",
+      "注册入口默认暂不直接开放，待核验确认后更新。"
+    ]
+  },
+  {
+    "id": "prov-054",
+    "name": "可达加速器",
+    "slug": "keda",
+    "logo": null,
+    "logoCandidateUrl": "https://i.ibb.co/DBnJmbc/image.jpg",
+    "logoLicenseVerified": false,
+    "registrationUrl": "https://1.mkd997.com/#/register?code=JgTY5JiT",
+    "officialUrl": null,
+    "relationship": "directory",
+    "displayOrder": 54,
+    "publishLink": false,
+    "status": "pending_verification",
+    "reviewReasons": [],
+    "verifiedAt": null,
+    "summary": "可达加速器 已收录于 Network Atlas 品牌档案索引，当前处于资料核验队列中；套餐价格、协议支持与晚高峰表现待实测确认。",
+    "aliases": [],
+    "sources": [
+      {
+        "label": "业主提供初始名录",
+        "type": "official",
+        "date": "2026-12-08"
+      }
+    ],
+    "plans": null,
+    "currency": null,
+    "billingCycle": null,
+    "trafficGB": null,
+    "regions": null,
+    "lineTypes": null,
+    "protocols": null,
+    "clients": null,
+    "refundPolicy": null,
+    "deviceLimit": null,
+    "testReports": null,
+    "limitations": [
+      "当前处于待核验状态，未知参数保持 null，不作猜测填充。",
+      "注册入口默认暂不直接开放，待核验确认后更新。"
+    ]
+  },
+  {
+    "id": "prov-055",
+    "name": "神行加速",
+    "slug": "shenxing",
+    "logo": null,
+    "logoCandidateUrl": null,
+    "logoLicenseVerified": false,
+    "registrationUrl": "https://haozevpn01.shenxingaff.com/#/?code=c2XNz7jn",
+    "officialUrl": null,
+    "relationship": "directory",
+    "displayOrder": 55,
+    "publishLink": false,
+    "status": "pending_verification",
+    "reviewReasons": [],
+    "verifiedAt": null,
+    "summary": "神行加速 已收录于 Network Atlas 品牌档案索引，当前处于资料核验队列中；套餐价格、协议支持与晚高峰表现待实测确认。",
+    "aliases": [],
+    "sources": [
+      {
+        "label": "业主提供初始名录",
+        "type": "official",
+        "date": "2026-12-08"
+      }
+    ],
+    "plans": null,
+    "currency": null,
+    "billingCycle": null,
+    "trafficGB": null,
+    "regions": null,
+    "lineTypes": null,
+    "protocols": null,
+    "clients": null,
+    "refundPolicy": null,
+    "deviceLimit": null,
+    "testReports": null,
+    "limitations": [
+      "当前处于待核验状态，未知参数保持 null，不作猜测填充。",
+      "注册入口默认暂不直接开放，待核验确认后更新。"
+    ]
+  },
+  {
+    "id": "prov-056",
+    "name": "龙猫云",
+    "slug": "longmaoyun",
+    "logo": null,
+    "logoCandidateUrl": null,
+    "logoLicenseVerified": false,
+    "registrationUrl": "https://inv05.lmaff01.cc/register?aff=fQgKL9YC",
+    "officialUrl": null,
+    "relationship": "directory",
+    "displayOrder": 56,
+    "publishLink": false,
+    "status": "pending_verification",
+    "reviewReasons": [],
+    "verifiedAt": null,
+    "summary": "龙猫云 已收录于 Network Atlas 品牌档案索引，当前处于资料核验队列中；套餐价格、协议支持与晚高峰表现待实测确认。",
+    "aliases": [],
+    "sources": [
+      {
+        "label": "业主提供初始名录",
+        "type": "official",
+        "date": "2026-12-08"
+      }
+    ],
+    "plans": null,
+    "currency": null,
+    "billingCycle": null,
+    "trafficGB": null,
+    "regions": null,
+    "lineTypes": null,
+    "protocols": null,
+    "clients": null,
+    "refundPolicy": null,
+    "deviceLimit": null,
+    "testReports": null,
+    "limitations": [
+      "当前处于待核验状态，未知参数保持 null，不作猜测填充。",
+      "注册入口默认暂不直接开放，待核验确认后更新。"
+    ]
+  }
+]

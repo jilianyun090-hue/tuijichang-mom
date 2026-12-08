@@ -1,0 +1,64 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { faqClusters } from '@/lib/data';
+import { buildBreadcrumbSchema, buildFaqSchema, getSiteUrl } from '@/lib/seo';
+import type { FaqCluster } from '@/types/atlas';
+
+export function getStaticPaths() {
+  return faqClusters.map((cluster) => ({
+    params: { topic: cluster.id },
+    props: { cluster },
+  }));
+}
+
+interface Props {
+  cluster: FaqCluster;
+}
+
+const { cluster } = Astro.props;
+const siteUrl = getSiteUrl(Astro.site);
+const faqSchema = buildFaqSchema(cluster.questions.slice(0, 12).map((q) => ({ q: q.question, a: q.answer })));
+const schemas: Record<string, unknown>[] = [
+  buildBreadcrumbSchema(siteUrl, [
+    { name: '首页', path: '/' },
+    { name: 'FAQ 问题库', path: '/faq/' },
+    { name: cluster.title, path: cluster.canonical },
+  ]),
+];
+if (faqSchema) schemas.push(faqSchema);
+---
+
+<BaseLayout
+  title={`${cluster.title} FAQ（${cluster.questions.length} 问）· Network Atlas`}
+  description={cluster.description}
+  canonicalPath={cluster.canonical}
+  schemas={schemas}
+>
+  <section class="atlas-container py-10 space-y-8 max-w-4xl">
+    <nav aria-label="面包屑导航" class="text-xs text-[var(--text-muted)]">
+      <a href="/" class="hover:text-[var(--accent-cyan)]">首页</a> /
+      <a href="/faq/" class="hover:text-[var(--accent-cyan)]">FAQ 问题库</a> /
+      <span class="text-[var(--text-primary)]">{cluster.title}</span>
+    </nav>
+
+    <header class="space-y-3">
+      <div class="font-mono-tech text-xs text-[var(--accent-cyan)]">FAQ CLUSTER · {cluster.questions.length} 条问题映射</div>
+      <h1 class="text-2xl sm:text-4xl font-bold text-[var(--text-primary)]">{cluster.title}</h1>
+      <p class="text-sm text-[var(--text-secondary)]">{cluster.description}</p>
+    </header>
+
+    <div class="space-y-3">
+      {cluster.questions.map((item) => (
+        <article id={item.anchor} class="atlas-card p-5 scroll-mt-24 space-y-2">
+          <div class="flex items-start justify-between gap-3">
+            <h2 class="text-base font-bold text-[var(--text-primary)]">{item.question}</h2>
+            <a href={`#${item.anchor}`} class="font-mono-tech text-[11px] text-[var(--text-muted)] hover:text-[var(--accent-cyan)] shrink-0">
+              #{item.anchor}
+            </a>
+          </div>
+          <p class="text-xs sm:text-sm leading-relaxed text-[var(--text-secondary)]">{item.answer}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,16 @@
+{
+  "name": "机场推 · Network Atlas",
+  "short_name": "机场推",
+  "description": "2026机场推荐、机场排行、梯子推荐与VPN推荐独立评测媒体 (jichangtui.mom)",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#3e5bff",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

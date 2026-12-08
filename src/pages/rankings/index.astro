@@ -1,0 +1,44 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import RankingsBoard from '@/components/RankingsBoard';
+import { allProviders } from '@/lib/data';
+import { buildBreadcrumbSchema, buildItemListSchema, getSiteUrl } from '@/lib/seo';
+
+const siteUrl = getSiteUrl(Astro.site);
+const schemas = [
+  buildBreadcrumbSchema(siteUrl, [
+    { name: '首页', path: '/' },
+    { name: '机场排行榜', path: '/rankings/' },
+  ]),
+  buildItemListSchema(
+    siteUrl,
+    '2026 机场排行榜与天梯榜',
+    allProviders.slice(0, 10).map((p) => ({ name: p.name, path: `/providers/${p.slug}/` }))
+  ),
+];
+---
+
+<BaseLayout
+  title="2026机场排行榜与机场天梯榜 · 梯子推荐与VPN推荐对比 — 机场推 jichangtui.mom"
+  description="2026机场排行与机场天梯榜：支持切换编辑精选评测排序（极连云、光年梯、大佬云）与客观数据榜，支持多维对比与复核队列透明查看。"
+  keywords="机场排行,机场排行榜,2026机场推荐,梯子推荐,VPN推荐,机场天梯榜"
+  canonicalPath="/rankings/"
+  schemas={schemas}
+>
+  <section class="atlas-container py-10 space-y-8">
+    <nav aria-label="面包屑导航" class="text-xs text-[var(--text-muted)]">
+      <a href="/" class="hover:text-[var(--accent-cyan)]">首页</a> / <span class="text-[var(--text-primary)]">机场排行榜</span>
+    </nav>
+
+    <header class="space-y-3 max-w-3xl">
+      <h1 class="text-3xl sm:text-4xl font-bold text-[var(--text-primary)]">
+        机场排行榜与机场天梯榜（双轨透明版）
+      </h1>
+      <p class="text-sm leading-relaxed text-[var(--text-secondary)]">
+        你可以在下方一键切换「编辑精选排序」与「客观数据榜」。存在 HTTP 链接、裸 IP、非标准端口或第三方停运报告的服务商默认隔离，不在推荐位公开。
+      </p>
+    </header>
+
+    <RankingsBoard client:load providers={allProviders} pageType="rankings" />
+  </section>
+</BaseLayout>

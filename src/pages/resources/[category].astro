@@ -1,0 +1,167 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { resourceItems } from '@/data/resources';
+import { buildBreadcrumbSchema, getSiteUrl } from '@/lib/seo';
+
+const CATEGORIES = [
+  {
+    category: 'ai',
+    title: 'AI 工具导航（对话 / 搜索 / 编程 / 创作）',
+    description: '整理常用 AI 助手、AI 搜索与 AI 编程工具官方入口，记录定价模式、地区限制与登录要求。',
+  },
+  {
+    category: 'websites',
+    title: '精选网站索引（搜索 / 知识 / 开发 / 协同）',
+    description: '常用英文搜索、开源协作、知识百科与远程办公网站官方入口与访问说明。',
+  },
+  {
+    category: 'apps',
+    title: '客户端与 APP 导航（官方开源仓库与商店）',
+    description: '汇总主流代理客户端官方下载源，不提供破解版或盗版分发。',
+  },
+  {
+    category: 'tools',
+    title: 'IP 与网络检测工具（归属 / 泄露 / 测速）',
+    description: '用于核验出口 IP 类型（ASN）、WebRTC/DNS 泄露与晚高峰负载延迟的常用工具。',
+  },
+] as const;
+
+export function getStaticPaths() {
+  return [
+    {
+      params: { category: 'ai' },
+      props: {
+        meta: {
+          category: 'ai',
+          title: 'AI 工具导航（对话 / 搜索 / 编程 / 创作）',
+          description: '整理常用 AI 助手、AI 搜索与 AI 编程工具官方入口，记录定价模式、地区限制与登录要求。',
+        },
+      },
+    },
+    {
+      params: { category: 'websites' },
+      props: {
+        meta: {
+          category: 'websites',
+          title: '精选网站索引（搜索 / 知识 / 开发 / 协同）',
+          description: '常用英文搜索、开源协作、知识百科与远程办公网站官方入口与访问说明。',
+        },
+      },
+    },
+    {
+      params: { category: 'apps' },
+      props: {
+        meta: {
+          category: 'apps',
+          title: '客户端与 APP 导航（官方开源仓库与商店）',
+          description: '汇总主流代理客户端官方下载源，不提供破解版或盗版分发。',
+        },
+      },
+    },
+    {
+      params: { category: 'tools' },
+      props: {
+        meta: {
+          category: 'tools',
+          title: 'IP 与网络检测工具（归属 / 泄露 / 测速）',
+          description: '用于核验出口 IP 类型（ASN）、WebRTC/DNS 泄露与晚高峰负载延迟的常用工具。',
+        },
+      },
+    },
+  ];
+}
+
+interface Props {
+  meta: (typeof CATEGORIES)[number];
+}
+
+const { meta } = Astro.props;
+const items = resourceItems.filter((r) => r.category === meta.category);
+const siteUrl = getSiteUrl(Astro.site);
+const canonicalPath = `/resources/${meta.category}/`;
+const schemas = [
+  buildBreadcrumbSchema(siteUrl, [
+    { name: '首页', path: '/' },
+    { name: meta.title, path: canonicalPath },
+  ]),
+];
+---
+
+<BaseLayout
+  title={`${meta.title} · Network Atlas 全球资源库`}
+  description={meta.description}
+  canonicalPath={canonicalPath}
+  schemas={schemas}
+>
+  <section class="atlas-container py-10 space-y-8">
+    <nav aria-label="面包屑导航" class="text-xs text-[var(--text-muted)]">
+      <a href="/" class="hover:text-[var(--accent-cyan)]">首页</a> / <span class="text-[var(--text-primary)]">{meta.title}</span>
+    </nav>
+
+    <header class="space-y-3 max-w-3xl">
+      <h1 class="text-2xl sm:text-4xl font-bold text-[var(--text-primary)]">{meta.title}</h1>
+      <p class="text-sm text-[var(--text-secondary)]">{meta.description}</p>
+      <div class="flex flex-wrap gap-2 pt-1">
+        {CATEGORIES.map((c) => (
+          <a
+            href={`/resources/${c.category}/`}
+            class={`rounded-xl px-3.5 py-1.5 text-xs font-medium border ${
+              c.category === meta.category
+                ? 'bg-[var(--accent-electric)] border-[var(--accent-electric)] text-white'
+                : 'bg-[var(--surface-nebula)] border-[var(--border-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+            }`}
+          >
+            {c.title.split('（')[0]}
+          </a>
+        ))}
+      </div>
+    </header>
+
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {items.map((item) => (
+        <article class="atlas-card atlas-card-glow p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-base font-bold text-[var(--text-primary)]">{item.name}</h2>
+              <span class="rounded bg-[var(--bg-primary)] px-2 py-0.5 font-mono-tech text-[10px] text-[var(--accent-cyan)] border border-[var(--border-subtle)]">
+                {item.subCategory}
+              </span>
+            </div>
+            <p class="text-xs leading-relaxed text-[var(--text-secondary)]">{item.description}</p>
+            <dl class="space-y-1 text-[11px] text-[var(--text-muted)] pt-2 border-t border-[var(--border-subtle)]">
+              <div class="flex justify-between gap-2">
+                <dt>定价模式</dt>
+                <dd class="text-[var(--text-primary)]">{item.pricingModel}</dd>
+              </div>
+              <div class="flex justify-between gap-2">
+                <dt>支持地区</dt>
+                <dd class="text-[var(--text-primary)] text-right">{item.regions}</dd>
+              </div>
+              <div class="flex justify-between gap-2">
+                <dt>登录要求</dt>
+                <dd class="text-[var(--text-primary)]">{item.loginRequired ? '需要账号登录' : '免登录可用'}</dd>
+              </div>
+              <div class="flex justify-between gap-2">
+                <dt>支持系统</dt>
+                <dd class="text-[var(--text-primary)]">{item.platforms.join(' / ')}</dd>
+              </div>
+            </dl>
+          </div>
+
+          <a
+            href={item.officialUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center justify-center rounded-xl border border-[var(--border-strong)] bg-[var(--bg-primary)] px-4 py-2 text-xs font-semibold text-[var(--text-primary)] hover:bg-[var(--surface-elevated)]"
+          >
+            访问官方链接 ↗
+          </a>
+        </article>
+      ))}
+    </div>
+
+    <div class="rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-nebula)]/60 p-4 text-xs text-[var(--text-muted)]">
+      合规说明：本站仅收录官方公开入口，请遵守当地法律法规与各平台服务条款；不保证任何地区的可访问性，不提供盗版软件下载。
+    </div>
+  </section>
+</BaseLayout>

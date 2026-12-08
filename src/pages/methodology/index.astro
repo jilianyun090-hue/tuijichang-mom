@@ -1,0 +1,59 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { buildBreadcrumbSchema, getSiteUrl } from '@/lib/seo';
+
+const siteUrl = getSiteUrl(Astro.site);
+const schemas = [
+  buildBreadcrumbSchema(siteUrl, [
+    { name: '首页', path: '/' },
+    { name: '实测方法论', path: '/methodology/' },
+  ]),
+];
+
+const weights = [
+  { name: '连接成功率', weight: '30%', desc: '覆盖多运营商（电信/联通/移动）、多地区与不同时段（含晚高峰）的首次握手与持续连通比例。' },
+  { name: '晚高峰稳定性', weight: '25%', desc: '20:00–23:00 高负载窗口的连续吞吐与断流情况，而非单次非高峰期峰值带宽。' },
+  { name: '延迟与丢包率', weight: '15%', desc: '空载延迟、负载延迟波动（Jitter）及连续请求丢包率。' },
+  { name: '价格透明度', weight: '15%', desc: '每 GB 成本、流量倍率说明、月付可用性及年付一次性实付金额清晰度。' },
+  { name: '客户端兼容性', weight: '10%', desc: '对主流开源或正版客户端（Clash Verge Rev/Mihomo、Shadowrocket、v2rayN、sing-box）的真实支持边界。' },
+  { name: '客服与政策', weight: '5%', desc: '退款条款、在线设备数限制说明与公告/变更响应透明度。' },
+];
+---
+
+<BaseLayout
+  title="实测方法论与评分权重 · Network Atlas"
+  description="Network Atlas 实测方法论：连接成功率 30%、晚高峰稳定性 25%、延迟/丢包 15%、价格透明度 15%、客户端兼容 10%、客服与政策 5%。"
+  canonicalPath="/methodology/"
+  schemas={schemas}
+>
+  <section class="atlas-container py-10 space-y-8 max-w-4xl">
+    <nav aria-label="面包屑导航" class="text-xs text-[var(--text-muted)]">
+      <a href="/" class="hover:text-[var(--accent-cyan)]">首页</a> / <span class="text-[var(--text-primary)]">实测方法论</span>
+    </nav>
+
+    <header class="space-y-3">
+      <h1 class="text-3xl font-bold text-[var(--text-primary)]">实测方法论与评分权重</h1>
+      <p class="text-sm text-[var(--text-secondary)]">
+        所有客观榜单的综合评分均须基于预先定义的多运营商、多时段实测样本。在样本数量不足之前，本站绝不打综合分，仅展示「暂无足够样本（不打分）」。
+      </p>
+    </header>
+
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2">
+      {weights.map((w) => (
+        <div class="atlas-card p-5 space-y-2">
+          <div class="flex items-center justify-between">
+            <h2 class="text-base font-bold text-[var(--text-primary)]">{w.name}</h2>
+            <span class="font-mono-tech text-sm font-bold text-[var(--accent-cyan)]">{w.weight}</span>
+          </div>
+          <p class="text-xs leading-relaxed text-[var(--text-secondary)]">{w.desc}</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="atlas-card p-6 space-y-2 text-xs leading-relaxed text-[var(--text-secondary)]">
+      <h2 class="text-base font-bold text-[var(--text-primary)]">测试数据与主观体验分离原则</h2>
+      <p>1. 实验室/固定探针数据与真实用户本地体感分开记录，不混淆单一网络环境与全国三网平均水平。</p>
+      <p>2. 任何流媒体（Netflix/Disney+）或 AI 工具可用性均标注测试日期与出口地区，不构成永久解锁保证。</p>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,225 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ProviderBadge from '@/components/ProviderBadge';
+import { allProviders, getReasonLabel, getStatusBadge } from '@/lib/data';
+import { buildBreadcrumbSchema, getSiteUrl } from '@/lib/seo';
+import type { ProviderRecord } from '@/types/atlas';
+
+export function getStaticPaths() {
+  return allProviders.map((provider) => ({
+    params: { slug: provider.slug },
+    props: { provider },
+  }));
+}
+
+interface Props {
+  provider: ProviderRecord;
+}
+
+const { provider } = Astro.props;
+const siteUrl = getSiteUrl(Astro.site);
+const badge = getStatusBadge(provider.status);
+
+const schemas = [
+  buildBreadcrumbSchema(siteUrl, [
+    { name: '首页', path: '/' },
+    { name: '品牌档案', path: '/providers/' },
+    { name: provider.name, path: `/providers/${provider.slug}/` },
+  ]),
+];
+---
+
+<BaseLayout
+  title={`${provider.name} 实体档案与核验记录 · Network Atlas`}
+  description={provider.summary}
+  canonicalPath={`/providers/${provider.slug}/`}
+  noindex={provider.status === 'suspended_reported'}
+  schemas={schemas}
+>
+  <article class="atlas-container py-10 space-y-8">
+    <nav aria-label="面包屑导航" class="text-xs text-[var(--text-muted)]">
+      <a href="/" class="hover:text-[var(--accent-cyan)]">首页</a> /
+      <a href="/providers/" class="hover:text-[var(--accent-cyan)]">品牌档案</a> /
+      <span class="text-[var(--text-primary)]">{provider.name}</span>
+    </nav>
+
+    <!-- 实体头部 -->
+    <header class="atlas-card p-6 sm:p-8 space-y-5">
+      <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div class="flex items-start gap-4">
+          <ProviderBadge
+            name={provider.name}
+            size="lg"
+            accent={provider.relationship === 'featured' ? 'electric' : 'cyan'}
+          />
+          <div class="space-y-2">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h1 class="text-2xl sm:text-3xl font-bold text-[var(--text-primary)]">{provider.name}</h1>
+              <span class="rounded-full bg-[var(--bg-primary)] border border-[var(--border-strong)] px-3 py-0.5 text-xs text-[var(--accent-cyan)]">
+                {badge.label}
+              </span>
+              {provider.relationship === 'featured' && (
+                <span class="rounded-full bg-[var(--tone-electric-bg)] border border-[#5271FF]/40 px-3 py-0.5 text-xs text-[var(--tone-electric-text)]">
+                  重点评测 #{provider.displayOrder}
+                </span>
+              )}
+            </div>
+            <p class="text-sm leading-relaxed text-[var(--text-secondary)] max-w-3xl">
+              {provider.summary}
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2.5 shrink-0">
+          <a
+            href={`/compare/?ids=${provider.slug}`}
+            class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-4 py-2.5 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--border-strong)]"
+          >
+            加入横向对比
+          </a>
+          {provider.publishLink ? (
+            <a
+              href={provider.registrationUrl}
+              target="_blank"
+              rel="nofollow noopener noreferrer"
+              class="rounded-xl bg-[var(--accent-electric)] px-4 py-2.5 text-xs font-semibold text-white"
+            >
+              参考注册入口
+            </a>
+          ) : (
+            <span class="rounded-xl border border-dashed border-[var(--border-subtle)] px-4 py-2.5 text-xs text-[var(--text-muted)]">
+              参考入口待核验后开放
+            </span>
+          )}
+        </div>
+      </div>
+
+      {provider.slug === 'jilianyun' && (
+        <div class="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-primary)]/85 p-5 text-xs leading-relaxed text-[var(--text-secondary)] space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <span class="font-semibold text-sm text-[var(--text-primary)]">极连云实体称呼与业务边界全解</span>
+            <span class="font-mono-tech text-[11px] text-[var(--accent-cyan)]">实体消歧 · 概念关联</span>
+          </div>
+          <p>
+            检索中常见的「<strong>极连云加速VPN</strong>」「<strong>极连云加速器</strong>」「<strong>极连云机场</strong>」均指代同一服务商实体（极连云）。从技术分类上看，此类服务属于基于代理协议的节点订阅服务，而非传统 IPSec/WireGuard 全局 VPN。
+          </p>
+          <p>
+            关于「<strong>极连云 IP</strong>」的检索需求：第三方资料提及部分节点具备原生出口 IP 用于流媒体与 AI 解锁，但在未获得独立代理 IP 产品的正式资料前，本站不暗示其提供独立代理 IP 批发出售业务。
+          </p>
+          <div class="flex flex-wrap gap-2 pt-1">
+            <a href="/learn/jilianyun-vpn-vs-traditional/" class="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-nebula)] px-3 py-1.5 text-[11px] font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)]">
+              极连云加速VPN与传统VPN区别 →
+            </a>
+            <a href="/learn/jilianyun-ip-and-nodes/" class="rounded-lg border border-[var(--border-subtle)] bg-[var(--surface-nebula)] px-3 py-1.5 text-[11px] font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)]">
+              极连云IP与节点出口边界 →
+            </a>
+          </div>
+        </div>
+      )}
+
+      {provider.slug === 'guangnianti' && (
+        <div class="rounded-xl border border-[var(--tone-warning-border)] bg-[var(--tone-warning-bg)] p-4 text-xs leading-relaxed text-[var(--tone-warning-text)] space-y-1">
+          <div class="font-semibold">客户端兼容性重要核对提示</div>
+          <p>
+            第三方报告线索提示光年梯主推自研客户端，且对部分 Clash 旧内核存在解析限制。因此本站<strong>不默认其无条件支持所有 Clash 客户端</strong>，使用前请先核对订阅格式或短期实测。
+          </p>
+        </div>
+      )}
+
+      {provider.reviewReasons.length > 0 && (
+        <div class="rounded-xl border border-[var(--tone-danger-border)] bg-[var(--tone-danger-bg)] p-4 text-xs leading-relaxed text-[var(--tone-danger-text)] space-y-2">
+          <div class="font-semibold">人工复核 / 风险提示</div>
+          <div class="flex flex-wrap gap-2">
+            {provider.reviewReasons.map((r) => (
+              <span class="rounded border border-[var(--tone-danger-border)] bg-[var(--bg-primary)]/70 px-2.5 py-0.5 text-[11px] font-medium text-[var(--tone-danger-text)]">
+                {getReasonLabel(r)}
+              </span>
+            ))}
+          </div>
+          <p>
+            该条目已进入人工复核队列，暂不作为公开推荐。若看到同名复活站点，请勿向未核实地址充值。
+          </p>
+        </div>
+      )}
+    </header>
+
+    <!-- 结构化参数表（未知一律显示 待核实） -->
+    <section class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+      <div class="lg:col-span-7 atlas-card p-6 space-y-4">
+        <h2 class="text-lg font-bold text-[var(--text-primary)]">核心参数与证据状态</h2>
+        <dl class="divide-y divide-[var(--border-subtle)] text-xs">
+          {[
+            ['已验证官网', provider.officialUrl ?? '待核实（不将参考注册链接直接称为官网）'],
+            ['上次核验日期', provider.verifiedAt ?? '待核验'],
+            ['套餐与计费周期', provider.plans ? '见套餐表' : '待核实（未知不填 0）'],
+            ['流量规格 (GB)', provider.trafficGB ? `${provider.trafficGB} GB` : '待核实'],
+            ['覆盖地区', provider.regions ? provider.regions.join('、') : '待核实'],
+            ['线路架构', provider.lineTypes ? provider.lineTypes.join('、') : '待核实'],
+            ['支持协议', provider.protocols ? provider.protocols.join('、') : '待核实'],
+            ['同时在线设备限制', provider.deviceLimit ? String(provider.deviceLimit) : '待核实'],
+            ['退款政策', provider.refundPolicy ?? '待核实'],
+            ['本站多运营商实测', provider.testReports ? `${provider.testReports.score} 分` : '暂无足够样本（不打分）'],
+          ].map(([k, v]) => (
+            <div class="py-3 flex flex-col gap-1 sm:flex-row sm:justify-between">
+              <dt class="text-[var(--text-muted)]">{k}</dt>
+              <dd class="font-mono-tech text-[var(--text-primary)] sm:text-right">{v}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <div class="lg:col-span-5 space-y-6">
+        <div class="atlas-card p-6 space-y-3">
+          <h2 class="text-lg font-bold text-[var(--text-primary)]">客户端兼容性核对</h2>
+          {provider.clients ? (
+            <ul class="space-y-2.5 text-xs">
+              {provider.clients.map((c) => (
+                <li class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/75 p-3">
+                  <div class="flex items-center justify-between">
+                    <span class="font-semibold text-[var(--text-primary)]">{c.name}</span>
+                    <span class="font-mono-tech text-[11px] text-[var(--accent-cyan)]">
+                      {c.status === 'conditional' ? '存在限制线索' : c.status === 'supported' ? '支持' : '待核实'}
+                    </span>
+                  </div>
+                  {c.note && <p class="mt-1 text-[var(--text-muted)]">{c.note}</p>}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p class="text-xs text-[var(--text-muted)]">客户端支持列表待核实。</p>
+          )}
+        </div>
+
+        <div class="atlas-card p-6 space-y-3">
+          <h2 class="text-lg font-bold text-[var(--text-primary)]">信息来源与局限披露</h2>
+          <ul class="space-y-2 text-xs text-[var(--text-secondary)]">
+            {provider.sources.map((s) => (
+              <li class="rounded-lg bg-[var(--bg-primary)]/70 border border-[var(--border-subtle)] p-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="font-medium text-[var(--text-primary)]">{s.label}</span>
+                  <span class="font-mono-tech text-[10px] text-[var(--accent-aurora)]">
+                    {s.type === 'official' ? '官方/名录' : s.type === 'third_party' ? '第三方报告' : '本站实测'} · {s.date}
+                  </span>
+                </div>
+                {s.note && <p class="mt-1 text-[11px] text-[var(--text-muted)]">{s.note}</p>}
+              </li>
+            ))}
+          </ul>
+
+          <div class="pt-2 border-t border-[var(--border-subtle)] space-y-1.5 text-xs text-[var(--text-muted)]">
+            <div class="font-semibold text-[var(--text-secondary)]">局限性与风险边界：</div>
+            {provider.limitations.map((lim) => (
+              <p>• {lim}</p>
+            ))}
+          </div>
+
+          <div class="pt-2 text-xs">
+            <a href="/corrections/" class="text-[var(--accent-cyan)] hover:underline">
+              发现资料过时或错误？提交更正线索 →
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </article>
+</BaseLayout>

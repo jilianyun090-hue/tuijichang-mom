@@ -1,0 +1,348 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import NetworkAtlasHero from '@/components/NetworkAtlasHero';
+import QuickMatcher from '@/components/QuickMatcher';
+import ProviderBadge from '@/components/ProviderBadge';
+import {
+  allProviders,
+  faqClusters,
+  getPublicProviders,
+  getFeaturedProviders,
+} from '@/lib/data';
+import { articles } from '@/data/articles';
+import { clientGuides } from '@/data/clients';
+import { resourceItems } from '@/data/resources';
+import { buildItemListSchema, getSiteUrl } from '@/lib/seo';
+
+const siteUrl = getSiteUrl(Astro.site);
+const featuredTop3 = getFeaturedProviders();
+const publicListPreview = getPublicProviders().slice(0, 8);
+const featuredArticles = articles.slice(0, 6);
+const topFaqClusters = faqClusters.slice(0, 6);
+const previewResources = resourceItems.slice(0, 8);
+
+const homeSchema = buildItemListSchema(
+  siteUrl,
+  '机场推荐重点评测预览',
+  featuredTop3.map((p) => ({ name: p.name, path: `/providers/${p.slug}/` }))
+);
+---
+
+<BaseLayout
+  title="2026机场推荐与机场排行 · 梯子推荐与VPN推荐深度评测 — 机场推 jichangtui.mom"
+  description="机场推（jichangtui.mom）专注 2026机场推荐、机场排行天梯榜、梯子推荐与 VPN推荐深度评测。提供极连云、光年梯、大佬云等 56 家服务商透明档案、客户端兼容矩阵与专线原理科普。"
+  keywords="2026机场推荐,机场推荐,梯子推荐,VPN推荐,机场排行,机场天梯榜,极连云"
+  canonicalPath="/"
+  schemas={[homeSchema]}
+>
+  <!-- 1. 交互网络图 Hero（明确为示意非实时数据，首屏 H1 清晰可读） -->
+  <NetworkAtlasHero client:load />
+
+  <!-- 2. 快速选购问答 / 按需匹配器 -->
+  <section class="atlas-container py-12">
+    <QuickMatcher client:visible providers={allProviders} />
+  </section>
+
+  <!-- 3. 前三品牌 Bento（极连云、光年梯、大佬云，重点评测档案，无授权前使用文字标识） -->
+  <section class="atlas-container py-10 atlas-reveal">
+    <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between mb-6">
+      <div>
+        <span class="font-mono-tech text-xs text-[var(--accent-electric)] uppercase tracking-wider">
+          Featured Reviews · 编辑精选评测
+        </span>
+        <h2 class="text-2xl font-bold text-[var(--text-primary)] mt-1">重点评测品牌透明档案</h2>
+      </div>
+      <a href="/affiliate-disclosure/" class="text-xs text-[var(--text-muted)] hover:text-[var(--accent-cyan)] underline">
+        查看独立评测与收录声明
+      </a>
+    </div>
+
+    <div class="grid grid-cols-1 gap-5 lg:grid-cols-12">
+      {featuredTop3.map((p, idx) => (
+        <article
+          class={`atlas-card atlas-card-glow p-6 flex flex-col justify-between gap-5 ${
+            idx === 0 ? 'lg:col-span-6 border-[var(--border-strong)]' : 'lg:col-span-3'
+          }`}
+        >
+          <div class="space-y-4">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <ProviderBadge
+                  name={p.name}
+                  size={idx === 0 ? 'lg' : 'md'}
+                  accent={idx === 0 ? 'electric' : idx === 1 ? 'aurora' : 'cyan'}
+                />
+                <div>
+                  <div class="flex items-center gap-2">
+                    <span class="font-mono-tech text-xs text-[var(--accent-cyan)]">#{p.displayOrder}</span>
+                    <h3 class="text-lg font-bold text-[var(--text-primary)]">{p.name}</h3>
+                  </div>
+                  <span class="inline-block mt-0.5 rounded-full bg-[var(--tone-electric-bg)] border border-[#5271FF]/35 px-2 py-0.5 text-[11px] text-[var(--tone-electric-text)]">
+                    重点评测
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <p class="text-sm leading-relaxed text-[var(--text-secondary)]">
+              {p.summary}
+            </p>
+
+            <div class="rounded-xl bg-[var(--bg-primary)]/80 border border-[var(--border-subtle)] p-3 text-xs space-y-1.5">
+              <div class="flex justify-between">
+                <span class="text-[var(--text-muted)]">套餐价格 / 流量</span>
+                <span class="font-mono-tech text-[var(--text-primary)]">待核实</span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-[var(--text-muted)]">客户端兼容状态</span>
+                <span class="font-mono-tech text-[var(--text-primary)]">
+                  {p.slug === 'guangnianti' ? '存在 Clash 限制线索（待核对）' : '待本站实测'}
+                </span>
+              </div>
+              <div class="flex justify-between">
+                <span class="text-[var(--text-muted)]">本站实测评分</span>
+                <span class="font-mono-tech text-[var(--text-muted)]">样本不足（不打分）</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center gap-2.5 pt-2 border-t border-[var(--border-subtle)]">
+            <a
+              href={`/providers/${p.slug}/`}
+              class="flex-1 text-center rounded-xl bg-[var(--surface-elevated)] border border-[var(--border-subtle)] px-4 py-2.5 text-xs font-semibold text-[var(--text-primary)] hover:border-[var(--border-strong)] transition-colors"
+            >
+              查看完整实体档案
+            </a>
+            <a
+              href={`/compare/?ids=${p.slug}`}
+              class="rounded-xl border border-[var(--border-subtle)] px-3.5 py-2.5 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+            >
+              对比
+            </a>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- 4. 完整榜单预览 -->
+  <section class="atlas-container py-10">
+    <div class="atlas-card p-6 sm:p-8">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-6">
+        <div>
+          <h2 class="text-2xl font-bold text-[var(--text-primary)]">完整机场排行榜预览</h2>
+          <p class="text-xs text-[var(--text-muted)] mt-1">
+            支持在榜单页切换「编辑精选排序」与「客观数据榜」，自动隔离人工复核与停运风险条目。
+          </p>
+        </div>
+        <a
+          href="/rankings/"
+          class="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-cyan)] px-4 py-2 text-xs font-bold text-slate-950 hover:opacity-95 self-start"
+        >
+          进入完整双轨榜单 →
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {publicListPreview.map((p) => (
+          <a
+            href={`/providers/${p.slug}/`}
+            class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/75 p-4 hover:border-[var(--border-strong)] transition-colors flex items-center gap-3"
+          >
+            <ProviderBadge name={p.name} size="sm" accent={p.relationship === 'featured' ? 'electric' : 'neutral'} />
+            <div class="min-w-0">
+              <div class="truncate text-sm font-semibold text-[var(--text-primary)]">{p.name}</div>
+              <div class="text-[11px] text-[var(--text-muted)] font-mono-tech">
+                {p.relationship === 'featured' ? `精选 #${p.displayOrder}` : `收录 #${p.displayOrder} · 待核验`}
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. 场景入口 -->
+  <section class="atlas-container py-10">
+    <div class="mb-6">
+      <h2 class="text-2xl font-bold text-[var(--text-primary)]">按真实需求与搜索意图直达</h2>
+      <p class="text-xs text-[var(--text-muted)] mt-1">每个意图对应唯一 Canonical 专题页，避免重复内耗。</p>
+    </div>
+
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {[
+        { title: 'VPN 推荐 vs 机场订阅', href: '/recommend/vpn/', desc: '客观区分传统商业 VPN、HTTP/SOCKS5 代理与分流订阅。', tag: '概念辨析' },
+        { title: '梯子推荐（全平台）', href: '/recommend/ladder/', desc: 'Windows / macOS / iOS / Android 桌面与手机端选购。', tag: '全端入口' },
+        { title: '便宜与按量计费机场', href: '/recommend/budget/', desc: '月付、年付一次性实付额与不限时流量包对比。', tag: '预算控制' },
+        { title: '专线机场（IPLC / IEPL）', href: '/recommend/dedicated-line/', desc: '晚高峰稳定性、跨境办公与低延迟专线原理。', tag: '高阶线路' },
+        { title: 'ChatGPT / Claude 专题', href: '/recommend/ai-tools/', desc: 'AI 平台地区限制、出口 IP 纯净度与验证排查。', tag: 'AI 生产力' },
+        { title: '流媒体解锁核对', href: '/recommend/streaming/', desc: 'Netflix / Disney+ / TikTok 可用性判断与限制说明。', tag: '影音娱乐' },
+        { title: '优惠码与试用核验', href: '/coupons/', desc: '一元试用、免费试用风险检查与有效期核对。', tag: '试用避坑' },
+        { title: '稳定机场排查指南', href: '/recommend/stable/', desc: '连接成功率 30% + 晚高峰稳定性 25% 评估维度。', tag: '稳定性' },
+      ].map((item) => (
+        <a href={item.href} class="atlas-card atlas-card-glow p-5 flex flex-col justify-between gap-3">
+          <div>
+            <span class="font-mono-tech text-[11px] text-[var(--accent-cyan)]">{item.tag}</span>
+            <h3 class="mt-1 text-base font-bold text-[var(--text-primary)]">{item.title}</h3>
+            <p class="mt-1.5 text-xs leading-relaxed text-[var(--text-secondary)]">{item.desc}</p>
+          </div>
+          <span class="text-xs font-semibold text-[var(--accent-electric)]">进入专题 →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- 6. 深度测评与技术文章 -->
+  <section class="atlas-container py-10">
+    <div class="flex items-end justify-between mb-6">
+      <div>
+        <h2 class="text-2xl font-bold text-[var(--text-primary)]">深度测评与核心专题</h2>
+        <p class="text-xs text-[var(--text-muted)] mt-1">每篇前置直接答案、适用条件、局限性与证据来源。</p>
+      </div>
+      <a href="/reviews/" class="text-xs text-[var(--accent-cyan)] hover:underline">查看全部文章 →</a>
+    </div>
+
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+      {featuredArticles.map((art) => (
+        <a href={art.canonical} class="atlas-card atlas-card-glow p-5 flex flex-col justify-between gap-3">
+          <div>
+            <span class="rounded-md bg-[var(--bg-primary)] px-2 py-0.5 font-mono-tech text-[11px] text-[var(--accent-aurora)] border border-[var(--border-subtle)]">
+              {art.categoryLabel}
+            </span>
+            <h3 class="mt-2.5 text-base font-bold text-[var(--text-primary)] leading-snug">{art.title}</h3>
+            <p class="mt-2 text-xs leading-relaxed text-[var(--text-secondary)] line-clamp-3">{art.directAnswer}</p>
+          </div>
+          <div class="flex items-center justify-between text-[11px] text-[var(--text-muted)] pt-2 border-t border-[var(--border-subtle)]">
+            <span>{art.author}</span>
+            <span class="font-mono-tech">{art.updatedAt}</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- 7. 线路知识图谱 & 客户端矩阵 -->
+  <section class="atlas-container py-10 grid grid-cols-1 gap-6 lg:grid-cols-12">
+    <div class="lg:col-span-5 atlas-card p-6 space-y-4">
+      <div class="font-mono-tech text-xs text-[var(--accent-cyan)]">02 技术研究院 · 知识图谱</div>
+      <h2 class="text-xl font-bold text-[var(--text-primary)]">线路、协议与 IP 百科</h2>
+      <p class="text-xs leading-relaxed text-[var(--text-secondary)]">
+        厘清 VPN、HTTP/SOCKS5 代理、IPLC/IEPL 专线、BGP 中转与原生住宅 IP 的技术边界，避免被营销词汇误导。
+      </p>
+      <div class="space-y-2">
+        {[
+          { title: 'VPN、HTTP代理、SOCKS5 与机场订阅的区别', href: '/learn/vpn-vs-proxy-vs-airport/' },
+          { title: 'IPLC 与 IEPL 专线：和 BGP/CN2 中转有何不同', href: '/learn/iplc-vs-iepl/' },
+          { title: '原生 IP、住宅 IP 与机房 IP 风控对比', href: '/learn/proxy-ip-types/' },
+          { title: '机场晚高峰卡顿排查与流量倍率计算', href: '/learn/peak-hour-troubleshooting/' },
+        ].map((link) => (
+          <a
+            href={link.href}
+            class="block rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/80 px-4 py-2.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)]"
+          >
+            {link.title} →
+          </a>
+        ))}
+      </div>
+    </div>
+
+    <div class="lg:col-span-7 atlas-card p-6 space-y-4">
+      <div class="flex items-center justify-between">
+        <div>
+          <div class="font-mono-tech text-xs text-[var(--accent-electric)]">客户端兼容矩阵</div>
+          <h2 class="text-xl font-bold text-[var(--text-primary)] mt-0.5">主流跨平台客户端指南</h2>
+        </div>
+        <a href="/clients/" class="text-xs text-[var(--accent-cyan)] hover:underline">全部客户端 →</a>
+      </div>
+
+      <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+        {clientGuides.map((c) => (
+          <a
+            href={`/clients/${c.slug}/`}
+            class="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/80 p-4 hover:border-[var(--border-strong)] transition-colors"
+          >
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-sm font-bold text-[var(--text-primary)]">{c.name}</span>
+              <span class="font-mono-tech text-[10px] text-[var(--accent-cyan)]">{c.core}</span>
+            </div>
+            <div class="mt-1.5 text-[11px] text-[var(--text-muted)]">
+              平台：{c.platforms.join(' · ')}
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. 全球资源库预览 -->
+  <section class="atlas-container py-10">
+    <div class="flex items-end justify-between mb-5">
+      <div>
+        <h2 class="text-2xl font-bold text-[var(--text-primary)]">全球资源库（AI / 网站 / APP / 检测工具）</h2>
+        <p class="text-xs text-[var(--text-muted)] mt-1">仅收录官方合规入口，不提供盗版下载，不保证地区解锁。</p>
+      </div>
+      <a href="/resources/ai/" class="text-xs text-[var(--accent-cyan)] hover:underline">浏览资源库 →</a>
+    </div>
+
+    <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+      {previewResources.map((r) => (
+        <a
+          href={`/resources/${r.category}/`}
+          class="atlas-card p-4 hover:border-[var(--border-strong)] space-y-1.5"
+        >
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-bold text-[var(--text-primary)]">{r.name}</span>
+            <span class="font-mono-tech text-[10px] text-[var(--accent-aurora)]">{r.subCategory}</span>
+          </div>
+          <p class="text-xs text-[var(--text-secondary)] line-clamp-2">{r.description}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- 9. FAQ 主题聚类预览 -->
+  <section class="atlas-container py-10">
+    <div class="flex items-end justify-between mb-6">
+      <div>
+        <h2 class="text-2xl font-bold text-[var(--text-primary)]">189 问高频 FAQ 聚类</h2>
+        <p class="text-xs text-[var(--text-muted)] mt-1">同义问题合并至 14 个权威主题页锚点，避免薄页面重复。</p>
+      </div>
+      <a href="/faq/" class="text-xs text-[var(--accent-cyan)] hover:underline">查看全部 14 个主题 →</a>
+    </div>
+
+    <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {topFaqClusters.map((c) => (
+        <a href={c.canonical} class="atlas-card p-5 hover:border-[var(--border-strong)] space-y-2">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold text-[var(--text-primary)]">{c.title}</h3>
+            <span class="font-mono-tech text-xs text-[var(--accent-cyan)]">{c.questions.length} 问</span>
+          </div>
+          <p class="text-xs text-[var(--text-secondary)]">{c.description}</p>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- 10. 编辑政策与实测方法摘要 -->
+  <section class="atlas-container py-10">
+    <div class="atlas-card p-6 sm:p-8 bg-gradient-to-br from-[var(--surface-nebula)] to-[var(--bg-secondary)]">
+      <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-8 space-y-2">
+          <span class="font-mono-tech text-xs text-[var(--accent-cyan)]">EDITORIAL & METHODOLOGY</span>
+          <h2 class="text-xl font-bold text-[var(--text-primary)]">我们的实测评分权重与编辑透明准则</h2>
+          <p class="text-xs leading-relaxed text-[var(--text-secondary)]">
+            连接成功率 30% · 晚高峰稳定性 25% · 延迟与丢包 15% · 价格透明度 15% · 客户端兼容 10% · 客服与政策 5%。未完成三网样本采集前绝不打综合分；所有外部参考链接均使用 <code class="font-mono-tech">rel="nofollow noopener"</code>。
+          </p>
+        </div>
+        <div class="lg:col-span-4 flex flex-wrap gap-2.5 lg:justify-end">
+          <a href="/methodology/" class="rounded-xl bg-[var(--surface-elevated)] border border-[var(--border-subtle)] px-4 py-2.5 text-xs font-semibold text-[var(--text-primary)]">
+            阅读实测方法
+          </a>
+          <a href="/corrections/" class="rounded-xl border border-[var(--border-subtle)] px-4 py-2.5 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)]">
+            提交更正线索
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="jct-bg" x1="6" y1="6" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3E5BFF" />
+      <stop offset="52%" stop-color="#7C3AED" />
+      <stop offset="100%" stop-color="#20D9B5" />
+    </linearGradient>
+    <linearGradient id="jct-line" x1="16" y1="42" x2="48" y2="20" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#A7F3D0" />
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="16" fill="url(#jct-bg)" />
+  <path d="M18 42 L32 22 L46 30 M32 22 L44 44" stroke="url(#jct-line)" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" />
+  <circle cx="18" cy="42" r="4.5" fill="#FFFFFF" />
+  <circle cx="32" cy="22" r="5" fill="#FFFFFF" />
+  <circle cx="46" cy="30" r="4" fill="#A7F3D0" />
+  <circle cx="44" cy="44" r="4" fill="#FFFFFF" />
+</svg>

@@ -1,0 +1,36 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import CompareTool from '@/components/CompareTool';
+import { allProviders } from '@/lib/data';
+import { buildBreadcrumbSchema, getSiteUrl } from '@/lib/seo';
+
+const siteUrl = getSiteUrl(Astro.site);
+const schemas = [
+  buildBreadcrumbSchema(siteUrl, [
+    { name: '首页', path: '/' },
+    { name: '对比工具', path: '/compare/' },
+  ]),
+];
+---
+
+<BaseLayout
+  title="机场服务商横向对比工具（最多 4 家）· Network Atlas"
+  description="支持最多 4 家服务商横向比对价格、流量、每 GB 成本、年付一次性实付金额、客户端兼容性与未知参数披露。"
+  canonicalPath="/compare/"
+  schemas={schemas}
+>
+  <section class="atlas-container py-10 space-y-8">
+    <nav aria-label="面包屑导航" class="text-xs text-[var(--text-muted)]">
+      <a href="/" class="hover:text-[var(--accent-cyan)]">首页</a> / <span class="text-[var(--text-primary)]">横向对比工具</span>
+    </nav>
+
+    <header class="space-y-3 max-w-3xl">
+      <h1 class="text-3xl sm:text-4xl font-bold text-[var(--text-primary)]">服务商横向对比工具</h1>
+      <p class="text-sm text-[var(--text-secondary)]">
+        最多同时对比 4 家服务商。所有年付折算均同步展示实际一次性支付金额；未核实参数一律标为「待核实」，绝不填 0 或估算。
+      </p>
+    </header>
+
+    <CompareTool client:load providers={allProviders} />
+  </section>
+</BaseLayout>
