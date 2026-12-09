@@ -20,6 +20,16 @@ const publicListPreview = getPublicProviders().slice(0, 8);
 const featuredArticles = articles.slice(0, 6);
 const topFaqClusters = faqClusters.slice(0, 6);
 const previewResources = resourceItems.slice(0, 8);
+const totalCount = allProviders.length;
+
+function getEntryPlanText(p: (typeof allProviders)[number]): string {
+  if (!p.plans || p.plans.length === 0) return '待核实';
+  const monthly = p.plans.filter((pl) => pl.billingCycle === '月付' && pl.price !== null);
+  const target = monthly.sort((a, b) => (a.price ?? 9999) - (b.price ?? 9999))[0] ?? p.plans[0];
+  if (target.price === null) return '试用 / 待核实';
+  const suffix = target.billingCycle === '月付' ? '/月' : target.billingCycle === '年付' ? '/年' : '';
+  return `¥${target.price}${suffix} · ${target.trafficGB ? `${target.trafficGB}GB` : ''}`;
+}
 
 const homeSchema = buildItemListSchema(
   siteUrl,
@@ -30,8 +40,8 @@ const homeSchema = buildItemListSchema(
 
 <BaseLayout
   title="2026机场推荐与机场排行 · 梯子推荐与VPN推荐深度评测 — 机场推 jichangtui.mom"
-  description="机场推（jichangtui.mom）专注 2026机场推荐、机场排行天梯榜、梯子推荐与 VPN推荐深度评测。提供极连云、光年梯、大佬云等 56 家服务商透明档案、客户端兼容矩阵与专线原理科普。"
-  keywords="2026机场推荐,机场推荐,梯子推荐,VPN推荐,机场排行,机场天梯榜,极连云"
+  description={`机场推（jichangtui.mom）专注 2026机场推荐、机场排行天梯榜、梯子推荐与 VPN推荐深度评测。提供极连云、光年梯、快狸、大佬云等 ${totalCount} 家服务商透明档案、套餐对比与专线原理科普。`}
+  keywords="2026机场推荐,机场推荐,梯子推荐,VPN推荐,机场排行,机场天梯榜,极连云,光年梯,快狸"
   canonicalPath="/"
   schemas={[homeSchema]}
 >
@@ -89,17 +99,17 @@ const homeSchema = buildItemListSchema(
             </p>
 
             <div class="rounded-xl bg-[var(--bg-primary)]/80 border border-[var(--border-subtle)] p-3 text-xs space-y-1.5">
-              <div class="flex justify-between">
-                <span class="text-[var(--text-muted)]">套餐价格 / 流量</span>
-                <span class="font-mono-tech text-[var(--text-primary)]">待核实</span>
+              <div class="flex justify-between gap-2">
+                <span class="text-[var(--text-muted)]">月付起步 / 流量</span>
+                <span class="font-mono-tech text-[var(--text-primary)]">{getEntryPlanText(p)}</span>
               </div>
-              <div class="flex justify-between">
-                <span class="text-[var(--text-muted)]">客户端兼容状态</span>
-                <span class="font-mono-tech text-[var(--text-primary)]">
-                  {p.slug === 'guangnianti' ? '存在 Clash 限制线索（待核对）' : '待本站实测'}
+              <div class="flex justify-between gap-2">
+                <span class="text-[var(--text-muted)]">优惠码 / 客户端</span>
+                <span class="font-mono-tech text-[var(--text-primary)] truncate">
+                  {p.couponCode ? `${p.couponCode}` : p.slug === 'guangnianti' ? '存在 Clash 限制线索' : '待实测'}
                 </span>
               </div>
-              <div class="flex justify-between">
+              <div class="flex justify-between gap-2">
                 <span class="text-[var(--text-muted)]">本站实测评分</span>
                 <span class="font-mono-tech text-[var(--text-muted)]">样本不足（不打分）</span>
               </div>
@@ -152,8 +162,8 @@ const homeSchema = buildItemListSchema(
             <ProviderBadge name={p.name} size="sm" accent={p.relationship === 'featured' ? 'electric' : 'neutral'} />
             <div class="min-w-0">
               <div class="truncate text-sm font-semibold text-[var(--text-primary)]">{p.name}</div>
-              <div class="text-[11px] text-[var(--text-muted)] font-mono-tech">
-                {p.relationship === 'featured' ? `精选 #${p.displayOrder}` : `收录 #${p.displayOrder} · 待核验`}
+              <div class="text-[11px] text-[var(--text-muted)] font-mono-tech truncate">
+                #{p.displayOrder} · {getEntryPlanText(p)}
               </div>
             </div>
           </a>

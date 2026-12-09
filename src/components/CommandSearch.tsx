@@ -120,7 +120,7 @@ export default function CommandSearch({ items }: CommandSearchProps) {
         </div>
 
         <div className="flex items-center justify-between border-t border-[var(--border-subtle)] bg-[var(--bg-primary)]/60 px-4 py-2 text-[11px] text-[var(--text-muted)]">
-          <span>支持检索 56 家服务商、专题文章、客户端与 189 问 FAQ</span>
+          <span>支持检索 57 家服务商、专题文章、客户端与 189 问 FAQ</span>
           <span className="font-mono-tech">ESC 关闭</span>
         </div>
       </div>

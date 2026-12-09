@@ -44,8 +44,47 @@ export default function QuickMatcher({ providers }: QuickMatcherProps) {
   }, [budget, os, purpose, linePref]);
 
   const topCandidates = useMemo(() => {
-    return providers.filter((p) => p.relationship === 'featured').slice(0, 3);
-  }, [providers]);
+    const eligible = providers
+      .filter((p) => p.status !== 'review_required' && p.status !== 'suspended_reported' && p.plans && p.plans.length > 0)
+      .filter((p) => {
+        if (budget === 'payg') {
+          return p.plans?.some((pl) => pl.billingCycle === '不限时');
+        }
+        if (budget === 'low') {
+          return p.plans?.some((pl) => pl.billingCycle === '月付' && pl.price !== null && pl.price <= 16);
+        }
+        return true;
+      })
+      .filter((p) => {
+        if (linePref === 'dedicated') {
+          return p.lineTypes?.some((lt) => /IPLC|IEPL|专线/i.test(lt));
+        }
+        if (linePref === 'transit') {
+          return p.lineTypes?.some((lt) => /BGP|中转/i.test(lt));
+        }
+        return true;
+      })
+      .sort((a, b) => a.displayOrder - b.displayOrder);
+
+    const list = eligible.length >= 3 ? eligible : providers.filter((p) => p.status !== 'review_required' && p.status !== 'suspended_reported' && p.plans);
+    return list.slice(0, 3);
+  }, [providers, budget, linePref]);
+
+  const verifiedPlanCount = useMemo(
+    () => providers.filter((p) => p.plans && p.plans.length > 0).length,
+    [providers]
+  );
+
+  const getCandidateSummary = (p: ProviderRecord) => {
+    if (!p.plans || p.plans.length === 0) return '待核实参数';
+    if (budget === 'payg') {
+      const payg = p.plans.find((pl) => pl.billingCycle === '不限时');
+      if (payg && payg.price !== null) return `不限时 ¥${payg.price} / ${payg.trafficGB ?? '?'}GB`;
+    }
+    const monthly = p.plans.find((pl) => pl.billingCycle === '月付' && pl.price !== null);
+    if (monthly) return `¥${monthly.price}/月 · ${monthly.trafficGB ?? '?'}GB`;
+    return `${p.plans.length} 档套餐已收录`;
+  };
 
   return (
     <div className="atlas-card p-6 sm:p-8">
@@ -133,7 +172,7 @@ export default function QuickMatcher({ providers }: QuickMatcherProps) {
         <div className="lg:col-span-7 rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)]/80 p-4 space-y-3">
           <div className="flex items-center justify-between gap-2">
             <span className="text-xs font-mono-tech text-[var(--accent-aurora)]">
-              当前重点评测样本库（待补充实测样本后将开放全库参数筛选）
+              按当前筛选条件匹配的推荐档案（已补全 {verifiedPlanCount} 家套餐）
             </span>
           </div>
 
@@ -144,10 +183,10 @@ export default function QuickMatcher({ providers }: QuickMatcherProps) {
                 href={`/providers/${p.slug}/`}
                 className="flex items-center gap-2.5 rounded-xl border border-[var(--border-subtle)] bg-[var(--surface-nebula)] p-3 hover:border-[var(--border-strong)] transition-colors"
               >
-                <ProviderBadge name={p.name} size="sm" accent="electric" />
+                <ProviderBadge name={p.name} size="sm" accent={p.relationship === 'featured' ? 'electric' : 'cyan'} />
                 <div className="min-w-0">
                   <div className="truncate text-sm font-semibold text-[var(--text-primary)]">{p.name}</div>
-                  <div className="text-[11px] text-[var(--text-muted)]">重点评测 · 待核实参数</div>
+                  <div className="text-[11px] text-[var(--text-muted)] truncate">{getCandidateSummary(p)}</div>
                 </div>
               </a>
             ))}
@@ -156,7 +195,7 @@ export default function QuickMatcher({ providers }: QuickMatcherProps) {
           <div className="flex items-start gap-2 rounded-lg bg-[var(--tone-warning-bg)] border border-[var(--tone-warning-border)] px-3 py-2 text-xs text-[var(--tone-warning-text)]">
             <AlertCircle className="w-4 h-4 shrink-0 mt-0.5 text-[var(--status-warning)]" />
             <span>
-              透明说明：当前全库 56 家服务商的实时价格、流量与三网测速样本尚在核验中（未知字段为 null），暂不虚构精确数值匹配，请点击品牌档案核对已知线索。
+              透明说明：全库 {providers.length} 家服务商中已有 {verifiedPlanCount} 家补全套餐与线路资料；三网多时段独立测速样本仍在采集中，未实测前综合分保持「待实测」。
             </span>
           </div>
         </div>

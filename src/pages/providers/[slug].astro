@@ -178,9 +178,10 @@ if (matchedArticle) {
         <dl class="divide-y divide-[var(--border-subtle)] text-xs">
           {[
             ['已验证官网', provider.officialUrl ?? '待核实（不将参考注册链接直接称为官网）'],
-            ['上次核验日期', provider.verifiedAt ?? '待核验'],
-            ['套餐与计费周期', provider.plans ? '见套餐表' : '待核实（未知不填 0）'],
-            ['流量规格 (GB)', provider.trafficGB ? `${provider.trafficGB} GB` : '待核实'],
+            ['上次核验日期', provider.verifiedAt ? `${provider.verifiedAt}（已核对公开套餐与入口，实测待补）` : '待核验'],
+            ['优惠码 / 折扣', provider.couponCode ? `${provider.couponCode}${provider.couponNote ? `（${provider.couponNote}）` : ''}` : (provider.couponNote ?? '暂无专属优惠码')],
+            ['套餐与计费周期', provider.plans ? (provider.billingCycle ? `${provider.billingCycle.join(' / ')}（见下方套餐表）` : '见下方完整套餐表') : '待核实（未知不填 0）'],
+            ['起步月流量规格', provider.trafficGB ? `${provider.trafficGB} GB/月` : '待核实'],
             ['覆盖地区', provider.regions ? provider.regions.join('、') : '待核实'],
             ['线路架构', provider.lineTypes ? provider.lineTypes.join('、') : '待核实'],
             ['支持协议', provider.protocols ? provider.protocols.join('、') : '待核实'],
@@ -249,6 +250,74 @@ if (matchedArticle) {
         </div>
       </div>
     </section>
+
+    {provider.plans && provider.plans.length > 0 && (
+      <section class="atlas-card p-6 space-y-4">
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-[var(--border-subtle)] pb-4">
+          <div>
+            <h2 class="text-lg font-bold text-[var(--text-primary)]">{provider.name} 完整套餐价格表</h2>
+            <p class="text-xs text-[var(--text-muted)] mt-0.5">
+              共收录 {provider.plans.length} 档套餐 · 实际结算价格与优惠以官网后台实时页面为准
+            </p>
+          </div>
+
+          {(provider.couponCode || provider.couponNote) && (
+            <div class="flex flex-wrap items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-primary)]/85 px-3.5 py-2 text-xs">
+              <span class="text-[var(--text-muted)]">优惠信息：</span>
+              {provider.couponCode && (
+                <code class="rounded bg-[var(--tone-electric-bg)] border border-[#5271FF]/40 px-2 py-0.5 font-mono-tech font-bold text-[var(--tone-electric-text)]">
+                  {provider.couponCode}
+                </code>
+              )}
+              {provider.couponNote && (
+                <span class="text-[var(--accent-cyan)]">{provider.couponNote}</span>
+              )}
+            </div>
+          )}
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full min-w-[620px] text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-[var(--border-subtle)] text-[var(--text-muted)]">
+                <th class="py-3 pr-4 font-semibold">套餐名称</th>
+                <th class="py-3 pr-4 font-semibold">价格</th>
+                <th class="py-3 pr-4 font-semibold">计费周期</th>
+                <th class="py-3 pr-4 font-semibold">流量配额</th>
+                <th class="py-3 font-semibold">特性与适用人群</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-[var(--border-subtle)]">
+              {provider.plans.map((plan) => {
+                const priceDisplay =
+                  plan.price === null
+                    ? '免费/低价试用'
+                    : plan.billingCycle === '月付'
+                      ? `¥${plan.price}/月`
+                      : plan.billingCycle === '年付'
+                        ? `¥${plan.price}/年`
+                        : `¥${plan.price}`;
+                const trafficDisplay =
+                  plan.trafficGB === null
+                    ? '限量体验'
+                    : plan.billingCycle === '不限时' || plan.billingCycle === '试用' || (plan.note && plan.note.includes('GB/年'))
+                      ? `${plan.trafficGB} GB`
+                      : `${plan.trafficGB} GB/月`;
+                return (
+                  <tr class="hover:bg-[var(--bg-primary)]/50 transition-colors">
+                    <td class="py-3.5 pr-4 font-semibold text-[var(--text-primary)] whitespace-nowrap">{plan.name}</td>
+                    <td class="py-3.5 pr-4 font-mono-tech font-semibold text-[var(--accent-cyan)] whitespace-nowrap">{priceDisplay}</td>
+                    <td class="py-3.5 pr-4 text-[var(--text-secondary)] whitespace-nowrap">{plan.billingCycle}</td>
+                    <td class="py-3.5 pr-4 font-mono-tech text-[var(--text-primary)] whitespace-nowrap">{trafficDisplay}</td>
+                    <td class="py-3.5 text-[var(--text-secondary)] leading-relaxed">{plan.note ?? '待核实'}</td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        </div>
+      </section>
+    )}
 
     {matchedArticle && (
       <section class="pt-6 border-t border-[var(--border-subtle)] grid grid-cols-1 gap-8 lg:grid-cols-12">

@@ -4,13 +4,14 @@ import re
 from pathlib import Path
 from urllib.parse import urlparse
 
-ROOT = Path('/Users/macbook/Desktop/未命名文件夹')
+ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / 'data' / 'raw'
 OUT_DATA = ROOT / 'src' / 'data'
 OUT_DATA.mkdir(parents=True, exist_ok=True)
 
 # 1. 解析并清洗 providers.json & logo-candidates.json
 providers_raw = json.loads((RAW / 'providers.json').read_text(encoding='utf-8'))
+details_raw = json.loads((RAW / 'provider-details.json').read_text(encoding='utf-8'))
 logos_raw = json.loads((RAW / 'logo-candidates.json').read_text(encoding='utf-8'))
 logo_map = {item[0].strip().lower(): item[1].strip() for item in logos_raw}
 
@@ -71,6 +72,7 @@ slug_overrides = {
     '可达加速器': 'keda',
     '神行加速': 'shenxing',
     '龙猫云': 'longmaoyun',
+    '拼好连': 'pinhaolian',
 }
 
 # 统计域名出现次数以识别重复域名
@@ -182,13 +184,42 @@ for p in providers_raw:
 
     if reasons:
         status = 'suspended_reported' if 'reported_shutdown' in reasons else 'review_required'
-    elif p['placement'] == 'sponsored':
+    elif p['placement'] in ('sponsored', 'featured'):
         status = 'active_partner'
     else:
         status = 'pending_verification'
 
     logo_candidate = logo_map.get(name.lower()) or logo_map.get(name.replace('机场', '').replace('加速器', '').lower())
     note_info = known_notes.get(slug, {})
+    detail_info = details_raw.get(name, {})
+    has_details = bool(detail_info) and not reasons and slug not in ('naiyun', 'yinyun')
+    relationship = 'featured' if p['placement'] in ('sponsored', 'featured') else 'directory'
+    publish_link = False if reasons else bool(p.get('publishLink', False))
+    verified_at = '2026-12-09' if has_details else None
+
+    merged_aliases = list(dict.fromkeys([
+        *(note_info.get('aliases') or []),
+        *(detail_info.get('aliases') or []),
+    ]))
+
+    if detail_info:
+        sources = [
+            {'label': f'业主提供最新套餐与入口资料（排序 #{p["displayOrder"]}）', 'type': 'official', 'date': '2026-12-09'},
+            *[s for s in note_info.get('sources', []) if s.get('type') != 'official'],
+        ]
+    else:
+        sources = note_info.get(
+            'sources',
+            [{'label': '业主提供初始名录', 'type': 'official', 'date': '2026-12-08'}],
+        )
+
+    default_limitations = [
+        '本站尚未完成三网（电信/联通/移动）晚高峰独立测速，暂不给出综合实测评分。',
+        '参考注册链接仅作导航记录，不代表“已验证官网”，购买前请先月付验证本地网络表现。',
+    ] if has_details else [
+        '当前处于待核验状态，未知参数保持 null，不作猜测填充。',
+        '推广链接默认不公开直跳或仅标注待核验。',
+    ]
 
     record = {
         'id': f'prov-{p["displayOrder"]:03d}',
@@ -199,39 +230,32 @@ for p in providers_raw:
         'logoLicenseVerified': False,
         'registrationUrl': reg_url,
         'officialUrl': None,
-        'relationship': p['placement'],  # 'sponsored' | 'directory'
+        'couponCode': detail_info.get('couponCode'),
+        'couponNote': detail_info.get('couponNote'),
+        'relationship': relationship,  # 'featured' | 'directory'
         'displayOrder': p['displayOrder'],
-        'publishLink': bool(p.get('publishLink', False)),
+        'publishLink': publish_link,
         'status': status,
         'reviewReasons': reasons,
-        'verifiedAt': None,
-        'summary': note_info.get(
+        'verifiedAt': verified_at,
+        'summary': detail_info.get('summary') or note_info.get(
             'summary',
             f'{name} 已收录于机场推（jichangtui.mom）品牌档案索引，当前处于资料核验队列中；套餐价格、协议支持与晚高峰表现待实测确认。',
         ),
-        'aliases': note_info.get('aliases', []),
-        'sources': note_info.get(
-            'sources',
-            [{'label': '业主提供初始名录', 'type': 'official', 'date': '2026-12-08'}],
-        ),
-        'plans': None,
-        'currency': None,
-        'billingCycle': None,
-        'trafficGB': None,
-        'regions': None,
-        'lineTypes': None,
-        'protocols': p.get('protocols'),
-        'clients': note_info.get('clients'),
-        'refundPolicy': None,
-        'deviceLimit': None,
+        'aliases': merged_aliases,
+        'sources': sources,
+        'plans': detail_info.get('plans'),
+        'currency': detail_info.get('currency'),
+        'billingCycle': detail_info.get('billingCycle'),
+        'trafficGB': detail_info.get('trafficGB'),
+        'regions': detail_info.get('regions'),
+        'lineTypes': detail_info.get('lineTypes'),
+        'protocols': detail_info.get('protocols') or p.get('protocols'),
+        'clients': detail_info.get('clients') or note_info.get('clients'),
+        'refundPolicy': detail_info.get('refundPolicy'),
+        'deviceLimit': detail_info.get('deviceLimit'),
         'testReports': None,
-        'limitations': note_info.get(
-            'limitations',
-            [
-                '当前处于待核验状态，未知参数保持 null，不作猜测填充。',
-                '推广链接默认不公开直跳或仅标注待核验。',
-            ],
-        ),
+        'limitations': detail_info.get('limitations') or note_info.get('limitations') or default_limitations,
     }
     cleaned_providers.append(record)
     if reasons:
@@ -399,7 +423,7 @@ def generate_answer(q: str, cid: str) -> str:
     if cid == 'ip':
         return '机房 IP 成本低但容易触发流媒体或 AI 风控；原生 IP 指广播归属地与实际机房一致的 IP；住宅 IP 来自家庭宽带运营商，风控率更低但价格和带宽通常受限。'
     if cid == 'credibility':
-        return '评估榜单可信度时，应重点查看是否区分“合作推广排序”与“客观实测数据”，是否公布测试样本数、多运营商基线及未知项说明，而非仅看单次高带宽截图。'
+        return '评估榜单可信度时，应重点查看是否区分“编辑精选排序”与“客观实测数据”，是否公布测试样本数、多运营商基线及未知项说明，而非仅看单次高带宽截图。'
     return '建议结合本地网络运营商（电信/联通/移动）、常用设备系统与主要用途（办公/AI/流媒体）进行匹配，并通过短周期实测验证晚高峰连接成功率与稳定性。'
 
 for idx, q in enumerate(questions, 1):

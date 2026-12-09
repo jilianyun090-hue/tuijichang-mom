@@ -13,7 +13,18 @@ export default function RankingsBoard({ providers, pageType = 'rankings' }: Rank
   const [mode, setMode] = useState<'featured' | 'objective'>('featured');
   const [objectiveSort, setObjectiveSort] = useState<'score' | 'name' | 'verified'>('score');
   const [statusFilter, setStatusFilter] = useState<'public' | 'all'>('public');
-  const [selectedSlugs, setSelectedSlugs] = useState<string[]>(['jilianyun', 'guangnianti', 'dalaoyun']);
+  const [selectedSlugs, setSelectedSlugs] = useState<string[]>(['jilianyun', 'guangnianti', 'kuaili']);
+
+  const getEntryLabel = (p: ProviderRecord): string => {
+    if (!p.plans || p.plans.length === 0) return '待核实';
+    const monthly = p.plans
+      .filter((pl) => pl.billingCycle === '月付' && pl.price !== null)
+      .sort((a, b) => (a.price ?? 9999) - (b.price ?? 9999));
+    const target = monthly[0] ?? p.plans[0];
+    if (target.price === null) return '试用 / 待核实';
+    const suffix = target.billingCycle === '月付' ? '/月' : target.billingCycle === '年付' ? '/年' : '';
+    return `¥${target.price}${suffix}${target.trafficGB ? ` (${target.trafficGB}GB)` : ''}`;
+  };
 
   const filteredList = useMemo(() => {
     const base = providers.filter((p) => {
@@ -124,7 +135,7 @@ export default function RankingsBoard({ providers, pageType = 'rankings' }: Rank
         {mode === 'featured' ? (
           <span>
             <strong className="text-[var(--accent-electric)]">编辑精选排序说明：</strong>
-            前三位为重点追踪评测品牌（极连云、光年梯、大佬云），其余服务商按收录顺序排列，存在异常线索的条目默认隔离不公开。
+            前八位重点序列依次为极连云、光年梯、快狸、大佬云、速界、瞬云、环球梯、神行加速，其余服务商随机排列；存在异常线索或停运风险的条目默认隔离不公开。
           </span>
         ) : (
           <span>
@@ -195,7 +206,10 @@ export default function RankingsBoard({ providers, pageType = 'rankings' }: Rank
                   </p>
 
                   <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-[var(--text-muted)] font-mono-tech">
-                    <span>月付起步: {p.plans?.[0]?.price ? `¥${p.plans[0].price}` : '待核实'}</span>
+                    <span>起步套餐: {getEntryLabel(p)}</span>
+                    {p.couponCode && (
+                      <span className="text-[var(--accent-cyan)]">优惠码: {p.couponCode}</span>
+                    )}
                     <span>实测评分: {p.testReports?.score ?? '待实测 (样本不足)'}</span>
                     <span>核验状态: {p.verifiedAt ?? '待核验'}</span>
                   </div>

@@ -8,7 +8,7 @@ interface CompareToolProps {
 }
 
 export default function CompareTool({ providers }: CompareToolProps) {
-  const [selectedSlugs, setSelectedSlugs] = useState<string[]>(['jilianyun', 'guangnianti', 'dalaoyun']);
+  const [selectedSlugs, setSelectedSlugs] = useState<string[]>(['jilianyun', 'guangnianti', 'kuaili', 'dalaoyun']);
   const [billingFilter, setBillingFilter] = useState<'all' | 'monthly' | 'yearly' | 'payg'>('all');
   const [clientFilter, setClientFilter] = useState<string>('all');
 
@@ -47,11 +47,39 @@ export default function CompareTool({ providers }: CompareToolProps) {
     setSelectedSlugs((prev) => prev.filter((s) => s !== slug));
   };
 
+  const getMatchingPlan = (p: ProviderRecord) => {
+    if (!p.plans || p.plans.length === 0) return null;
+    if (billingFilter === 'monthly') {
+      return p.plans.find((pl) => pl.billingCycle === '月付' && pl.price !== null) ?? null;
+    }
+    if (billingFilter === 'yearly') {
+      return p.plans.find((pl) => pl.billingCycle === '年付' && pl.price !== null) ?? null;
+    }
+    if (billingFilter === 'payg') {
+      return p.plans.find((pl) => pl.billingCycle === '不限时' && pl.price !== null) ?? null;
+    }
+    return p.plans.find((pl) => pl.billingCycle === '月付' && pl.price !== null) ?? p.plans[0];
+  };
+
   const computeCostPerGB = (p: ProviderRecord) => {
-    if (!p.plans || p.plans.length === 0) return '待核实';
-    const first = p.plans[0];
-    if (first.price === null || first.trafficGB === null || first.trafficGB === 0) return '待核实';
-    return `¥${(first.price / first.trafficGB).toFixed(2)} / GB`;
+    const plan = getMatchingPlan(p);
+    if (!plan || plan.price === null || plan.trafficGB === null || plan.trafficGB === 0) return '待核实';
+    if (plan.billingCycle === '年付') {
+      // 年付按月折算对比单价（注：若为年总流量如 1000GB/年 则按年流量计算）
+      const isYearlyPool = Boolean(plan.note && plan.note.includes('GB/年'));
+      const totalTraffic = isYearlyPool ? plan.trafficGB : plan.trafficGB * 12;
+      return `¥${(plan.price / totalTraffic).toFixed(2)} / GB`;
+    }
+    return `¥${(plan.price / plan.trafficGB).toFixed(2)} / GB`;
+  };
+
+  const formatEntryPlan = (p: ProviderRecord) => {
+    const plan = getMatchingPlan(p);
+    if (!plan) return '该周期暂无 / 待核实';
+    if (plan.price === null) return `${plan.name}（免费/低价试用）`;
+    const suffix = plan.billingCycle === '月付' ? '/月' : plan.billingCycle === '年付' ? '/年' : '';
+    const trafficUnit = plan.billingCycle === '不限时' || (plan.note && plan.note.includes('GB/年')) ? 'GB' : 'GB/月';
+    return `${plan.name} · ¥${plan.price}${suffix} / ${plan.trafficGB ?? '?'} ${trafficUnit}`;
   };
 
   const formatAnnualDisplay = (p: ProviderRecord) => {
@@ -173,10 +201,29 @@ export default function CompareTool({ providers }: CompareToolProps) {
             </tr>
 
             <tr>
-              <td className="p-4 font-medium text-[var(--text-secondary)]">入门价格 / 流量</td>
+              <td className="p-4 font-medium text-[var(--text-secondary)]">对应周期起步套餐</td>
               {compared.map((p) => (
                 <td key={p.id} className="p-4 text-[var(--text-primary)]">
-                  {p.plans?.[0]?.price ? `¥${p.plans[0].price} / ${p.plans[0].trafficGB ?? '?'} GB` : '待核实'}
+                  {formatEntryPlan(p)}
+                </td>
+              ))}
+            </tr>
+
+            <tr>
+              <td className="p-4 font-medium text-[var(--text-secondary)]">优惠码 / 折扣</td>
+              {compared.map((p) => (
+                <td key={p.id} className="p-4 text-[var(--accent-cyan)] font-mono-tech">
+                  {p.couponCode ? `${p.couponCode}${p.couponNote ? ` (${p.couponNote})` : ''}` : (p.couponNote ?? '无')}
+                </td>
+              ))}
+            </tr>
+
+            <tr>
+              <td className="p-4 font-medium text-[var(--text-secondary)]">线路架构与协议</td>
+              {compared.map((p) => (
+                <td key={p.id} className="p-4 text-[var(--text-secondary)]">
+                  <div>{p.lineTypes ? p.lineTypes.join(' · ') : '待核实'}</div>
+                  {p.protocols && <div className="mt-1 font-mono-tech text-[11px] text-[var(--text-muted)]">协议：{p.protocols.join(' / ')}</div>}
                 </td>
               ))}
             </tr>

@@ -37,7 +37,7 @@ const NAV_GROUPS: NavGroup[] = [
       { title: '按需选购器', href: '/recommend/', note: '按预算、系统与线路偏好匹配' },
       { title: '机场梯子横向对比', href: '/compare/', note: '最多 4 家横向比对每 GB 成本', badge: '交互' },
       { title: '优惠与试用核验', href: '/coupons/', note: '有效期、限制与防坑核查' },
-      { title: '56 家品牌档案索引', href: '/providers/', note: '极连云 / 光年梯 / 大佬云实体页', badge: '56家' },
+      { title: '57 家品牌档案索引', href: '/providers/', note: '极连云 / 光年梯 / 快狸 / 大佬云实体页', badge: '57家' },
     ],
   },
   {

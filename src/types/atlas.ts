@@ -46,6 +46,8 @@ export interface ProviderRecord {
   logoLicenseVerified: boolean;
   registrationUrl: string;
   officialUrl: string | null;
+  couponCode?: string | null;
+  couponNote?: string | null;
   relationship: ProviderRelationship;
   displayOrder: number;
   publishLink: boolean;

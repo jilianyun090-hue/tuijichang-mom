@@ -135,7 +135,7 @@ export default function NetworkAtlasHero() {
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Activity className="w-4 h-4 text-[var(--accent-aurora)]" />
-                56 家品牌档案 · 189 问 FAQ
+                57 家品牌档案 · 189 问 FAQ
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Layers className="w-4 h-4 text-[var(--accent-electric)]" />
