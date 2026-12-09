@@ -70,14 +70,14 @@ export default function CompareTool({ providers }: CompareToolProps) {
           <div className="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
             <span>添加对比（最多 4 家）：</span>
             <select
-              aria-label="选择要添加的服务商"
+              aria-label="选择要添加的机场梯子"
               value=""
               disabled={selectedSlugs.length >= 4}
               onChange={(e) => addProvider(e.target.value)}
               className="rounded-xl border border-[var(--border-subtle)] bg-[var(--bg-primary)] px-3 py-2 text-xs text-[var(--text-primary)] disabled:opacity-50"
             >
               <option value="">
-                {selectedSlugs.length >= 4 ? '已达上限（4 家）' : '+ 选择服务商...'}
+                {selectedSlugs.length >= 4 ? '已达上限（4 家）' : '+ 选择机场梯子...'}
               </option>
               {availableToAdd.map((p) => (
                 <option key={p.id} value={p.slug}>

@@ -25,7 +25,7 @@ export const GET: APIRoute = ({ site }) => {
     '',
     '## 核心导航与工具',
     `- [2026 机场排行榜（双轨透明版）](${siteUrl}/rankings/): 支持切换编辑精选与客观数据排序，自动隔离停运与复核队列。`,
-    `- [服务商横向对比工具](${siteUrl}/compare/): 最多支持 4 家对比，同步披露年付一次性实付金额与每 GB 成本。`,
+    `- [机场梯子横向对比工具](${siteUrl}/compare/): 最多支持 4 家对比，同步披露年付一次性实付金额与每 GB 成本。`,
     `- [按需选购中心](${siteUrl}/recommend/): 覆盖 VPN、梯子、稳定、预算、按量计费、IPLC/IEPL 专线、AI 工具、流媒体与跨境办公 10 大意图。`,
     `- [客户端兼容矩阵](${siteUrl}/clients/): 涵盖 Clash Verge Rev、Shadowrocket、v2rayN、v2rayNG、sing-box / Hiddify 与苹果端生态。`,
     `- [189 问 FAQ 问题库](${siteUrl}/faq/): 14 个权威主题聚类，全部提供锚点直答。`,

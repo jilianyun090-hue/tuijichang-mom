@@ -35,7 +35,7 @@ const NAV_GROUPS: NavGroup[] = [
       { title: '排行榜 / 天梯榜', href: '/rankings/', note: '精选评测与客观数据双轨切换', badge: '双轨' },
       { title: '深度测评档案', href: '/reviews/', note: '测试方法、证据来源与局限披露' },
       { title: '按需选购器', href: '/recommend/', note: '按预算、系统与线路偏好匹配' },
-      { title: '服务商对比工具', href: '/compare/', note: '最多 4 家横向比对每 GB 成本', badge: '交互' },
+      { title: '机场梯子横向对比', href: '/compare/', note: '最多 4 家横向比对每 GB 成本', badge: '交互' },
       { title: '优惠与试用核验', href: '/coupons/', note: '有效期、限制与防坑核查' },
       { title: '56 家品牌档案索引', href: '/providers/', note: '极连云 / 光年梯 / 大佬云实体页', badge: '56家' },
     ],
