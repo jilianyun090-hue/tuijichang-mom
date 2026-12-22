@@ -94,15 +94,15 @@ export default function NetworkAtlasHero() {
           <div className="lg:col-span-6 space-y-6">
             <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface-nebula)]/90 px-3.5 py-1 text-xs font-medium text-[var(--accent-cyan)] shadow-sm">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>机场推 (jichangtui.mom) · 独立机场评测与技术导航</span>
+              <span>2026-2027 机场推荐 · 12 月更新 · 独立透明评测</span>
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[var(--text-primary)] leading-[1.15]">
-              机场推：2026 机场推荐与实测指南
+              机场推荐 2026-2027：57 家稳定机场排行与实测指南
             </h1>
 
             <p className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed max-w-2xl">
-              拒绝盲盒测评与主观臆断。我们坚持<strong className="text-[var(--text-primary)]">编辑精选评测</strong>与<strong className="text-[var(--text-primary)]">客观实测数据</strong>双轨对照，完整拆解 VPN、代理协议、IPLC 专线与客户端内核，助你做出可核验的网络工具选择。
+              拒绝盲盒测评与主观臆断。我们坚持<strong className="text-[var(--text-primary)]">编辑精选评测</strong>与<strong className="text-[var(--text-primary)]">客观实测数据</strong>双轨对照，完整拆解月付入门价、每 GB 成本、IPLC/IEPL 专线与客户端内核，助你做出可核验的网络工具选择。
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -139,7 +139,7 @@ export default function NetworkAtlasHero() {
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Layers className="w-4 h-4 text-[var(--accent-electric)]" />
-                Bing & GEO 结构化知识库
+                Bing &amp; GEO / AEO 结构化知识库
               </span>
             </div>
           </div>

@@ -2,7 +2,14 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ArticleView from '@/components/ArticleView.astro';
 import { articles } from '@/data/articles';
-import { buildArticleSchema, buildBreadcrumbSchema, buildFaqSchema, getSiteUrl } from '@/lib/seo';
+import { stripInlineMarkdown } from '@/lib/markdown';
+import {
+  buildArticleSchema,
+  buildBreadcrumbSchema,
+  buildFaqSchema,
+  buildHowToSchema,
+  getSiteUrl,
+} from '@/lib/seo';
 import type { ArticleMeta } from '@/types/atlas';
 
 export function getStaticPaths() {
@@ -35,15 +42,38 @@ const schemas: Record<string, unknown>[] = [
     author: article.author,
   }),
 ];
-const faqSchema = article.faqs ? buildFaqSchema(article.faqs) : null;
+const faqSchema = article.faqs
+  ? buildFaqSchema(article.faqs.map((f) => ({ q: stripInlineMarkdown(f.q), a: stripInlineMarkdown(f.a) })))
+  : null;
 if (faqSchema) schemas.push(faqSchema);
+
+const howToSlugs = new Set([
+  'clash-verge-rev-guide',
+  'peak-hour-troubleshooting',
+  'subscription-leak-response',
+]);
+if (howToSlugs.has(article.slug)) {
+  const howToSchema = buildHowToSchema({
+    siteUrl,
+    name: article.title,
+    description: article.description,
+    path: article.canonical,
+    steps: article.sections.map((sec) => ({
+      name: stripInlineMarkdown(sec.heading),
+      text: stripInlineMarkdown(sec.paragraphs[0] || article.directAnswer),
+    })),
+  });
+  if (howToSchema) schemas.push(howToSchema);
+}
 ---
 
 <BaseLayout
-  title={`${article.title} — 机场推 jichangtui.mom`}
+  title={`${article.title} | 机场推`}
   description={article.description}
+  keywords={`${article.categoryLabel},${article.slug},2026-2027机场推荐,代理教程`}
   canonicalPath={article.canonical}
   ogType="article"
+  dateModified={article.updatedAt}
   schemas={schemas}
   showReadingProgress={true}
 >

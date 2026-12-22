@@ -2,25 +2,40 @@
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import ProviderBadge from '@/components/ProviderBadge';
 import { getPublicProviders } from '@/lib/data';
-import { buildBreadcrumbSchema, getSiteUrl } from '@/lib/seo';
+import { buildBreadcrumbSchema, buildFaqSchema, getSiteUrl } from '@/lib/seo';
 
 const siteUrl = getSiteUrl(Astro.site);
 const publicProviders = getPublicProviders();
 const couponProviders = publicProviders.filter((p) => Boolean(p.couponCode));
 const discountOrTrialProviders = publicProviders.filter((p) => !p.couponCode && Boolean(p.couponNote));
 
-const schemas = [
+const couponFaqs = [
+  {
+    q: '2026-2027 机场优惠码和免费/一元试用靠谱吗？',
+    a: '官方优惠码（如极连云 JLY888、光年梯 GNT80、快狸 kl888）通常在结算页直接减免首单或续费金额；使用一元试用或免费试用前需核对是否限速、是否仅开放非专线节点及是否自动续费。',
+  },
+  {
+    q: '为什么机场推不放“限时倒计时”或“今日仅剩 3 个名额”？',
+    a: '此类营销倒计时多为制造紧迫感的虚假脚本。本站只展示真实可核对的公开优惠码与阶梯折扣说明，实际可用性以服务商结算页为准。',
+  },
+];
+
+const faqSchema = buildFaqSchema(couponFaqs);
+const schemas: Record<string, unknown>[] = [
   buildBreadcrumbSchema(siteUrl, [
     { name: '首页', path: '/' },
     { name: '优惠与试用核验', path: '/coupons/' },
   ]),
+  ...(faqSchema ? [faqSchema] : []),
 ];
 ---
 
 <BaseLayout
-  title="机场优惠码与试用核验：有效期、限制与风险 — 机场推 jichangtui.mom"
-  description="汇总已核对的机场官方优惠码、多周期阶梯折扣与试用通道，同时解释免费试用与一元试用的核对要点，不虚构假倒计时或假库存。"
+  title="2026-2027 机场优惠码与一元/免费试用核验清单 | 机场推"
+  description="2026-2027 汇总已核对的机场官方优惠码（极连云 JLY888、光年梯 GNT80、快狸 kl888 等）、多周期阶梯折扣与试用通道，透明披露限制与防坑要点。"
+  keywords="机场优惠码,2026-2027机场优惠码,机场折扣码,一元试用机场,免费试用机场"
   canonicalPath="/coupons/"
+  dateModified="2026-12-22"
   schemas={schemas}
 >
   <section class="atlas-container py-10 space-y-8 max-w-5xl">

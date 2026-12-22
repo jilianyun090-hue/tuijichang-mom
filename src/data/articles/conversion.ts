@@ -3,13 +3,13 @@ import type { ArticleMeta } from '@/types/atlas';
 export const conversionArticles: ArticleMeta[] = [
   {
     slug: 'airport-guide-2026',
-    title: '机场推荐 2026：如何挑选适合自己的稳定机场',
-    description: '从线路架构、客户端内核、计费周期、每 GB 成本到晚高峰排障，系统梳理 2026 年选择稳定代理订阅（机场）的完整核验标准。',
+    title: '机场推荐 2026-2027：稳定、高速与性价比机场选购清单（12月更新）',
+    description: '从线路架构、客户端内核、计费周期、每 GB 成本到晚高峰排障，系统梳理 2026-2027 年选择稳定代理订阅（机场）的完整核验标准。',
     category: 'conversion',
     categoryLabel: '核心选购指南',
     canonical: '/recommend/airport-2026/',
-    directAnswer: '挑选稳定机场应遵循“先月付后长期、先查客户端内核兼容、看晚高峰连接成功率而非单一测速峰值”三大原则；对主观推荐与客观实测数据应分开评估，并保留至少一家按量计费服务作为防失联冗余。',
-    updatedAt: '2026-12-08',
+    directAnswer: '2026-2027 年挑选稳定机场应遵循“先月付后长期、先查客户端内核兼容、看晚高峰连接成功率而非单一测速峰值”三大原则；对主观推荐与客观实测数据应分开评估，并保留至少一家按量计费服务作为防失联冗余。',
+    updatedAt: '2026-12-22',
     author: '机场推技术编辑部',
     status: 'published',
     applicableConditions: [
@@ -22,7 +22,7 @@ export const conversionArticles: ArticleMeta[] = [
     ],
     evidence: [
       { label: '机场推实测方法论 v1.0', type: 'official', date: '2026-12-08' },
-      { label: 'Bing SERP 行业结构调研', type: 'third_party', date: '2026-12-08' },
+      { label: 'Bing SERP 行业结构调研', type: 'third_party', date: '2026-12-22' },
     ],
     relatedSlugs: ['jilianyun-intro', 'guangnianti-clients', 'vpn-vs-proxy-vs-airport'],
     faqs: [
@@ -33,9 +33,9 @@ export const conversionArticles: ArticleMeta[] = [
     sections: [
       {
         id: 'background-2026',
-        heading: '一、2026 年跨境代理生态的变化：为什么旧经验不再适用',
+        heading: '一、2026-2027 年跨境代理生态的变化：为什么旧经验不再适用',
         paragraphs: [
-          '过去几年里，中文网络代理生态经历了从传统商业 VPN、单一 Shadowsocks 直连节点到多协议分流订阅（俗称“机场”）的演进。到了 2026 年，决定使用体验的核心变量已经不再是“能不能连上”，而是“在晚间 20:00 至 23:00 的高并发时段，连接成功率、丢包率与出口 IP 纯净度能否同时保持稳定”。',
+          '过去几年里，中文网络代理生态经历了从传统商业 VPN、单一 Shadowsocks 直连节点到多协议分流订阅（俗称“机场”）的演进。到了 2026-2027 年，决定使用体验的核心变量已经不再是“能不能连上”，而是“在晚间 20:00 至 23:00 的高并发时段，连接成功率、丢包率与出口 IP 纯净度能否同时保持稳定”。',
           '与此同时，客户端生态也完成了代际更替：原版 Clash 内核早已停止维护，全面转向 [Mihomo（原 Clash.Meta）](/learn/mihomo-vs-clash-meta/) 与 sing-box 内核；协议栈也从早期的明文混淆演进到 VLESS Reality、Trojan 与基于 QUIC 的 Hysteria2。如果你仍按照几年前的教程寻找“支持原版 Clash 的超低价年付机场”，大概率会遇到订阅导入报错、晚高峰断流甚至服务商失联的问题。',
         ],
       },

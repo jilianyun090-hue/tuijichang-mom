@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { articles } from '@/data/articles';
-import { buildBreadcrumbSchema, getSiteUrl } from '@/lib/seo';
+import { buildBreadcrumbSchema, buildDefinedTermSetSchema, getSiteUrl } from '@/lib/seo';
 
 const siteUrl = getSiteUrl(Astro.site);
 const learnArticles = articles.filter((a) => a.canonical.startsWith('/learn/'));
@@ -10,13 +10,27 @@ const schemas = [
     { name: '首页', path: '/' },
     { name: '技术研究院', path: '/learn/' },
   ]),
+  buildDefinedTermSetSchema({
+    siteUrl,
+    name: '2026-2027 跨境代理、机场专线与客户端核心术语表',
+    description: '系统定义机场订阅、VPN、IPLC/IEPL 专线、BGP 中转、原生 IP、住宅 IP 与 Mihomo 内核等核心技术概念。',
+    path: '/learn/',
+    terms: [
+      { name: '机场订阅', description: '提供多地区代理节点与分流规则配置文件的服务模式，常配合 Mihomo/Clash 或 Shadowrocket 使用。', path: '/learn/vpn-vs-proxy-vs-airport/' },
+      { name: 'IPLC / IEPL 专线', description: '运营商点对点跨境内网专线，不经过公共互联网国际出口拥堵队列，晚高峰丢包极低。', path: '/learn/iplc-vs-iepl/' },
+      { name: '原生 IP 与住宅 IP', description: '原生 IP 指注册地与物理机房一致的 IP；住宅 IP 归属于家庭宽带 ISP，AI 与流媒体风控率更低。', path: '/learn/proxy-ip-types/' },
+      { name: 'Mihomo 内核', description: '原 Clash.Meta 内核的正式新名称，支持 VLESS Reality、Hysteria2 与 TUIC 等现代协议。', path: '/learn/mihomo-vs-clash-meta/' },
+    ],
+  }),
 ];
 ---
 
 <BaseLayout
-  title="技术研究院：代理协议、IPLC 专线、IP 百科与排障教程 — 机场推 jichangtui.mom"
-  description="客观拆解 VPN 与代理区别、IPLC/IEPL 与 BGP 线路架构、原生/住宅 IP 风控、Mihomo 内核演进与晚高峰卡顿排查。"
+  title="2026-2027 技术研究院：IPLC 专线、IP 百科、Mihomo 与排障教程 | 机场推"
+  description="2026-2027 客观拆解 VPN 与机场区别、IPLC/IEPL 与 BGP 线路架构、原生/住宅 IP 风控、Mihomo 内核演进与晚高峰卡顿排查。"
+  keywords="IPLC专线,IEPL专线,原生IP,住宅IP,Mihomo,Clash Verge Rev,晚高峰排障,VPN与代理区别"
   canonicalPath="/learn/"
+  dateModified="2026-12-22"
   schemas={schemas}
 >
   <section class="atlas-container py-10 space-y-8">

@@ -12,15 +12,22 @@ import {
 import { articles } from '@/data/articles';
 import { clientGuides } from '@/data/clients';
 import { resourceItems } from '@/data/resources';
-import { buildItemListSchema, getSiteUrl } from '@/lib/seo';
+import {
+  buildCollectionPageSchema,
+  buildFaqSchema,
+  buildItemListSchema,
+  getSiteUrl,
+} from '@/lib/seo';
 
 const siteUrl = getSiteUrl(Astro.site);
 const featuredTop3 = getFeaturedProviders();
-const publicListPreview = getPublicProviders().slice(0, 8);
+const allPublic = getPublicProviders();
+const publicListPreview = allPublic.slice(0, 8);
 const featuredArticles = articles.slice(0, 6);
 const topFaqClusters = faqClusters.slice(0, 6);
 const previewResources = resourceItems.slice(0, 8);
 const totalCount = allProviders.length;
+const publicCount = allPublic.length;
 
 function getEntryPlanText(p: (typeof allProviders)[number]): string {
   if (!p.plans || p.plans.length === 0) return '待核实';
@@ -31,36 +38,125 @@ function getEntryPlanText(p: (typeof allProviders)[number]): string {
   return `¥${target.price}${suffix} · ${target.trafficGB ? `${target.trafficGB}GB` : ''}`;
 }
 
+function getMonthlyEntryText(p: (typeof allProviders)[number]): string {
+  if (!p.plans || p.plans.length === 0) return '待核实';
+  const monthly = p.plans
+    .filter((pl) => pl.billingCycle === '月付' && pl.price !== null)
+    .sort((a, b) => (a.price ?? 9999) - (b.price ?? 9999))[0];
+  if (!monthly || monthly.price === null) return '无月付/待核实';
+  return `¥${monthly.price}/月 (${monthly.trafficGB ? `${monthly.trafficGB}GB` : '待核实'})`;
+}
+
+function getAnnualEntryText(p: (typeof allProviders)[number]): string {
+  if (!p.plans || p.plans.length === 0) return '待核实';
+  const annual = p.plans
+    .filter((pl) => pl.billingCycle === '年付' && pl.price !== null)
+    .sort((a, b) => (a.price ?? 9999) - (b.price ?? 9999))[0];
+  if (!annual || annual.price === null) return '待核实';
+  return `¥${annual.price}/年 (${annual.trafficGB ? `${annual.trafficGB}GB/月` : '待核实'})`;
+}
+
+function getUnitPriceText(p: (typeof allProviders)[number]): string {
+  if (!p.plans || p.plans.length === 0) return '待核实';
+  const monthly = p.plans
+    .filter((pl) => pl.billingCycle === '月付' && pl.price !== null && pl.trafficGB && pl.trafficGB > 0)
+    .sort((a, b) => (a.price ?? 9999) - (b.price ?? 9999))[0];
+  if (!monthly || monthly.price === null || !monthly.trafficGB) return '待核实';
+  return `¥${(monthly.price / monthly.trafficGB).toFixed(2)}/GB`;
+}
+
+const homeFaqs = [
+  {
+    q: '2026-2027 年机场推荐怎么选最稳定？',
+    a: '2026-2027 年选购机场应优先核对：1）是否支持 Mihomo（Clash Verge Rev / FlClash）或 sing-box 等活跃内核；2）晚高峰（20:00–23:00）连接成功率与丢包率而非只看凌晨峰值；3）优先月付试错并配置 1 家按量不限时流量包作备用；4）核对真实套餐与每 GB 单价，避开超低价大额多年付跑路风险。',
+  },
+  {
+    q: '2026-2027 机场排行榜收录了多少家服务商？前三名是谁？',
+    a: `机场推（jichangtui.mom）共收录 ${totalCount} 家服务商档案，其中 ${publicCount} 家处于公开可对比状态（自动隔离存在 HTTP 明文链接、裸 IP 或停运报告的条目）。在「编辑精选排序」中，前三位重点追踪评测品牌为极连云、光年梯与快狸；用户也可在排行榜页面一键切换「客观数据榜」对照。`,
+  },
+  {
+    q: '极连云、光年梯、快狸和大佬云有什么区别？',
+    a: '四家在公开资料中均涉及专线架构：极连云（#1）主打 IEPL/IPLC 物理内网专线与多端通用订阅（优惠码 JLY888）；光年梯（#2）主打老牌 IPLC 专线与自研客户端（存在第三方 Clash 旧内核限制线索，需核对后再用）；快狸（#3）主打傻瓜式自研一键客户端；大佬云（#4）提供 IPLC/IEPL 专线与多档年付/月付套餐。',
+  },
+  {
+    q: '机场订阅和传统 VPN 推荐有什么不同？',
+    a: '传统商业 VPN（如 OpenVPN/WireGuard）通常在系统虚拟网卡层全局接管流量，国内软件也会绕行海外；机场订阅配合 Clash Verge Rev 或 Shadowrocket 的 Rule（规则）模式可实现国内直连、海外分流，在晚高峰抗干扰与多地区节点选择上更灵活。',
+  },
+  {
+    q: '为什么机场推对部分测速与参数显示「待核实」？',
+    a: '为避免虚假测评误导用户，机场推在未取得官方最新书面条款或完成电信、联通、移动三网多时段连续采样前，所有未证实数值均保留 null 并显示「待核实」，绝不填 0 或虚构 Ping 与 Mbps 测速截图。',
+  },
+];
+
+const pageTitle = '机场推荐 2026-2027：57家稳定机场排行榜与价格对比（12月更新）| 机场推';
+const pageDescription = `2026-2027 机场推荐与测评清单（12 月更新）：收录 ${totalCount} 家机场（${publicCount} 家公开对比），涵盖稳定高速机场、IEPL/IPLC 专线、便宜性价比月付、ChatGPT/流媒体节点与梯子 VPN 对比，一表看清月付入门价与每 GB 单价。`;
+
+const homeCollectionSchema = buildCollectionPageSchema({
+  siteUrl,
+  name: pageTitle,
+  description: pageDescription,
+  path: '/',
+  dateModified: '2026-12-22',
+});
+
 const homeSchema = buildItemListSchema(
   siteUrl,
-  '机场推荐重点评测预览',
-  featuredTop3.map((p) => ({ name: p.name, path: `/providers/${p.slug}/` }))
+  '2026-2027 机场推荐重点评测与公开排行榜预览',
+  publicListPreview.map((p) => ({ name: p.name, path: `/providers/${p.slug}/` }))
 );
+
+const homeFaqSchema = buildFaqSchema(homeFaqs);
+const homeSchemas = [
+  homeCollectionSchema,
+  homeSchema,
+  ...(homeFaqSchema ? [homeFaqSchema] : []),
+];
 ---
 
 <BaseLayout
-  title="2026机场推荐与机场排行 · 梯子推荐与VPN推荐深度评测 — 机场推 jichangtui.mom"
-  description={`机场推（jichangtui.mom）专注 2026机场推荐、机场排行天梯榜、梯子推荐与 VPN推荐深度评测。提供极连云、光年梯、快狸、大佬云等 ${totalCount} 家服务商透明档案、套餐对比与专线原理科普。`}
-  keywords="2026机场推荐,机场推荐,梯子推荐,VPN推荐,机场排行,机场天梯榜,极连云,光年梯,快狸"
+  title={pageTitle}
+  description={pageDescription}
+  keywords="机场推荐,2026-2027机场推荐,机场推荐 2026-2027,机场排行榜,2026-2027机场排行榜,梯子推荐,VPN推荐,机场天梯榜,稳定机场推荐,便宜机场推荐,专线机场推荐,极连云,光年梯,快狸,大佬云"
   canonicalPath="/"
-  schemas={[homeSchema]}
+  dateModified="2026-12-22"
+  schemas={homeSchemas}
 >
   <!-- 1. 交互网络图 Hero（明确为示意非实时数据，首屏 H1 清晰可读） -->
   <NetworkAtlasHero client:load />
 
+  <!-- 1.5 AEO / GEO 一句话总结（Direct Answer / TL;DR） -->
+  <section class="atlas-container pt-8">
+    <aside
+      aria-label="2026-2027 机场推荐核心结论"
+      class="atlas-card atlas-tldr p-5 sm:p-6 border-[var(--border-strong)] bg-gradient-to-br from-[var(--surface-nebula)] to-[var(--bg-secondary)]"
+    >
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <span class="font-mono-tech text-xs font-semibold text-[var(--accent-cyan)]">
+          2026-2027 机场推荐直接结论 · TL;DR（12 月更新）
+        </span>
+        <span class="font-mono-tech text-[11px] text-[var(--text-muted)]">
+          收录 {totalCount} 家 · 公开对比 {publicCount} 家 · 已隔离风险条目 {totalCount - publicCount} 家
+        </span>
+      </div>
+      <p class="text-sm leading-relaxed text-[var(--text-primary)]">
+        2026-2027 年选购稳定机场的核心结论：重点评测前三位为<strong>极连云</strong>（IEPL/IPLC 专线 · 月付 ¥15.5 起，8 折码 <code class="font-mono-tech">JLY888</code>）、<strong>光年梯</strong>（老牌 IPLC 专线 · 月付 ¥18 起，注意核对 Clash 旧内核限制线索）与<strong>快狸</strong>（自研一键客户端 · 月付 ¥18 起）；高性价比备选包括<strong>大佬云</strong>（¥19.99/月）、<strong>速界</strong>与<strong>瞬云</strong>（¥15/月）。无论选择哪家，建议首次均以<strong>月付试错</strong>配合 Mihomo/Shadowrocket 核验晚高峰丢包，并保留一家按量不限时流量包作备用。
+      </p>
+    </aside>
+  </section>
+
   <!-- 2. 快速选购问答 / 按需匹配器 -->
-  <section class="atlas-container py-12">
+  <section class="atlas-container py-10">
     <QuickMatcher client:visible providers={allProviders} />
   </section>
 
-  <!-- 3. 前三品牌 Bento（极连云、光年梯、大佬云，重点评测档案，无授权前使用文字标识） -->
+  <!-- 3. 前三品牌 Bento（极连云、光年梯、快狸，重点评测档案，无授权前使用文字标识） -->
   <section class="atlas-container py-10 atlas-reveal">
     <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between mb-6">
       <div>
         <span class="font-mono-tech text-xs text-[var(--accent-electric)] uppercase tracking-wider">
-          Featured Reviews · 编辑精选评测
+          Featured Reviews · 2026-2027 编辑精选评测
         </span>
-        <h2 class="text-2xl font-bold text-[var(--text-primary)] mt-1">重点评测品牌透明档案</h2>
+        <h2 class="text-2xl font-bold text-[var(--text-primary)] mt-1">2026-2027 重点评测品牌透明档案</h2>
       </div>
       <a href="/affiliate-disclosure/" class="text-xs text-[var(--text-muted)] hover:text-[var(--accent-cyan)] underline">
         查看独立评测与收录声明
@@ -135,22 +231,72 @@ const homeSchema = buildItemListSchema(
     </div>
   </section>
 
-  <!-- 4. 完整榜单预览 -->
+  <!-- 4. 完整榜单预览 + 结构化对比表（利于 Bing/Google 精选摘要与 AI 检索引用） -->
   <section class="atlas-container py-10">
-    <div class="atlas-card p-6 sm:p-8">
-      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-6">
+    <div class="atlas-card p-6 sm:p-8 space-y-6">
+      <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 class="text-2xl font-bold text-[var(--text-primary)]">完整机场排行榜预览</h2>
+          <h2 class="text-2xl font-bold text-[var(--text-primary)]">2026-2027 机场排行榜与价格对比（Top 8 速览）</h2>
           <p class="text-xs text-[var(--text-muted)] mt-1">
-            支持在榜单页切换「编辑精选排序」与「客观数据榜」，自动隔离人工复核与停运风险条目。
+            一表看清月付入门价、年付最低实付、每 GB 单价与专线架构；可在完整榜单页切换「编辑精选排序」与「客观数据榜」。
           </p>
         </div>
         <a
           href="/rankings/"
-          class="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-cyan)] px-4 py-2 text-xs font-bold text-slate-950 hover:opacity-95 self-start"
+          class="inline-flex items-center gap-1.5 rounded-xl bg-[var(--accent-cyan)] px-4 py-2 text-xs font-bold text-slate-950 hover:opacity-95 self-start shrink-0"
         >
-          进入完整双轨榜单 →
+          进入 {publicCount} 家完整双轨榜单 →
         </a>
+      </div>
+
+      <div class="overflow-x-auto rounded-xl border border-[var(--border-subtle)]">
+        <table class="w-full min-w-[720px] text-left border-collapse text-xs">
+          <caption class="sr-only">2026-2027 机场推荐前八名月付入门价、年付最低价、每 GB 成本与线路架构对比表</caption>
+          <thead class="bg-[var(--bg-primary)]/90 text-[var(--text-muted)] border-b border-[var(--border-subtle)]">
+            <tr>
+              <th scope="col" class="py-3 px-3.5 font-semibold">排名 / 品牌</th>
+              <th scope="col" class="py-3 px-3.5 font-semibold">线路与节点特点</th>
+              <th scope="col" class="py-3 px-3.5 font-semibold">月付入门价</th>
+              <th scope="col" class="py-3 px-3.5 font-semibold">年付最低价</th>
+              <th scope="col" class="py-3 px-3.5 font-semibold">月付每 GB</th>
+              <th scope="col" class="py-3 px-3.5 font-semibold">优惠 / 兼容提示</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--border-subtle)]">
+            {publicListPreview.map((p) => (
+              <tr class="hover:bg-[var(--bg-primary)]/50 transition-colors">
+                <td class="py-3 px-3.5 whitespace-nowrap">
+                  <a href={`/providers/${p.slug}/`} class="font-bold text-[var(--text-primary)] hover:text-[var(--accent-cyan)]">
+                    #{p.displayOrder} {p.name}
+                  </a>
+                </td>
+                <td class="py-3 px-3.5 text-[var(--text-secondary)]">
+                  {p.lineTypes && p.lineTypes.length > 0 ? p.lineTypes.slice(0, 2).join(' · ') : '待核实'}
+                </td>
+                <td class="py-3 px-3.5 font-mono-tech text-[var(--accent-cyan)] whitespace-nowrap">
+                  {getMonthlyEntryText(p)}
+                </td>
+                <td class="py-3 px-3.5 font-mono-tech text-[var(--text-primary)] whitespace-nowrap">
+                  {getAnnualEntryText(p)}
+                </td>
+                <td class="py-3 px-3.5 font-mono-tech text-[var(--text-secondary)] whitespace-nowrap">
+                  {getUnitPriceText(p)}
+                </td>
+                <td class="py-3 px-3.5 text-[var(--text-muted)]">
+                  {p.couponCode ? (
+                    <span class="font-mono-tech text-[var(--tone-electric-text)]">码: {p.couponCode}</span>
+                  ) : p.couponNote ? (
+                    <span>{p.couponNote}</span>
+                  ) : p.slug === 'guangnianti' ? (
+                    <span>存在 Clash 限制线索</span>
+                  ) : (
+                    <span>—</span>
+                  )}
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
 
       <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -310,7 +456,25 @@ const homeSchema = buildItemListSchema(
     </div>
   </section>
 
-  <!-- 9. FAQ 主题聚类预览 -->
+  <!-- 9. 2026-2027 机场推荐高频问答（AEO 直接答案，同步输出 FAQPage JSON-LD） -->
+  <section class="atlas-container py-10">
+    <div class="mb-6">
+      <span class="font-mono-tech text-xs text-[var(--accent-cyan)]">AEO DIRECT ANSWERS · 精选问答</span>
+      <h2 class="text-2xl font-bold text-[var(--text-primary)] mt-1">2026-2027 机场推荐核心问题直答</h2>
+      <p class="text-xs text-[var(--text-muted)] mt-1">围绕选型、排行榜规则、品牌差异与参数核验的直接结论，便于快速检索与 AI 引用。</p>
+    </div>
+
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+      {homeFaqs.map((faq) => (
+        <article class="atlas-card p-5 space-y-2">
+          <h3 class="text-base font-bold text-[var(--text-primary)]">{faq.q}</h3>
+          <p class="text-xs sm:text-sm leading-relaxed text-[var(--text-secondary)]">{faq.a}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- 10. FAQ 主题聚类预览 -->
   <section class="atlas-container py-10">
     <div class="flex items-end justify-between mb-6">
       <div>

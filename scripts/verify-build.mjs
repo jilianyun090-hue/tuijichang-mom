@@ -138,6 +138,29 @@ for (const checkFile of ['index.html', 'llms.txt', 'rss.xml']) {
   }
 }
 
+const homeHtml = fs.readFileSync(path.join(DIST, 'index.html'), 'utf-8');
+if (!homeHtml.includes('2026-2027') || !homeHtml.includes('"@type":"FAQPage"') || !homeHtml.includes('"@type":"CollectionPage"')) {
+  console.error('[FAIL] Home page missing 2026-2027 title/copy or FAQPage/CollectionPage schema');
+  errors++;
+}
+
+const rankingsHtml = fs.readFileSync(path.join(DIST, 'rankings/index.html'), 'utf-8');
+if (!rankingsHtml.includes('2026-2027') || !rankingsHtml.includes('"@type":"FAQPage"')) {
+  console.error('[FAIL] Rankings page missing 2026-2027 or FAQPage schema');
+  errors++;
+}
+
+if (!guideHtml.includes('"@type":"HowTo"')) {
+  console.error('[FAIL] Missing HowTo schema on /learn/clash-verge-rev-guide/');
+  errors++;
+}
+
+const clientHtml = fs.readFileSync(path.join(DIST, 'clients/clash-verge-rev/index.html'), 'utf-8');
+if (!clientHtml.includes('"@type":"SoftwareApplication"')) {
+  console.error('[FAIL] Missing SoftwareApplication schema on /clients/clash-verge-rev/');
+  errors++;
+}
+
 // 秘密扫描（检查 src 下是否存在疑似密钥或硬编码真实 token）
 function scanSecrets(dir) {
   for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {

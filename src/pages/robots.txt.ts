@@ -10,6 +10,9 @@ const AI_CRAWLERS = [
   'ClaudeBot',
   'Google-Extended',
   'Applebot-Extended',
+  'DuckAssistBot',
+  'Amazonbot',
+  'Meta-ExternalAgent',
 ];
 
 export const GET: APIRoute = ({ site }) => {

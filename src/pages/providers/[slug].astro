@@ -48,19 +48,37 @@ if (matchedArticle) {
   );
   const faqSchema = matchedArticle.faqs ? buildFaqSchema(matchedArticle.faqs) : null;
   if (faqSchema) schemas.push(faqSchema);
+} else {
+  const fallbackFaqs = [
+    {
+      q: `${provider.name} 机场 2026-2027 怎么样？值得购买吗？`,
+      a: `${provider.summary} ${provider.plans && provider.plans.length > 0 ? `已收录 ${provider.plans.length} 档套餐供对比，建议首次选择短周期月付验证本地晚高峰稳定性。` : '当前尚缺官方最新套餐与多运营商实测样本，暂标为「待核实」。'}`,
+    },
+    {
+      q: `${provider.name} 支持哪些代理客户端与优惠码？`,
+      a: `${provider.couponCode ? `已核对优惠码：${provider.couponCode}${provider.couponNote ? `（${provider.couponNote}）` : ''}。` : provider.couponNote ? `${provider.couponNote}。` : '暂无公开专属优惠码。'}${provider.slug === 'guangnianti' ? '注意：第三方线索提示存在 Clash 旧内核限制，请先核对订阅格式。' : '建议优先配合 Clash Verge Rev（Mihomo 内核）、Shadowrocket 或 sing-box 使用。'}`,
+    },
+  ];
+  const fallbackFaqSchema = buildFaqSchema(fallbackFaqs);
+  if (fallbackFaqSchema) schemas.push(fallbackFaqSchema);
 }
+
+const pageModified = matchedArticle ? matchedArticle.updatedAt : (provider.verifiedAt || '2026-12-22');
+const providerKeywords = [provider.name, `${provider.name}机场`, `${provider.name}评测`, '2026-2027机场推荐', ...(provider.aliases || [])].join(',');
 ---
 
 <BaseLayout
   title={
     matchedArticle
-      ? `${provider.name} 实体档案与深度解读 — 机场推 jichangtui.mom`
-      : `${provider.name} 实体档案与核验记录 — 机场推 jichangtui.mom`
+      ? `${provider.name} 评测与套餐档案 2026-2027：实体核验与价格对比 | 机场推`
+      : `${provider.name} 机场档案与套餐对比 2026-2027 | 机场推`
   }
   description={matchedArticle ? matchedArticle.description : provider.summary}
+  keywords={providerKeywords}
   canonicalPath={canonicalPath}
   noindex={isProviderNoindex(provider)}
   ogType={matchedArticle ? 'article' : 'website'}
+  dateModified={pageModified}
   showReadingProgress={Boolean(matchedArticle)}
   schemas={schemas}
 >

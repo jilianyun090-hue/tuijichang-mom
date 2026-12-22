@@ -103,7 +103,7 @@ export const clientArticles: ArticleMeta[] = [
         id: 'why-fail',
         heading: '二、为什么老版本 Clash 导入新机场订阅会频繁报错？',
         paragraphs: [
-          '如果你还在电脑上保留着几年前的 Clash for Windows 0.19/0.20 或 ClashX，导入 2026 年主流机场的订阅时，大概率会弹出类似 `unsupported proxy type: hysteria2` 或 `invalid reality-opts` 的错误提示，甚至直接提示配置文件格式损坏。',
+          '如果你还在电脑上保留着几年前的 Clash for Windows 0.19/0.20 或 ClashX，导入 2026-2027 年主流机场的订阅时，大概率会弹出类似 `unsupported proxy type: hysteria2` 或 `invalid reality-opts` 的错误提示，甚至直接提示配置文件格式损坏。',
           '原因在于过去两年里，机场服务端为了应对更严格的公网阻断与深度包检测，广泛升级了传输协议：例如采用基于 QUIC 拥塞控制优化的 **Hysteria2**、无需自行申请 TLS 证书即可伪装主流大厂握手的 **VLESS + Vision + Reality**，以及 **TUIC v5**。这些协议在原版 Clash 停更时尚未普及或根本不存在于其解析器中，只有 Mihomo 与 sing-box 内核才具备完整的原生解析与并发测速能力。',
         ],
       },

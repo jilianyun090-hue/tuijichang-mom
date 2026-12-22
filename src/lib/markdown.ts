@@ -30,3 +30,10 @@ export function renderInlineMarkdown(input: string): string {
       return `<strong class="font-semibold text-[var(--text-primary)]">${strong}</strong>`;
     });
 }
+
+export function stripInlineMarkdown(input: string): string {
+  return input
+    .replace(/\[([^\]]+)\]\(([^)\s]+)\)/g, '$1')
+    .replace(/`([^`]+)`/g, '$1')
+    .replace(/\*\*([^*]+)\*\*/g, '$1');
+}

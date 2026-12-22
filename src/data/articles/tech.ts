@@ -211,7 +211,7 @@ export const techArticles: ArticleMeta[] = [
           '第一步：**排除本地客户端与浏览器扩展冲突**。检查 Chrome/Edge 中是否同时开启了 SwitchyOmega 等代理插件或残留了其他 VPN 软件的虚拟网卡。多个代理同时接管端口会导致请求死循环或严重延迟，排障时应先禁用浏览器代理扩展，仅保留 Clash Verge Rev 或 Shadowrocket 单独运行。',
           '第二步：**检查本地路由器与 Wi-Fi 信道**。晚间家庭成员集中刷视频时，老旧路由器 NAT 转发性能不足或 2.4GHz Wi-Fi 同频干扰也会造成严重丢包。可尝试用网线直连或切换至 5GHz Wi-Fi 后再测。',
           '第三步：**切换区域与入口节点做横向比对**。如果香港节点晚高峰全线卡顿，先不要急着判定机场不行，尝试切换至日本、新加坡或带有不同国内入口标记（如移动/联通/电信专属入口）的节点。不同省份运营商在不同时段的国际负载差异极大。',
-          '第四步：**使用负载测速验证真实吞吐**。打开本站 [网络检测工具导航](/resources/tools/) 收录的 Cloudflare Speed Test（`speed.cloudflare.com`），重点观察测试页面中的 **Loaded Latency（负载延迟）** 与 **Packet Loss（丢包率）**，以及是否开启了正确的 Rule 分流与 DNS 设置（如 Fake-IP 模式通常能减少 DNS 递归等待时间，提升网页首屏响应速度）。若确认单一服务商长期在晚间 20:00–23:00 连续丢包，可参考 [2026 机场选购指南](/recommend/airport-2026/) 配置一家按量不限时服务作为冗余备用。',
+          '第四步：**使用负载测速验证真实吞吐**。打开本站 [网络检测工具导航](/resources/tools/) 收录的 Cloudflare Speed Test（`speed.cloudflare.com`），重点观察测试页面中的 **Loaded Latency（负载延迟）** 与 **Packet Loss（丢包率）**，以及是否开启了正确的 Rule 分流与 DNS 设置（如 Fake-IP 模式通常能减少 DNS 递归等待时间，提升网页首屏响应速度）。若确认单一服务商长期在晚间 20:00–23:00 连续丢包，可参考 [2026-2027 机场选购指南](/recommend/airport-2026/) 配置一家按量不限时服务作为冗余备用。',
         ],
       },
     ],

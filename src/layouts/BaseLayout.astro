@@ -23,6 +23,8 @@ interface Props {
   noindex?: boolean;
   ogType?: 'website' | 'article';
   ogImagePath?: string;
+  dateModified?: string;
+  datePublished?: string;
   schemas?: Record<string, unknown>[];
   showReadingProgress?: boolean;
 }
@@ -30,11 +32,13 @@ interface Props {
 const {
   title,
   description = SITE_DESCRIPTION,
-  keywords = '2026机场推荐,机场推荐,梯子推荐,VPN推荐,机场排行,机场天梯榜',
+  keywords = '机场推荐,2026-2027机场推荐,机场推荐 2026-2027,机场排行榜,梯子推荐,VPN推荐,机场天梯榜',
   canonicalPath,
   noindex = false,
   ogType = 'website',
   ogImagePath = '/og-cover.png',
+  dateModified = '2026-12-22',
+  datePublished = '2026-12-08',
   schemas = [],
   showReadingProgress = false,
 } = Astro.props;
@@ -48,7 +52,7 @@ const robotsContent = isPreviewEnv
   ? 'noindex, nofollow'
   : noindex
     ? 'noindex, follow'
-    : 'index, follow, max-image-preview:large';
+    : 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1';
 
 const searchItems: SearchIndexItem[] = [
   ...allProviders.map((p) => ({
@@ -103,6 +107,8 @@ const allSchemas = [
     <title>{title}</title>
     <meta name="description" content={description} />
     {keywords && <meta name="keywords" content={keywords} />}
+    <meta name="author" content="机场推技术编辑部" />
+    <meta http-equiv="content-language" content="zh-CN" />
     <meta name="theme-color" content="#3e5bff" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="shortcut icon" href="/favicon.svg" />
@@ -110,6 +116,7 @@ const allSchemas = [
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="canonical" href={canonicalUrl} />
     <meta name="robots" content={robotsContent} />
+    <meta name="bingbot" content={robotsContent} />
 
     <meta property="og:type" content={ogType} />
     <meta property="og:locale" content="zh_CN" />
@@ -120,6 +127,9 @@ const allSchemas = [
     <meta property="og:image" content={ogImageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:updated_time" content={`${dateModified}T00:00:00+08:00`} />
+    {ogType === 'article' && <meta property="article:published_time" content={`${datePublished}T00:00:00+08:00`} />}
+    {ogType === 'article' && <meta property="article:modified_time" content={`${dateModified}T00:00:00+08:00`} />}
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
@@ -127,6 +137,7 @@ const allSchemas = [
     <meta name="twitter:image" content={ogImageUrl} />
 
     <link rel="alternate" type="application/rss+xml" title={SITE_NAME} href="/rss.xml" />
+    <link rel="alternate" type="text/plain" title="LLMs Context Index" href="/llms.txt" />
 
     <script is:inline>
       (function () {

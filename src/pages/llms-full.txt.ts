@@ -1,20 +1,42 @@
 import type { APIRoute } from 'astro';
 import { articles } from '@/data/articles';
 import { clientGuides } from '@/data/clients';
-import { faqClusters, getFeaturedProviders } from '@/lib/data';
+import { allProviders, faqClusters, getFeaturedProviders, getPublicProviders } from '@/lib/data';
 import { SITE_DESCRIPTION, SITE_NAME, getSiteUrl } from '@/lib/seo';
 
 export const GET: APIRoute = ({ site }) => {
   const siteUrl = getSiteUrl(site);
   const featured = getFeaturedProviders();
+  const publicTop10 = getPublicProviders().slice(0, 10);
 
   const lines: string[] = [
-    `# ${SITE_NAME} · Full Knowledge Context`,
+    `# ${SITE_NAME} · 2026-2027 Full Knowledge Context`,
     '',
     `> ${SITE_DESCRIPTION}`,
     '',
     `Canonical Site: ${siteUrl}/`,
     `Compact Index: ${siteUrl}/llms.txt`,
+    `Last Updated: 2026-12-22`,
+    `Coverage: ${allProviders.length} providers archived (${getPublicProviders().length} public, ${allProviders.length - getPublicProviders().length} isolated for risk review)`,
+    '',
+    '---',
+    '',
+    '## 0. 2026-2027 机场推荐公开榜单前十速查表',
+    '',
+    '| 排序 | 品牌 | 线路与节点特征 | 套餐概览 | 优惠信息 | 档案地址 |',
+    '| :--- | :--- | :--- | :--- | :--- | :--- |',
+    ...publicTop10.map((p) => {
+      const monthly = p.plans?.find((pl) => pl.billingCycle === '月付' && pl.price !== null);
+      const annual = p.plans?.find((pl) => pl.billingCycle === '年付' && pl.price !== null);
+      const planText = [
+        monthly ? `月付¥${monthly.price}/${monthly.trafficGB ?? '?'}GB` : null,
+        annual ? `年付¥${annual.price}/${annual.trafficGB ?? '?'}GB/月` : null,
+      ]
+        .filter(Boolean)
+        .join('；') || '待核实';
+      const coupon = p.couponCode ? `优惠码 ${p.couponCode}` : p.couponNote || '—';
+      return `| #${p.displayOrder} | ${p.name} | ${p.lineTypes?.join('、') || '待核实'} | ${planText} | ${coupon} | ${siteUrl}/providers/${p.slug}/ |`;
+    }),
     '',
     '---',
     '',
@@ -27,6 +49,7 @@ export const GET: APIRoute = ({ site }) => {
     lines.push(`- 概述: ${p.summary}`);
     lines.push(`- 当前状态: ${p.status}`);
     if (p.aliases.length) lines.push(`- 常见搜索别称: ${p.aliases.join('、')}`);
+    if (p.couponCode) lines.push(`- 优惠码: ${p.couponCode}${p.couponNote ? `（${p.couponNote}）` : ''}`);
     lines.push(`- 局限性与边界:`);
     for (const lim of p.limitations) lines.push(`  - ${lim}`);
     lines.push('');

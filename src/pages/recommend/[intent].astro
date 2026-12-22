@@ -8,6 +8,7 @@ interface IntentConfig {
   intent: string;
   title: string;
   description: string;
+  keywords: string;
   directAnswer: string;
   points: string[];
   caveats: string[];
@@ -19,8 +20,9 @@ export function getStaticPaths() {
   const INTENTS: IntentConfig[] = [
   {
     intent: 'vpn',
-    title: 'VPN 推荐：传统商业 VPN、机场订阅与代理工具怎么选',
-    description: '客观区分商业 VPN（WireGuard/OpenVPN）、机场订阅与 HTTP/SOCKS5 代理，明确各自适用边界。',
+    title: 'VPN推荐 2026-2027：传统商业 VPN、机场订阅与代理工具对比',
+    description: '2026-2027 客观区分商业 VPN（WireGuard/OpenVPN）、机场订阅与 HTTP/SOCKS5 代理，明确各自适用边界与晚高峰稳定性差异。',
+    keywords: 'VPN推荐,2026-2027 VPN推荐,商业VPN对比,机场与VPN区别,代理工具推荐',
     directAnswer: '商业 VPN（如 Proton VPN、Surfshark 等）操作最简单且强调无日志审计，但在国内复杂网络环境下直连速度与晚高峰抗干扰常弱于优质专线机场；机场订阅配合 Clash/Shadowrocket 分流更细、延迟更低，但需自行导入订阅配置。',
     points: [
       'VPN 在操作系统虚拟网卡层接管全部流量；机场订阅主要在应用/规则层按域名分流',
@@ -36,8 +38,9 @@ export function getStaticPaths() {
   },
   {
     intent: 'ladder',
-    title: '梯子推荐：手机与电脑网络工具全平台选购指南',
-    description: '覆盖 Windows、macOS、iOS 与 Android 的“梯子”工具选购逻辑、客户端搭配与防跑路原则。',
+    title: '梯子推荐 2026-2027：实测稳定手机电脑翻墙梯子与 Clash 机场',
+    description: '2026-2027 覆盖 Windows、macOS、iOS 与 Android 的“梯子”工具选购逻辑、Clash/Shadowrocket 客户端搭配与防跑路原则。',
+    keywords: '梯子推荐,2026-2027梯子推荐,翻墙梯子推荐,好用的梯子,Clash机场推荐,手机梯子推荐',
     directAnswer: '“梯子”是中文语境下对代理工具与机场订阅的统称。桌面端首选 Clash Verge Rev 或 v2rayN，iOS 首选 Shadowrocket（小火箭），Android 首选 FlClash 或 v2rayNG；服务端优先选择支持月付且公开客户端兼容说明的方案。',
     points: [
       '先确定自己手机/电脑系统，再核对服务商是否提供对应订阅格式',
@@ -51,9 +54,10 @@ export function getStaticPaths() {
   },
   {
     intent: 'airport-2026',
-    title: '机场推荐 2026：如何挑选适合自己的稳定机场',
-    description: '2026 年选择稳定机场的核心核验标准：线路、客户端内核、月付策略与避坑指南。',
-    directAnswer: '2026 年选购机场应优先核对：1）是否支持 Mihomo/sing-box 等活跃客户端；2）晚高峰连接成功率与丢包表现；3）是否透明披露实测样本与真实套餐；4）绝不盲目购买大额多年付。',
+    title: '机场推荐 2026-2027：稳定、高速与性价比机场选购清单（12月更新）',
+    description: '2026-2027 年选择稳定机场的核心核验标准：IEPL/IPLC 专线、Mihomo 客户端内核、月付策略与每 GB 成本避坑指南。',
+    keywords: '机场推荐 2026-2027,2026-2027机场推荐,稳定机场推荐,机场选购指南,高性价比机场',
+    directAnswer: '2026-2027 年选购机场应优先核对：1）是否支持 Mihomo/sing-box 等活跃客户端；2）晚高峰连接成功率与丢包表现；3）是否透明披露实测样本与真实套餐；4）绝不盲目购买大额多年付。',
     points: [
       '连接成功率（30%）与晚高峰稳定性（25%）是最关键指标',
       '警惕将普通公网中转包装为“全专线”的宣传话术',
@@ -66,8 +70,9 @@ export function getStaticPaths() {
   },
   {
     intent: 'stable',
-    title: '稳定机场推荐：晚高峰、丢包与连接成功率核对',
-    description: '解析决定稳定性的真实网络指标，教你在 20:00–23:00 晚高峰正确测速与排障。',
+    title: '稳定机场推荐 2026-2027：晚高峰低丢包与连接成功率核对',
+    description: '2026-2027 解析决定稳定性的真实网络指标，教你在 20:00–23:00 晚高峰正确测速与排障。',
+    keywords: '稳定机场推荐,2026-2027稳定机场,晚高峰稳定机场,低丢包机场,机场测速',
     directAnswer: '衡量“稳定”不能只看单次下载峰值，而要看晚高峰连续请求的丢包率、空载与负载延迟差值（Bufferbloat）以及多运营商出口表现。',
     points: [
       '使用 Cloudflare Speed Test 观察负载延迟与抖动',
@@ -81,8 +86,9 @@ export function getStaticPaths() {
   },
   {
     intent: 'budget',
-    title: '便宜机场推荐：月付、年付一次性实付与每 GB 成本',
-    description: '理性对比低价入门套餐与高性价比方案，提醒年付折算陷阱与低价跑路风险。',
+    title: '便宜高性价比机场推荐 2026-2027：月付、年付实付与每 GB 单价',
+    description: '2026-2027 理性对比低价入门套餐与高性价比方案，提醒年付折算陷阱与低价跑路风险。',
+    keywords: '便宜机场推荐,高性价比机场推荐,月付机场,低价机场,每GB单价',
     directAnswer: '评估便宜机场不能只看“低至几元/月”的年付折算价，必须核对实际一次性支付金额、节点流量倍率以及是否存在严苛限速。',
     points: [
       '任何“折合每月 X 元”的宣传都应核对年付一次性总支出',
@@ -96,8 +102,9 @@ export function getStaticPaths() {
   },
   {
     intent: 'pay-as-you-go',
-    title: '按量计费机场：不限时流量包适合哪些用户',
-    description: '分析不限时流量包的适用人群、计费倍率注意事项与作为“防失联备用”的价值。',
+    title: '按量计费不限时机场推荐 2026-2027：备用流量包选购指南',
+    description: '2026-2027 分析不限时流量包的适用人群、计费倍率注意事项与作为“防失联备用”的价值。',
+    keywords: '按量计费机场,不限时机场推荐,流量包机场,备用机场推荐',
     directAnswer: '按量计费（不限时流量包）最适合每月实际用量低于 30GB 的轻度用户，或作为主力月付机场的“防失联应急备份”，避免每月流量清零浪费。',
     points: [
       '注意核对“不限时”是否附带账户长期不登录回收条款',
@@ -110,8 +117,9 @@ export function getStaticPaths() {
   },
   {
     intent: 'dedicated-line',
-    title: '专线机场推荐：IPLC、IEPL 与公网中转选购指南',
-    description: '深入解释 IPLC/IEPL 内网专线与 BGP/CN2 中转的架构区别及适用场景。',
+    title: 'IEPL / IPLC 专线机场推荐 2026-2027：专线与 BGP 中转选购指南',
+    description: '2026-2027 深入解释 IPLC/IEPL 内网专线与 BGP/CN2 中转的架构区别及适用场景。',
+    keywords: '专线机场推荐,IEPL机场推荐,IPLC机场推荐,BGP中转机场,低延迟机场',
     directAnswer: 'IPLC 与 IEPL 跨境专线不经过公网国际出口拥堵路由，具备极高的抗干扰能力与低抖动，适合跨境办公、实时语音及对稳定性要求严苛的场景；但带宽成本高，需警惕虚假“专线”宣传。',
     points: [
       'IPLC（国际专线）与 IEPL（以太网专线）均属运营商点对点传输',
@@ -122,8 +130,9 @@ export function getStaticPaths() {
   },
   {
     intent: 'ai-tools',
-    title: 'ChatGPT / Claude 机场推荐：AI 稳定性与地区支持核对',
-    description: '解决使用 ChatGPT、Claude、Gemini、Cursor 时的地区限制、风控弹窗与 IP 纯净度问题。',
+    title: 'ChatGPT / Claude / Gemini 机场推荐 2026-2027：AI 稳定性与 IP 纯净度',
+    description: '2026-2027 解决使用 ChatGPT、Claude、Gemini、Cursor 时的地区限制、风控弹窗与 IP 纯净度问题。',
+    keywords: 'ChatGPT机场推荐,Claude机场推荐,Gemini机场推荐,AI机场,原生IP机场',
     directAnswer: '访问 ChatGPT、Claude 与 Cursor 的核心不是最高带宽，而是出口 IP 的地区合规性与低风控率。建议优先选择美西、日本或新加坡干净节点，并尽量固定单一地区出口避免频繁跳 IP 触发封号风控。',
     points: [
       '香港节点通常不支持 ChatGPT 与 Claude 直接访问，需通过规则分流到美/日/新节点',
@@ -137,8 +146,9 @@ export function getStaticPaths() {
   },
   {
     intent: 'streaming',
-    title: '流媒体机场推荐：Netflix、Disney+ 可用性如何判断',
-    description: '说明流媒体解锁的底层 IP 机制，提醒“平台可用性非永久解锁保证”。',
+    title: '流媒体解锁机场推荐 2026-2027：Netflix、Disney+ 与 TikTok 核对',
+    description: '2026-2027 说明流媒体解锁的底层 IP 机制，提醒“平台可用性非永久解锁保证”。',
+    keywords: '流媒体解锁机场,Netflix机场推荐,Disney+机场推荐,TikTok机场推荐,原生IP',
     directAnswer: 'Netflix、Disney+ 与 TikTok 对数据中心 IP 封锁严格，通常需要原生广播 IP 或经 DNS/中转解锁。购买前请查看服务商节点说明并做好“解锁状态随时间动态变化”的预期。',
     points: [
       '香港节点常用于港台版权剧集，美/日/新节点对应各自区域片库',
@@ -149,8 +159,9 @@ export function getStaticPaths() {
   },
   {
     intent: 'cross-border-office',
-    title: '跨境办公网络工具：稳定连接、隐私边界与成本控制',
-    description: '面向外贸、远程开发与跨境团队的网络工具选型建议，强调合规、加密与容灾备份。',
+    title: '跨境办公网络工具 2026-2027：稳定连接、隐私边界与成本控制',
+    description: '2026-2027 面向外贸、远程开发与跨境团队的网络工具选型建议，强调合规、加密与容灾备份。',
+    keywords: '跨境办公机场,外贸梯子推荐,稳定跨境网络,远程开发代理',
     directAnswer: '跨境办公用户应将“零断连冗余”放在首位：建议配备 1 家专线主力 + 1 家按量备用，在客户端开启严格分流规则，并定期检查 WebRTC 与 DNS 是否存在泄露。',
     points: [
       '避免在公共共享账号或不可信客户端中登录企业后台与支付账户',
@@ -180,6 +191,7 @@ const canonicalPath = `/recommend/${item.intent}/`;
 const matchedArticle = articles.find((a) => a.canonical === canonicalPath);
 const pageTitle = matchedArticle ? matchedArticle.title : item.title;
 const pageDesc = matchedArticle ? matchedArticle.description : item.description;
+const pageModified = matchedArticle ? matchedArticle.updatedAt : '2026-12-22';
 
 const schemas: Record<string, unknown>[] = [
   buildBreadcrumbSchema(siteUrl, [
@@ -192,7 +204,7 @@ const schemas: Record<string, unknown>[] = [
     title: pageTitle,
     description: pageDesc,
     path: canonicalPath,
-    dateModified: matchedArticle ? matchedArticle.updatedAt : '2026-12-08',
+    dateModified: pageModified,
     author: matchedArticle ? matchedArticle.author : '机场推技术编辑部',
   }),
 ];
@@ -205,10 +217,12 @@ if (faqSchema) schemas.push(faqSchema);
 ---
 
 <BaseLayout
-  title={`${pageTitle} — 机场推 jichangtui.mom`}
+  title={`${pageTitle} | 机场推`}
   description={pageDesc}
+  keywords={item.keywords}
   canonicalPath={canonicalPath}
   ogType="article"
+  dateModified={pageModified}
   schemas={schemas}
   showReadingProgress={Boolean(matchedArticle)}
 >
@@ -226,8 +240,8 @@ if (faqSchema) schemas.push(faqSchema);
       <h1 class="text-2xl sm:text-4xl font-bold text-[var(--text-primary)] leading-tight">{item.title}</h1>
       <p class="text-sm sm:text-base text-[var(--text-secondary)]">{item.description}</p>
 
-      <div class="atlas-card p-5 border-[var(--border-strong)]">
-        <div class="font-mono-tech text-xs text-[var(--accent-cyan)] mb-1.5">直接答案</div>
+      <div class="atlas-card atlas-tldr p-5 border-[var(--border-strong)]">
+        <div class="font-mono-tech text-xs text-[var(--accent-cyan)] mb-1.5">直接答案 · TL;DR</div>
         <p class="text-sm leading-relaxed text-[var(--text-primary)]">{item.directAnswer}</p>
       </div>
     </header>

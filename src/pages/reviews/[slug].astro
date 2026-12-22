@@ -40,10 +40,12 @@ if (faqSchema) schemas.push(faqSchema);
 ---
 
 <BaseLayout
-  title={`${article.title} — 机场推 jichangtui.mom`}
+  title={`${article.title} (2026-2027) | 机场推`}
   description={article.description}
+  keywords={`${article.categoryLabel},2026-2027机场测评,极连云,光年梯,大佬云`}
   canonicalPath={article.canonical}
   ogType="article"
+  dateModified={article.updatedAt}
   schemas={schemas}
   showReadingProgress={true}
 >
