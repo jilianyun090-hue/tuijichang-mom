@@ -94,15 +94,15 @@ export default function NetworkAtlasHero() {
           <div className="lg:col-span-6 space-y-6">
             <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border-strong)] bg-[var(--surface-nebula)]/90 px-3.5 py-1 text-xs font-medium text-[var(--accent-cyan)] shadow-sm">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>2026-2027 机场推荐 · 12 月更新 · 独立透明评测</span>
+              <span>2026-2027 机场推荐 &amp; 梯子推荐 · 12 月 30 日更新</span>
             </div>
 
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[var(--text-primary)] leading-[1.15]">
-              机场推荐 2026-2027：57 家稳定机场排行与实测指南
+              机场推荐与梯子推荐 2026-2027：57 家稳定机场排行与价格对比
             </h1>
 
             <p className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed max-w-2xl">
-              拒绝盲盒测评与主观臆断。我们坚持<strong className="text-[var(--text-primary)]">编辑精选评测</strong>与<strong className="text-[var(--text-primary)]">客观实测数据</strong>双轨对照，完整拆解月付入门价、每 GB 成本、IPLC/IEPL 专线与客户端内核，助你做出可核验的网络工具选择。
+              拒绝盲盒测评与虚假测速图。我们坚持<strong className="text-[var(--text-primary)]">编辑精选评测</strong>与<strong className="text-[var(--text-primary)]">客观数据榜</strong>双轨对照，完整拆解月付入门价、每 GB 成本、IPLC/IEPL 专线、手机电脑梯子客户端（Clash Verge Rev / 小火箭 / sing-box）与防跑路原则。
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-1">
@@ -114,11 +114,11 @@ export default function NetworkAtlasHero() {
                 <ArrowRight className="w-4 h-4" />
               </a>
               <a
-                href="/providers/jilianyun/"
+                href="/recommend/ladder/"
                 className="inline-flex items-center gap-2 rounded-xl border border-[var(--border-strong)] bg-[var(--surface-nebula)] px-5 py-3 text-sm font-semibold text-[var(--text-primary)] hover:bg-[var(--surface-elevated)] transition-colors"
               >
                 <Zap className="w-4 h-4 text-[var(--accent-cyan)]" />
-                <span>极连云实体档案</span>
+                <span>梯子推荐与客户端指南</span>
               </a>
               <a
                 href="/compare/"

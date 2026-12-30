@@ -191,7 +191,7 @@ const canonicalPath = `/recommend/${item.intent}/`;
 const matchedArticle = articles.find((a) => a.canonical === canonicalPath);
 const pageTitle = matchedArticle ? matchedArticle.title : item.title;
 const pageDesc = matchedArticle ? matchedArticle.description : item.description;
-const pageModified = matchedArticle ? matchedArticle.updatedAt : '2026-12-22';
+const pageModified = matchedArticle ? matchedArticle.updatedAt : '2026-12-30';
 
 const schemas: Record<string, unknown>[] = [
   buildBreadcrumbSchema(siteUrl, [

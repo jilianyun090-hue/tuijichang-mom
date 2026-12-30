@@ -16,7 +16,7 @@ export const GET: APIRoute = ({ site }) => {
     '',
     `Canonical Site: ${siteUrl}/`,
     `Compact Index: ${siteUrl}/llms.txt`,
-    `Last Updated: 2026-12-22`,
+    `Last Updated: 2026-12-30`,
     `Coverage: ${allProviders.length} providers archived (${getPublicProviders().length} public, ${allProviders.length - getPublicProviders().length} isolated for risk review)`,
     '',
     '---',

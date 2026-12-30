@@ -1,7 +1,7 @@
 export const SITE_NAME = '机场推 · jichangtui.mom';
 export const SITE_SHORT = '机场推';
 export const SITE_DESCRIPTION =
-  '2026-2027 机场推荐与测评清单（机场推 jichangtui.mom）：收录 57 家机场（47 家公开对比），覆盖稳定高速机场、性价比月付、IEPL/IPLC 专线、梯子推荐与 VPN 推荐深度评测，12 月更新月付入门价与每 GB 单价。';
+  '2026-2027 机场推荐与梯子推荐指南（机场推 jichangtui.mom）：收录 57 家机场（47 家公开对比），覆盖稳定高速机场、手机电脑翻墙梯子、性价比月付、IEPL/IPLC 专线与 VPN 深度评测，12 月 30 日更新月付入门价与每 GB 单价。';
 
 export function getSiteUrl(site?: URL): string {
   return (site?.toString() || import.meta.env.PUBLIC_SITE_URL || 'https://jichangtui.mom').replace(/\/$/, '');
@@ -51,7 +51,7 @@ export function buildCollectionPageSchema(params: {
     description: params.description,
     url,
     inLanguage: 'zh-CN',
-    dateModified: params.dateModified || '2026-12-22',
+    dateModified: params.dateModified || '2026-12-30',
     isPartOf: {
       '@type': 'WebSite',
       name: SITE_NAME,

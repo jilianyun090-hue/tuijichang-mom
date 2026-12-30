@@ -75,3 +75,25 @@
 
 3. **极连云自然流量词关联策略（合规路径）**
    - 不采用作弊或强制关联，而是通过**实体消歧 + 概念页上下文互链 + 深度专题矩阵**，在 `/providers/jilianyun/`、`/recommend/vpn/`、`/recommend/ladder/`、`/learn/vpn-vs-proxy-vs-airport/`、`/learn/proxy-ip-types/` 及专属技术文章中，客观解释「极连云机场」「极连云加速器」「极连云加速VPN」与节点原生出口 IP（「极连云 IP」检索需求）之间的技术关系，让搜索引擎与 AI 引擎自然理解实体全貌。
+
+---
+
+## 7. 2026-12-30 Bing 实测 SERP 复盘与 Top 5 博客拆解
+
+- **检索日期**：2026-12-30（目标域：`www.bing.com`）
+- **`site:jichangtui.mom` 收录排查**：当前 Bing 公开索引数为 **0 条**；同步核查线上发现 `https://jichangtui.mom/<INDEXNOW_KEY>.txt` 返回 **HTTP 404**（Cloudflare Pages 构建环境未注入 `INDEXNOW_KEY`），且线上 `sitemap-index.xml` 停留在 `2026-12-22`。
+
+### 7.1 `机场推荐` Bing 前五名博客结构特征
+在 Bing `机场推荐` 自然结果中，除去 GitHub 仓库（#2 `hwanz/SSR-V2ray-Trojan`、#6 `jichangyyds/jichang-tuijian`）与榜单站（#1/#5 `gate-rank.com`、#8 `findjichang.com`），排名前五的博客/指南站依次为：
+1. **`vpsknow.com/airport-recommendations`**（总 #3）：2.2 万字长文，顶部 `<time>` 更新时间戳 + 指标概览条 + 4 张场景选型卡 + 目录跳转条 + 一键复制优惠码 + 22 家风险观察与跑路清单 + 榜单更新日志 + `CollectionPage / ItemList / FAQPage` Schema。
+2. **`ermao.net/posts/vpn/`**（总 #4）：4 万字超长单页，Title 同时覆盖 `机场推荐` 与 `VPN 评测`、`keywords` 覆盖 `翻墙机场推荐 / 便宜机场 / Clash / 小火箭`，核心是一张 **73 家可搜索/可筛选的交互式总表**（含月付/不限时切换、预算筛选、排名变化与直接对比）。
+3. **`clashlab.blog/airport-recommendation/`**（总 #7）：3 万字长文，首屏前置「30 秒决策结论」+ T1/T2/T3 梯队卡片 + 43 家总表 + 避坑铁律 + `WebSite / ItemList / FAQPage` Schema。
+4. **`yongjichang.co/`**（总 #9）：首页直接嵌入场景筛选标签（IEPL专线 / 高性价比 / 流媒体 / 新手友好）+ 每日更新徽章 + 公告栏 + 精选对比表 + `⚠️ 跑路预警` 专区 + 6 问 FAQ。
+5. **`haiwai.guide/airport/`**（总 #10）：顶部透明披露 + 核实时间戳 + 27 家带标签筛选表（IEPL / 低价 / 大流量 / 自研App）+ 一键复制优惠码 + E-E-A-T 编辑团队与方法论页脚。
+
+### 7.2 `梯子推荐` Bing SERP 特殊现象与承接策略
+- 在 Bing 全局默认场景直接检索 `梯子推荐` 时，常出现地域/词义回退或简中语料过滤现象；高排名中文站主要通过在 `机场推荐`、`VPN 评测`、`科学上网 / Clash / 小火箭` 页面中自然共现「梯子推荐 / 手机梯子 / 电脑梯子 / 翻墙梯子」，并设立独立长文专题页承接精准长尾搜索。
+- **本站对应优化落地（2026-12-30）**：
+  1. 首页 Title、H1、TL;DR、FAQ 同步覆盖 `机场推荐` 与 `梯子推荐`，新增顶部目录速达条、47 家可筛选对比总表（`HomeMasterTable` + 一键复制优惠码）、跑路预警区与更新日志。
+  2. 将 `/recommend/ladder/`、`/recommend/vpn/`、`/recommend/budget/`、`/recommend/dedicated-line/`、`/recommend/stable/` 从模板占位页升级为完整长文指南，消除薄页面短板。
+

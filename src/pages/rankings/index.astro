@@ -29,8 +29,8 @@ const rankingFaqs = [
   },
 ];
 
-const pageTitle = '2026-2027 机场排行榜与天梯榜：47家公开收录与价格对比 | 机场推';
-const pageDescription = `2026-2027 机场排行榜与机场天梯榜（12 月更新）：公开收录 ${publicCount} 家机场（全库 ${allProviders.length} 家），支持一键切换编辑精选排序（极连云、光年梯、快狸、大佬云）与客观数据榜，对比月付入门价、年付实付与复核隔离名单。`;
+const pageTitle = '2026-2027 机场排行榜与梯子天梯榜：47家公开收录与价格对比 | 机场推';
+const pageDescription = `2026-2027 机场排行榜、梯子排行榜与机场天梯榜（12 月 30 日更新）：公开收录 ${publicCount} 家机场（全库 ${allProviders.length} 家），支持一键切换编辑精选排序（极连云、光年梯、快狸、大佬云）与客观数据榜，对比月付入门价、年付实付与复核隔离名单。`;
 
 const faqSchema = buildFaqSchema(rankingFaqs);
 const schemas: Record<string, unknown>[] = [
@@ -43,11 +43,11 @@ const schemas: Record<string, unknown>[] = [
     name: pageTitle,
     description: pageDescription,
     path: '/rankings/',
-    dateModified: '2026-12-22',
+    dateModified: '2026-12-30',
   }),
   buildItemListSchema(
     siteUrl,
-    '2026-2027 机场排行榜与天梯榜',
+    '2026-2027 机场排行榜与梯子天梯榜',
     publicProviders.slice(0, 15).map((p) => ({ name: p.name, path: `/providers/${p.slug}/` }))
   ),
   ...(faqSchema ? [faqSchema] : []),
@@ -57,9 +57,9 @@ const schemas: Record<string, unknown>[] = [
 <BaseLayout
   title={pageTitle}
   description={pageDescription}
-  keywords="机场排行榜,2026-2027机场排行榜,机场天梯榜,机场推荐,2026-2027机场推荐,梯子排行榜,VPN推荐,极连云,光年梯,快狸"
+  keywords="机场排行榜,2026-2027机场排行榜,机场天梯榜,机场推荐,2026-2027机场推荐,梯子推荐,梯子排行榜,VPN推荐,极连云,光年梯,快狸"
   canonicalPath="/rankings/"
-  dateModified="2026-12-22"
+  dateModified="2026-12-30"
   schemas={schemas}
 >
   <section class="atlas-container py-10 space-y-8">
@@ -68,9 +68,9 @@ const schemas: Record<string, unknown>[] = [
     </nav>
 
     <header class="space-y-4 max-w-4xl">
-      <div class="font-mono-tech text-xs text-[var(--accent-cyan)]">RANKINGS 2026-2027 · 12 月更新 · 双轨透明榜单</div>
+      <div class="font-mono-tech text-xs text-[var(--accent-cyan)]">RANKINGS 2026-2027 · 12 月 30 日更新 · 双轨透明榜单</div>
       <h1 class="text-3xl sm:text-4xl font-bold text-[var(--text-primary)]">
-        2026-2027 机场排行榜与天梯榜（{publicCount} 家公开对比）
+        2026-2027 机场排行榜与梯子天梯榜（{publicCount} 家公开对比）
       </h1>
       <p class="text-sm leading-relaxed text-[var(--text-secondary)]">
         你可以在下方一键切换「编辑精选排序」与「客观数据榜」。存在 HTTP 链接、裸 IP、非标准端口或第三方停运报告的服务商默认隔离，不在推荐位公开。
